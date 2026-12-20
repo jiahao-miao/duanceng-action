@@ -6,6 +6,16 @@
 > 这是上传到 GitHub 的公开版本：包含源码、文档、最新成品，以及历史版本、宣传视频和平台发布素材；不包含签名密钥与密码、构建缓存和浏览器配置。
 > 本地另有 `_重要_不上传/` 与 `_不重要_归档/`，两者均已加入 `.gitignore`。
 
+## 🔗 相关链接与支持
+
+- 🎬 **B 站宣传视频（84 秒）**：[1.4MB 网页游戏，被我改成了硬核 FPS？！【断层行动 v2.2】【B站AI创造公开赛】](https://www.bilibili.com/video/BV1hZUHzXESj/)
+- 📝 **B 站图文帖**：[【入站申请】1.4MB 网页硬核 FPS：5 档画质、9 种模式、53 项成就，单文件 HTML 双击就玩](https://www.bilibili.com/opus/1283772257478377511)
+- 📥 **百度网盘下载（单文件 HTML，会持续更新）**：[断层行动v2.2](https://pan.baidu.com/s/1kyr3UL1l98CaN_X16fIWKg?pwd=jh66)　提取码：`jh66`
+- 🐙 **GitHub 仓库**：[jiahao-miao/duanceng-action](https://github.com/jiahao-miao/duanceng-action)
+- 👤 **B 站 UP 主**：[Dalizi123_](https://space.bilibili.com/3690995176704286)
+
+> 喜欢《断层行动 × 金色时刻》的话，欢迎去 B 站看宣传片，给 **视频点赞、投币、收藏、转发**，给 **图文帖点赞、评论**，也欢迎关注 UP 主 **Dalizi123_**，后续版本会继续更新。你的每一个三连和评论都是继续做下去的动力！
+
 ## 成品
 
 | 项目 | 值 |
