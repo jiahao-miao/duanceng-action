@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>v22 modes harness</title>
+<style>html,body{margin:0;background:#111} #result{display:none} iframe{display:block;border:0;width:1280px;height:720px}</style></head>
+<body>
+<pre id="result">PENDING</pre>
+<iframe id="f" width="1280" height="720"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var mode = q.get('mode') || 'tdm';
+  var result = document.getElementById('result');
+  var f = document.getElementById('f');
+  var errors = [];
+  function finish(obj){
+    obj.mode = mode;
+    obj.errors = errors;
+    obj.done = true;
+    result.textContent = JSON.stringify(obj);
+    document.title = 'DONE ' + mode;
+  }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function waitFor(fn, ms, label){
+    return new Promise(function(resolve,reject){
+      var t0 = Date.now();
+      (function poll(){
+        var v;
+        try { v = fn(); } catch(e) { v = false; }
+        if (v) return resolve(v);
+        if (Date.now() - t0 > ms) return reject(new Error('timeout: ' + label));
+        setTimeout(poll, 50);
+      })();
+    });
+  }
+  f.addEventListener('load', async function(){
+    try {
+      var w = f.contentWindow, d = f.contentDocument;
+      w.addEventListener('error', function(e){ errors.push('window.error: ' + (e.message || e.error)); });
+      w.addEventListener('unhandledrejection', function(e){ errors.push('unhandledrejection: ' + e.reason); });
+      var oldErr = w.console.error;
+      w.console.error = function(){ errors.push('console.error: ' + Array.prototype.map.call(arguments, String).join(' ')); return oldErr.apply(w.console, arguments); };
+      await waitFor(function(){ return w.GAME && w.GAME.state === 'LOBBY'; }, 25000, 'lobby');
+      await waitFor(function(){ return d.querySelectorAll('.mode-btn').length >= 9; }, 5000, '9 mode buttons');
+      // Real lobby is complete and the v2.2 delegated click handler is attached.
+      await waitFor(function(){
+        var box = d.querySelector('.cod-modes');
+        return d.readyState === 'complete' && box && box.dataset.v22ModeFix === '1';
+      }, 15000, 'lobby boot/delegation');
+      await sleep(250);
+      var btn = d.querySelector('.mode-btn[data-mode="'+mode+'"]');
+      var pre = {modeCount:d.querySelectorAll('.mode-btn').length, btnFound:!!btn, beforeState:w.GAME.state};
+      btn.click();
+      pre.afterClickMode = w.GAME.getMode();
+      pre.afterClickActive = btn.classList.contains('active');
+      d.querySelector('#deploy-btn').click();
+      await waitFor(function(){ return w.GAME.state !== 'LOBBY'; }, 5000, 'state leaves lobby');
+      await sleep(2500);
+      var snap = w.__FRONTLINE_TEST__ ? w.__FRONTLINE_TEST__.snapshot() : null;
+      finish({
+        pre: pre,
+        state: w.GAME.state,
+        getMode: w.GAME.getMode(),
+        match: w.GAME.match,
+        modeLabel: (d.getElementById('mode-label')||{}).textContent,
+        scoreboardMode: (d.getElementById('scoreboard-mode')||{}).textContent,
+        allyScore: (d.getElementById('ally-score')||{}).textContent,
+        enemyScore: (d.getElementById('enemy-score')||{}).textContent,
+        extHud: (d.getElementById('ext-obj')||{}).innerText || null,
+        objectives: (d.getElementById('objectives')||{}).innerText || null,
+        objectivesHidden: (d.getElementById('objectives')||{}).classList.contains('hidden'),
+        combatants: w.GAME.combatants.length,
+        teams: w.GAME.combatants.reduce(function(a,c){a[c.team]=(a[c.team]||0)+1;return a;}, {}),
+        weapon: w.GAME.player && w.GAME.player.weapon && w.GAME.player.weapon.id,
+        snap: snap ? {state:snap.state, mode:snap.mode, time:snap.time, scores:snap.scores, zombieWave:snap.zombieWave,
+          player:{hp:snap.player.hp,alive:snap.player.alive,kills:snap.player.kills,deaths:snap.player.deaths,weapon:snap.player.weapon},
+          zones:snap.zones, pickups:snap.pickups} : null,
+        debugAPI: !!w.__FRONTLINE_TEST__
+      });
+    } catch(e) {
+      finish({fatal: String(e && e.stack || e)});
+    }
+  });
+  f.src = '../app/src/main/assets/index.html?q=0&notut=1&debug=1&_=' + Date.now();
+})();
+</script>
+</body></html>

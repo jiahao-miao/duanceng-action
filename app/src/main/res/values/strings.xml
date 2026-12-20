@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name 由 build.gradle.kts 的 resValue 按 flavor 提供：
+         a10 → 对安卓10适配 v1.5
+         a13 → 对安卓13适配 v1.5 -->
+</resources>
