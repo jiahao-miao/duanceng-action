@@ -1,0 +1,34 @@
+name: fetch-v23-preview1
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-v23-preview1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download v2.3 preview 1 html & commit
+        env:
+          URL: "https://aka.doubaocdn.com/s/itloTwW4Ux"
+        run: |
+          set -e
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          curl -fsSL -A "$UA" --retry 3 --retry-delay 3 -o /tmp/v23p1.html "$URL"
+          ls -l /tmp/v23p1.html
+          SIZE=$(stat -c%s /tmp/v23p1.html)
+          echo "size=$SIZE"
+          test "$SIZE" -gt 11000000
+          cp /tmp/v23p1.html "断层行动html v2.3 预览版 1.html"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f .github/workflows/fetch-v23-preview1.yml
+          git add "断层行动html v2.3 预览版 1.html" "v2.3-预览版1-交付说明.md"
+          git commit -m "新增 v2.3 预览版 1 成品：UI 底层重构、CODM 风格、设置/商店修复、性能自适应"
+          git push
