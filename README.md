@@ -23,6 +23,7 @@
 | 安装包 | `断层行动-通用版-v2.2.apk`（约 9.2 MB，仓库根目录） |
 | 单文件网页版 | `断层行动html v2.2.html`（约 10.7 MB，双击即玩） |
 | 单文件网页版 **v2.3（最新）** | `断层行动html v2.3.html`（约 11.3 MB，双击即玩；统一 Hub UI） |
+| 单文件网页版 **v2.4（最新）** | `断层行动html v2.4.html`（约 12.3 MB；React 18 UI） |
 | 包名 | `com.goldenhour.duanceng` |
 | 应用名 | 断层行动 v2.2 |
 | 版本 | 2.2 (versionCode 22) |
@@ -32,6 +33,14 @@
 | 签名 | 已用正式 keystore 签名（签名资料在本地 `_重要_不上传/`，不随仓库上传） |
 
 > 历史版本（v1.0 / v1.5 / v1.7 / v2.0 / v2.1）的 HTML 和 APK 已按时间线整理在 [版本历史/README.md](版本历史/README.md)。
+
+## ⚛️ v2.4 · React UI 重写（最新）
+
+大厅 / 导航 / 设置 / 战绩 换成 **React 18 应用**：Radix Dialog·Switch·Slider、Lucide 图标、Motion 动效、Sonner toast、Floating UI tooltip、dnd-kit 拖拽排序、Recharts 柱状图、Tailwind CSS；旧大厅整块隐藏，GAME 引擎与 v2.3 的所有修复保留。
+
+- 成品：`断层行动html v2.4.html`（12.28 MB，单文件网页版）
+- 交付说明：[v2.4-交付说明.md](v2.4-交付说明.md)
+- 截图：`v2.4-截图/`
 
 ## 🏆 v2.3 · 统一 UI 重构（最新）
 
