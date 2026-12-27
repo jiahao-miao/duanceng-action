@@ -19,7 +19,8 @@
 - 正式版源码 `D:\AndroidProjects\_v25`：`build_main.py` 用 `blocks\*` 拼 `ui\src\main.jsx` → `node ui\build.mjs` → `inject_v25.py` → 复制 `v25final.html` 到项目根 `断层行动html 2.3正式版.html`。`_v25\ui\node_modules` 是指向 `_v24\ui\node_modules` 的 junction。
 - 预览版3 源码在 `D:\AndroidProjects\_v24`（保留不动）；旧 `inject_v24.py` 的基线 HTML 已归档，不要直接重跑。
 - 新增样式只作用在 `#v24-root` / `body.v24-on` / `.v24-dlg`，别改坏 v2.3 基线 HTML 的样式。
-- 回归（第二轮起）：`_v25\tests_v2\run_all.py`（lobby/shop/modes/tutorial/visual/maps/regression 7 套）是唯一发布 gate，要求 183 项全 PASS 且 0 JS error；引擎补丁在 `_v25\patches\*.py`（`inject_v25.py` 自动 apply），各 bot 报告在 `_v25\reports\`。第一轮 `test_onboard.py` 的旧教学断言已退场；`test_v25.py` / `test_q4.py` 里的第一轮文案断言不再作为本轮 gate。
+- 回归（第二轮起）：`_v25\tests_v2\run_all.py`（lobby/shop/modes/tutorial/visual/maps/regression/r2fix 8 套）是唯一发布 gate，要求 204 项全 PASS 且 0 JS error；引擎补丁在 `_v25\patches\*.py`（`inject_v25.py` 自动 apply），各 bot 报告在 `_v25\reports\`。第一轮 `test_onboard.py` 的旧教学断言已退场；`test_v25.py` / `test_q4.py` 里的第一轮文案断言不再作为本轮 gate。
+- 真浏览器复审不能只信旧 gate：React 盖住旧大厅后旧的 Enter/1-2 监听会失效、首次成就 toast 要显式注入样式、测试判定弹层必须用弹层自己的标题（不要用背景大厅文字）、headless 的 `?debug=1` 会禁用 pointer lock。详见 `NOTES.md §3.7` 与 `_v25\reports\playtest_r2.md` / `ui_audit_r2.md` / `modes_r2_fix.md` / `input_visual_r2.md`。
 - 补丁/测试改动不得绕过锚点 `count==1` 断言；测试选择器要按「玩家真实路径」走（商店中心→商店卡），不要把测试脚本缺陷当产品问题。
 
 ## 上下文卫生
