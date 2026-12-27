@@ -19,7 +19,8 @@
 - 正式版源码 `D:\AndroidProjects\_v25`：`build_main.py` 用 `blocks\*` 拼 `ui\src\main.jsx` → `node ui\build.mjs` → `inject_v25.py` → 复制 `v25final.html` 到项目根 `断层行动html 2.3正式版.html`。`_v25\ui\node_modules` 是指向 `_v24\ui\node_modules` 的 junction。
 - 预览版3 源码在 `D:\AndroidProjects\_v24`（保留不动）；旧 `inject_v24.py` 的基线 HTML 已归档，不要直接重跑。
 - 新增样式只作用在 `#v24-root` / `body.v24-on` / `.v24-dlg`，别改坏 v2.3 基线 HTML 的样式。
-- 回归（正式版）：`_v25\test_v25.py`（主流程）、`_v25\test_onboard.py`（首次引导）、`_v25\test_q4.py`（电影级/SSR/SSAO/动态分辨率）——三套 CDP 全 PASS 且 0 JS error。
+- 回归（第二轮起）：`_v25\tests_v2\run_all.py`（lobby/shop/modes/tutorial/visual/maps/regression 7 套）是唯一发布 gate，要求 183 项全 PASS 且 0 JS error；引擎补丁在 `_v25\patches\*.py`（`inject_v25.py` 自动 apply），各 bot 报告在 `_v25\reports\`。第一轮 `test_onboard.py` 的旧教学断言已退场；`test_v25.py` / `test_q4.py` 里的第一轮文案断言不再作为本轮 gate。
+- 补丁/测试改动不得绕过锚点 `count==1` 断言；测试选择器要按「玩家真实路径」走（商店中心→商店卡），不要把测试脚本缺陷当产品问题。
 
 ## 上下文卫生
 - 一个任务一个会话；换任务或发现上下文乱了就新开，不在老对话硬拖。

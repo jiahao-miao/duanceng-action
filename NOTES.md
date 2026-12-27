@@ -1,11 +1,12 @@
 # NOTES — 《断层行动》交接笔记（新会话先读我）
 
 > 用法：新会话第一句「**读 NOTES.md 继续**」。
-> 上次更新：2026-12-27 11:40 (Asia/Shanghai) · 维护者 lead
+> 上次更新：2026-12-27 15:30 (Asia/Shanghai) · 维护者 lead
 > 当前 cwd：`D:\deh工作区` ｜ 项目根：`D:\onedrive\Desktop\DuanCengAction`
 
 ## 1. 一句话现状
-《断层行动》单文件 3D 射击小游戏的 **2.3 正式版已完成并同步 GitHub**（基于预览版3 React 18 UI；最新文件 `断层行动html 2.3正式版.html`，5.74MB）。
+《断层行动》单文件 3D 射击小游戏的 **2.3 正式版（第二轮）已完成并同步 GitHub**（同一版本名，不叫 2.4；最新文件 `断层行动html 2.3正式版.html`，**5,528,638 B / 5.53 MB**）。
+本轮由 8 个 bot 分工落地：5 模式 + CS 风搜索与摧毁、干员展示位大厅、商店中心/到账修复、新 React 6 步教学、5 图缩小加密+可跳高台、鼠标尖峰/贴图闪修复。
 微信「游戏开发 project1 (18)」群已发三版文件+说明；今早还让发过一条短简介（见待确认）。
 上下文方法已落地（AGENTS.md / NOTES.md / dsh-ops / 子代理，见 §4）；2026-12-27 已整理并同步 GitHub。
 
@@ -14,7 +15,7 @@
 |---|---|---:|---|
 | 预览版 1 | `断层行动html 2.3预览版1.html` | 12,266,076 | CODM 侧边栏 + 统一页面栈（另一分支） |
 | 预览版 2 | `断层行动html 2.3预览版2.html` | 11,328,757 | 统一「全部功能」Hub（原 v2.3） |
-| **正式版** | `断层行动html 2.3正式版.html` | 5,740,576 | **基于预览版3；CODM 化全屏大厅+导航/ADS/HUD修复+4档设置+贴图WebP瘦身** |
+| **正式版（第二轮）** | `断层行动html 2.3正式版.html` | **5,528,638** | **5 模式+CS 风 SND+干员大厅+商店中心+新 React 教学+5 图加密/跳台+输入/贴图修复** |
 | 预览版 3 | `断层行动html 2.3预览版3.html` | 12,275,934 | React 18 UI（原未编号 `2.3预览版`） |
 
 - **`2.3正式版-交付说明.md`（最新，含逐条反馈/体积/验收）** / `2.3预览版3-交付说明.md` / `2.3预览版1-交付说明.md` / `2.3预览版2-交付说明.md`
@@ -23,19 +24,21 @@
 - 截图：`2.3预览版-截图/`、`v2.3-截图/`；微信群发送证据：`2.3预览版-微信群发送记录.md` + `2.3预览版-微信群发送记录/`
 - GitHub: `jiahao-miao/duanceng-action` main；改名 commit `7458dfe9…`（v2.4→2.3预览版），此前 `5a271c05…`（React版）、`8431ad24…`（v2.3）
 - 预览版3 SHA256 `8CBF1D87ECD77286B77EF3216EDF1B042FAC66FA545851C717A1E263FD743DE5`
-- 2.3 正式版 SHA256 `F607261764ED5BB176D8A13AF7AC265996C3C4F6D212798586E33F91409A6F09`
+- 2.3 正式版（第二轮）SHA256 `FECBCEE36F3BFDD524526C0AFA560B72DCBDE91AE6072A09E78C65CA82A24048`（第一轮 `F6072617…` 已归档到 `_不重要_归档\2.3正式版-第一轮-20261227\`）
+- 成品截图：`2.3正式版-截图\`（15 张，第二轮）；交付说明 `2.3正式版-交付说明.md`（第二轮）
 
 ## 3. 改代码的入口
 - **2.3 正式版源码：`D:\AndroidProjects\_v25`**（`blocks/*.jsx` 拼 `ui\src\main.jsx`；`ui\src\previews.js` 5 张地图预览；`v25_final.css`）
-- 构建：`python D:\AndroidProjects\_v25\build_main.py` → `node D:\AndroidProjects\_v25\ui\build.mjs` → `python D:\AndroidProjects\_v25\inject_v25.py` → `_v25\v25final.html`（贴图 512 WebP 缓存 `tex_webp_cache.json`）
+- 构建：`python D:\AndroidProjects\_v25\build_main.py` → 在 `_v25\ui` 下 `node build.mjs` → `python D:\AndroidProjects\_v25\inject_v25.py` → `_v25\v25final.html`（贴图 512 WebP 缓存 `tex_webp_cache.json`）；`V25_OUT=spikes\xxx\out.html` 可输出到别处
 - `_v25\ui\node_modules` 是指向 `_v24\ui\node_modules` 的 junction（cp 会破坏 pnpm 链接，别直接复制依赖）
 - 基线：`_v25\base.html` = 归档的 `_不重要_归档` 原始 v2.3（无 React）；旧 `_v24\inject_v24.py` 的基线路径已失效，不要直接跑
-- 测试（CDP, Chrome headless）：`python D:\AndroidProjects\_v25\test_v25.py` / `test_onboard.py` / `test_q4.py`；`_v25\bench.py` 为体积/启动基准
-  - 用 `?notut=1&debug=1`（引导专项不带 notut）；要求 0 JS error；`_dev\test_v22_modes.py` 提供 CDP 封装
+- 测试（CDP, Chrome headless，**第二轮 gate**）：`python D:\AndroidProjects\_v25\tests_v2\run_all.py`（7 套：lobby/shop/modes/tutorial/visual/maps/regression；183 项）；也可 `--only modes`。第一轮 `test_onboard.py` 旧教学断言已退场；`test_v25.py`/`test_q4.py` 保留作旧文案旁证但非本轮 gate
+  - 用 `?notut=1&debug=1`（引导专项不带 notut）；要求 0 JS error；`_dev\test_v22_modes.py` 提供 CDP 封装；`tests_v2\shots\` 是最终截图，`reports\tests_v2_FINAL.log` 是最终全套日志
+- 引擎补丁：`_v25\patches\*.py`（05_loadout_api / 10_shop / 20_input / 30_map / 40_modes），`inject_v25.py` 第 9.5 步自动 apply；各 bot 报告和 spike 在 `_v25\reports\`、`_v25\spikes\`
 - 预览版3 源码仍在 `_v24`（保留不动）
 - 关键样式作用域：`#v24-root` / `body.v24-on` / `.v24-dlg`。已关 Tailwind preflight，手补 `--tw-*` 变量（否则 transform/gradient 失效）。
 
-## 3.5 2.3 正式版（2026-12-27 11:40，最新）
+## 3.5 2.3 正式版 · 第一轮（2026-12-27 11:40，已归档）
 - 文件：`断层行动html 2.3正式版.html`（5,740,576 B；由 `_v25\v25final.html` 复制）
 - 对照：`2.3正式版-交付说明.md` 逐条对应用户吐槽；`2.3正式版-截图/` 11 张
 - 核心改动：全屏地图大厅+真实地图预览、签到/设置/天气/军械库/开始外置、首次引导记忆、战术技能改名、军械库/开始/暂停三键/返回大厅全部修好、击杀栏合并、成就 toast 移出顶部、ADS 镜片透明/缩小/放大/隐藏准星、画质4档、SSAO/SSR/动态分辨率开关、动态分辨率默认关、SSR 默认关、38 张贴图 1024 JPEG→512 WebP。
@@ -43,6 +46,19 @@
 - 体积：12.28M→5.74M（-53.2%）；主脚本 9.57M→2.96M（-69%）；内嵌图数据 9.15M→2.62M（-71%）。
 - 诚实说明：纯逻辑代码没有砍 50%（功能保留）；headless 冷启动中位 11.02→11.27s 基本持平，不吹「提速100%」；墙/地闪动无头复现不稳，已关动态分辨率+SSR默认、调 shadow bias、贴图降采样，待真机体感。
 - GitHub：已同步 2.3 正式版（main 最新 commit）；百度网盘 / 微信群未发。本会话已关闭 DSH 内置自动电脑操作（`ui-cua.enabled=false`），CUA 工具已不可用。
+
+## 3.6 2.3 正式版 · 第二轮（2026-12-27 15:30，最新）
+- 成品：`断层行动html 2.3正式版.html`（5,528,638 B；SHA256 `FECBCEE36F3BFDD524526C0AFA560B72DCBDE91AE6072A09E78C65CA82A24048`）；第一轮已归档 `_不重要_归档\2.3正式版-第一轮-20261227\`
+- 8 个 bot：modes-bot / shop-bot / map-bot / input-bot / lobby-bot / tutorial-bot / qa-bot / style-bot；报告 `reports\modes.md`、`shop_armory.md`、`maps_physics.md`、`input_visual.md`、`lobby_ui.md`、`tutorial.md`、`qa_plan.md`、`qa_audit.md`、`style_research.md`
+- 大厅：取消地图大预览，中央真实士兵模型干员展示位；左 5 模式；右军械库+商店/主副武器/终极技能 4 选 1/连杀 6 选 3；战术技能留在中央下方；商店中心收拢商店/生涯/精通/成就/排行
+- 模式：只留团队死斗/据点争夺/搜索与摧毁/自由混战/枪战升级；SND 重做 CT/T、A/B 双点、C4 模型、长按 E 装 3.2s/拆 5s、无回合内复活、先胜 4、简化经济 1–8 买枪；hotel zones 补齐；删模式玩家入口清理
+- 商店：头像框/称号在旧资料区+React 顶栏头像描边可见；6 款商店迷彩必须购买（含「猩红·赤红闪电」），`GAME.setCamo/selectWeapon` 守卫；重复购买幂等；军械库 14 把全显示，未解锁锁定不可点/不可改；7 把无获取途径的枪永远锁定（已告知用户）
+- 地图：5 图全改。尺寸/障碍：harbor 75→70（100→164）、desert 80→77.5（146→210）、snow 75→72.5（104→156）、hotel 36（96→124）、nuketown 40（45→91）；跳跃初速 6.5→7.0，`collidePoint/moveEntity` 支持 feetY，下落顶面支撑，可站上/走下 0.92~0.96→1.76~1.88 两段高台
+- 输入/视觉：mouse movement 尖峰过滤（260 底线/1000 单事件/3000 硬丢+连续高速自适应）、pointer lock 重锁 90ms 静默+丢首帧、轮盘开禁视角、yaw/heading 规整；纹理三线性/aniso16（移动 8/低画质 1）、37~38 个贴地材质 polygonOffset
+- 教学：新 React 6 步 `blocks/tutorial.jsx`，`fdc-v25-tutorial-v2-done`；首次引导/?帮助的“开始新手教学”打开新教程，旧 `#v21c-tutorial` 不自动不入口
+- 验收：`tests_v2\run_all.py` 最终全套 **183 PASS / 0 FAIL / 0 JS error**（lobby 22、shop 31、modes 27、tutorial 20、visual 15、maps 33、regression 35），work SHA256 前后均为 `fecbcee3…`；最终日志 `reports\tests_v2_FINAL.log`。各 bot 自测另有 modes 35、shop 68+9+39、input 54、lobby 59、tutorial 65、map 5 图两段跳全 PASS
+- 诚实限制：真机 GPU 的贴图闪动/手感未验证（headless SwiftShader 只能验证参数/逻辑）；SND 是 CS 风简化版（无 MR12/半场换边/B 键买枪/拆弹器/C4 掉落，SND 未禁用终极/连杀）；hotel/nuketown 尺寸未再缩（小图只加密）；大厅地图小卡/背景预览图仍是第一轮图；1256 高下右栏连杀需滚约 140px；旧模式引擎代码保留但不可达；未做 APK、未发百度网盘/微信
+- GitHub：本轮已同步（main 最新 commit，提交说明见 GitHub）；第一轮说明/截图只留本地归档，Git 历史保留
 
 ## 4. 最近做过的事
 - 12-26 23:49–23:50 用本机微信向「游戏开发 project1 (18)」发解释长文+预览版1/2/3 三个 HTML（均显示「微信电脑版」）。
@@ -61,7 +77,7 @@
   - GitHub 已推送整理 commit（见 GitHub main 最新提交）。
 
 ## 5. 下一步 / 待确认
-- 2.3 正式版：GitHub 已同步；待用户真机试玩确认（尤其闪动/枪模/帧率体感）；如需可再传百度网盘 / 发微信群。
+- 2.3 正式版（第二轮）：GitHub 已同步；待用户真机试玩确认（尤其鼠标手感/贴图闪动、SND 拆装包节奏、新大厅字号）；APK 未做，用户说之后再考虑；如需可再传百度网盘 / 发微信群。
 0. 2026-12-27 整理 + 上传已完成（详见 commit message）。
 1. 微信短简介是否发出：当时点过发送（dispatched true）但 C 盘满没截到图。微信已自动更新并重新登录（窗口 1838576，1498×1089；当前打开「游戏开发_project1 (18)」群），但滚屏被 USER_ACTIVE 拦下，仍未确认那条简介；**没有重发**。
 2. 回归：以后每次收工更新本文件；新会话第一句「读 NOTES.md 继续」。
@@ -73,5 +89,6 @@
 - 带空格的路径要加引号（例如 `D:\deepseek h\...`）。
 - 很多 md 里的旧名字：v2.4 是旧称，已统一改「2.3 预览版」；v2.3 原版仍保留。
 - 对话久了上下文会「烂」：换任务就开新会话；先读本文件；细节看对应文档，别把所有全文贴进来。
+- 第二轮 QA 教训：测试脚本也必须有真实性审查——商店要走「大厅商店按钮→商店中心卡→旧商店」，不能直接对商店中心商品点购买；modes 规则 JS 要包 IIFE（`return` 不能裸跑）；SND 拆包要切 CT/等装包/清场，且 HUD 文案实际是「CT 正在拆包 x/5s」不是「拆包中」；地图验收用固定平台点，不要场景随机扫。
 
 - 2026-12-27 整理：21 个文件与远端只差 CRLF（内容相同）→ **没上传**，避免噪音；`local.properties` 被 gitignore 不上传；`2.3预览版-微信群发送记录*` 因含私人聊天截图留本地；B站素材封面与 Toy 配图里有一组原有重复（保留，属素材包）。
