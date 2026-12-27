@@ -1,0 +1,188 @@
+000.0s	写入·mobenhyindex.html | C写入-mc-benchstyle.css | 1轮1步 | 11.9K tok存命中 10% | 发消息或创建任务/观用指令，文件或对话 | 完全权
+000.8s	日志重滨/案例数据·4d11a53o | Cx入·mc-bencyindexl | 写入-mc-benystyes | 写入·mcber/wt | 入·m-bndends | Cx入·mcbn | C写入mc-benyrmn | 写入m-bntyRADMFmd | . 运li@r6 Gopy susox wd count ines | 1N59 | .5Kk中% | 发消息成的建任务，/指令，文件应对话 | 光全限 | 为什么deepseekv4.1flash | 明明很便宜
+001.6s	日志重滨/案例数据 | 4d11a530 | C人cbnhechd | CAmcbcend | 写人·mb/ | 写人·ADMd | L区fCopy napshot and count i | 3人-mc-bens/eos | 令Sc pot | 1. 运行命令wily woddji ine.com | 20K·中% | 发消息或应任务，/用令，文件威对话 | 为什么deepseekv4.1flash | 明明很便宜
+002.4s	日重滨/案例数据 | 4g11a536 | C5 35Akbche | 入Spotoc | C国mc-bendyrceotits | .nl sycnd in ot | .lef-9Vefwond ine cont | .运fieCon phsial eswiPy | C3人RAM | C-bmhe | C写人ecbemn | 1. Bfie9feoout phsicales | 行e Oex ile ees aidn | o oR- | 任/文代 | 全 | 为什么deepseekv4.1flash | 明明很便宜
+003.3s	日志/案数据 | 4911a530 | TAR | 4011a51 | 21909 | 53eKenM/ | PRD | 为什么deepseekv4.1flash | 明明很便宜
+004.1s	日更滨/案 | 11a530 | 每次任务，deepseek的花销 | 依然堪比旗舰模型？
+004.9s	日志重滨/案例数据 | 4d11a530 | 每次任务，deepseek的花销 | 依然堪比旗舰模型？
+005.7s	每次任务，deepseek的花销 | 依然堪比旗舰模型？
+006.6s	DEEPSEEK V4.1FLASH XDSH-0PS | 别再困在报错循环里 | 27 | 省 | 倍token
+007.4s	DEEPSEEKV4.1FLASHDSH-0PS | 别再困在报错循环里 | 27 | 省 | 倍token
+009.4s	DEEPSEEK V4.1FLASH XDSH-0PS | 别再困在报错循环里 | 27 | 省 | 倍token | 打断反复重试，让任务真正交付·本案例27.7×
+010.2s	DEEPSEEK V4.1FLASH xDSH-0PS | 别再困在报错循环里 | 27 | 省 | 倍token | 打断反复重试，让任务真正交付·本案例27.7×
+012.7s	DEEPSEEK V4.1 FLASH xDSH-0PS | 别再困在报错循环里 | 27 | 省 | 倍token | 打断反复重试，让任务真正交付·本案例27.7×
+013.5s	任务换要（原文2045字特） | aenal
+014.3s	任务换要（原文2045字符） | e5422814 | 先看一次最普通的任务
+015.1s	任务换要（原文2045字符） | 日/MCS5C6方快小6交，严 | 先看一次最普通的任务
+016.0s	，个交，严行区网款一价st本 | 41163 | M9423% | 64220te
+016.8s	日重演/案例数据4d11a53b | 4dlla53b | 在日录mc-b用MCSS/5.Ca一个16x16等距方缺小 | 游，6个文件，严行区网，款一价npot路本 | 40.0 | DA | IA | 模型发出工具调用
+017.6s	日重演/案例数据4d11a53b | Tla53a | 在录nc-b/IM/CSS/5.Ca一个116方小 | 线，6个文件，严格行区网，两续一份nphot路本 | 模型发出工具调用
+018.4s	日志重演/案例数据4G11a53b | 在b/MC/5C-个116等方小 | 线，6个文件，严行区月，再款一份o本
+019.2s	日志重演/案例数据 | ：4611a530 | 每一步读入的上下文 | (input+ cechaResd) | tMC. | 8 | 统提乐+任多 | tn第n步的调用与 | 结果写回对话历史
+020.0s	日志重演/案例数据 | 4d11a53b | 每一步读入的上下文 | (Input+cacheRead) | 4dfta53o | 在空mc-bendHMCSS/ISCaas量一个1a6S5小 | 签戏6个文件，严格区间，再一份npt题 | 第1步读入 | S | t1 | 10,713 | MI1GR | H228: | 系统提示+任务 | 第n步的调用与结果 | 结果写回对话历史 | 务/领.文成
+021.0s	日志重演/案例数据 | 4d11a53b | 每一步读入的上下文 | (inputi·cacheRead) | 4dfla5ao | 在空录m/S+Ca个116方小 | 双个交，严行码，放-份p, | 第1步读入 | S | 10,736 | 8 | 系统提示+任务 | tn | 第n步的调用与临果
+021.8s	日志重演/案例数据· | 4d11a53b | 每一步读入的上下文 | (Snputi+cacheRead) | nc-bMCSS/Ca个6万小 | 6个交月，严行码.两段一份乐 | 第2步读入 | S+t1 | 12,013 | 系统提示+任务 | 第n步的调用与结果 | 关键是：模型每次调用工具 | 都会发送全部之前的上下文
+023.1s	日志重演/案例数据 | 4d11a53b | 每一步读入的上下文 | GISR | (Snput +cacheRead) | 在mbMCC个方小 | 6个交，严行，丙放一价do本 | 2 | 第2步读入 | S+t1 | 12,034 | 系统提示+任务 | 第n步的调用与结果 | 关键是：模型每次调用工具 | 都会发送全部之前的上下文
+023.9s	日志重演/案例数据·4d11a53b | 每一步读入的上下文 | (+sd) | nbnC万+C个16S万 | .6个交.严.续一份本 | t1 | 系统捷乐·任务 | tn第n步的调用与悠果 | 下一步，要把整段历史重读一遍
+024.7s	日志重演/案例数据 | 4d11a53b | 每一步读入的上下文 | (Snputi+cacheRead) | 在空日mc-bnCSS/·C一个166小 | 第3步读入 | 6个交件，严行间质一价p本 | S+t1+t2 | 15,437 | t1 | 系统提示+任务 | 第n步的调用与结果 | 下一步，要把整段历史重读一遍
+025.5s	日志重演/案例数据 | 4d11a53b | 每一步读入的上下文 | (1nput + cacheRead) | 在e-bRHMCSS+C个6SE万小 | 第3步读入 | 成6个交，严物行数区间，两一份p本 | S+t1+t2 | 15,437 | t2 | t1 | A | 系统提系·任务 | 第n步的调用与结果 | 下一步，要把整段历史重读一遍 | 任/.文
+026.3s	日志重演/案例数据 | 4d11a53b | 营在 | 1 | 在2m-bnVRNHIM/CS5/+Ca个16x16E小 | EA | 494239% | 本步重读5 | 10,736 | S
+027.2s	日志重演/案例数据 | 4d11a53b | 方向盘在 | 模型 | 2 | 第 | 步 | 在e-bVRMCSS/5+Cn个1%5小 | 26个交，严行月放一p路本 | 84942795 | 本步重读5+1 | 12,034 | 本例标准模式：每步一次往返
+028.0s	日志重演/案例数据 | 4d11a53b | 方向盘在 | 型 | 在空日/MCS5+C1快小 | 步 | 2.6个次,严行区月，月价m乐 | 18,845 | 本例标准模式：每步一次往返
+028.8s	日志重演/案例数据 | 4d11a53b | 方向盘在 | 型 | 5 | 第 | 步 | mMCS+C-个6 | nacnn | +042814 | 19,600 | 本例标准模式：每步一次往返
+029.6s	日志重演/案例数据 | 4d11a53b | 方向营在 | 型 | 6 | 11小 | 第 | 步 | 本步重读S+.-·5 | 20,077 | 每一次工具调用，都要携带 | 全部积累的历史token
+030.4s	日志重演/案例数据 | 4d11a53b | 方向盘在 | 型 | DC00CNREN HIMSUCSyIS +CEn | 步 | 22,393 | 本乡重读s++- | +15 | 每一次工具调用，都要携带 | 全部积累的历史token
+031.2s	日志重演/案例数据 | 4d11a53b | 方向业在 | 模型 | 第 | 步 | 第1步 | 读S | 10,736 | 494239 | H | 读S+t1 | 12,034 | 23,158 | 每一次工具调用，都要携带 | 全部积累的历史token
+032.0s	日志重演/案例数据 | 4d11a53b | 方向盘在 | 模型 | 第10 | 步 | 第1步 | 读S | 10,736 | MH226 | 第2步 | 读S+t1 | 12,034 | e42285 | 第3步 | 读S+t1+t2 | 15,437 | 本乡重读S+1+ | 23,586 | 每走一步，历史就厚一页
+032.8s	日志重演/案例数据 | 4d11a53b | 方向盘在 | 模型 | 12 | 第 | 步 | 4itta3e | 第1步 | 读S | 10,736 | N4236 | 第2步 | 读S+t1 | 12,034 | 第3步 | 读S+t1+t2 | 15,437 | 本步读s+u+-+1 | 24,228 | 每走一步，历史就厚一页
+033.6s	日志重演/案例数据·4d11a53b | 方向盘在 | 型 | 第14步 | 第1步 | 读S | 10,736 | 0422X | 第2步 | 读S+t1 | 12,034 | 4201 | 第3步 | 读S+t1+t2 | 15,437 | 本步读S+t+-+113 | 第70步 | 读S+t1+1 | t59 | 58,033 | 26,322 | 每走一步，历史就厚一页
+034.5s	日志重演/案例数据 | 4611a53b | 方向盘在 | 型 | 第16步 | 10 | 12 | 12 | 第1步 | 读S | 10,736 | 154276 | e042281e | 13 | 第2步 | 读S+t1 | 12,034 | 第3步 | 读S+t1+t2 | 15,437 | 本步重读S+t+…+t5 | 29,931 | 第70步 | 读S+t1+1 | t59 | 58,033 | B2260 | 第70步，要重读前69步
+035.3s	日志重演/案例数据·4d11a53b | 方向盒在 | 型 | 第18 | 12 | 步 | InK | 13: | L A - Ic-bmyREADMEmd | 步都 | 4/11a53 | 24 | C 写入 - mctmtmn | 第1步 | 读S | 84942396 | 10,736 | e4228te | 15 | 第2步 | 读S+t1 | 12,034 | 本步重读5+t+…+t17 | 第3步 | 读S+t1+t2 | 15,437 | 30,739 | 16 | 行eo - Oed le  nd a | 17 | 第70步 | 读S+t1+-+t69 | 58,033 | DEX - -WySADME | 第70步，要重读前69步
+036.1s	日志重演/案例数据·4d11a53b | 每一步重读的上下文 | 21 | InK | sf | nc-bexh | 411a53b | 15 | 8442396 | 41 | 本is+u | e042z2ne | 15 | 34,471 | 第70步，要重读前69步
+036.9s	日志重演/案例数据·4d11a53b | 每一步重读的上下文 | Cinput | 10,736
+037.8s	日志重演/案例数据·4d11a53b | 每一步重读的上下文 | Cinput | 10,736 | 每一步重读的上下文越来越长
+038.6s	日志重演/案例数据·4d11a53b | 每一步重读的上下文 | 34,471 | 10,736 | 每一步重读的上下文越来越长
+039.6s	日志重演/案例数据·4d11a53b | 每一步重读的上下文 | 34,471 | 10,736
+040.4s	日志重演/案例数据·4d11a53b | 每一步重读的上下文 | 34,471 | 10,736 | 从10,736涨到58,033
+042.1s	日志重演/案例数据·4d11a53b | 每一步重读的上下文 | 34,471 | 10,736 | 从10,736涨到58,033
+042.9s	日志重演/案例数据·4d11a53b | 每一步重读的上下文 | 34,471 | 10,736
+043.7s	日志重演/案例数据·4d11a53b | 每一步重读的上下文 | 58,033 | 34,471 | 10,736 | 期1步合计 | siai | 11,942
+044.5s	日志重演/案例数据 | 4d11a530 | 每一步重读的上下文 | (inpot - cachelle | 58,033 | 110 | 34,471 | 10,736 | 前2步合计 | 27,282 | 70步合计2，905，841
+045.4s	日志重演/案例数据、4d11a53b | 每一步重读的上下文 | 58,033 | 34,471 | 10,736 | 前23步合计 | 683,501 | 533,270 | 1213 | 200,976 | 70步合计2,905，841
+046.2s	日志重演/案例数据、4d11a53b | 每一步重读的上下文 | 58,033 | 34,471 | 8215 | 10,736 | 前69步合计 | 2,338,075 | 1,091,427 | R359 | E10P | 533,270 | 1213 | 200,976 | 1/0 | 70步合计2,905，841
+047.0s	日志重演/案例数据、4d11a53b | 每一步重读的上下文 | 58,033 | 34,471 | 219 | 10,736 | 70步合计 | 13 | 2,905,841 | 1,091,427 | B359 | 533,270 | 200,976 | 10 | 70步合计2,905，841
+047.8s	日志重演/案例数据、4d11a53b | 每一步重读的上下文 | 58,033 | 34,471 | 第219 | 10,736 | 70步合计 | 始70.岁 | 029Mk | 664 | 2,905,841 | 1,091,427 | 卧35 | 109 | 533,270 | 215 | 200,976
+048.6s	日志重演/案例数据 | 4d11a53b step 22-69 | 入 | MC-SoACNREADMEmd | C写入b/n | C入mcbnrnds | 22写入·mbRADMm | 1始22步 | 570K.tok | 发满息或的任务/用附，文件成对 | 完全权限 | 第22步，开始改README
+049.5s	日志重演/案例数据 | 4d1la53b step 22-69 | C入mc-ench/READMLm | C入-mc-bench/ucndrer | .行Recont ln ndsynax | C写入mc-bnrcnd | 22步写入·m-nch/READMEmd | 1022 | 570tk-77.97% | 息或建任务/间用令，文件成对话 | ①完全收限 | 第22步，开始改README
+050.3s	日志重演/案例数据·4d11a53bstep22-69 | 入 | mc-bendvstyeo | G写入-mc-beniyRIADMEmd | C写入·mcbencnd | .运行@Recount nes and syntax check | C写入·mcbenchendee | 22步C写入·mcbRADMEmd | 122步 | 57 k中97% | 发消息或的建任务/调用指，文件或对话 | 完全权限 | 第22步，开始改README
+051.1s	日志重演/案例数据·4d11a53bstep22-69 | README写入/修改 | 2 | 24可入-bm
+051.9s	日志重演/案例数据-4d11a53bstep22-69 | README写入/修改 | 3 | 28m | 写入，数行数，再写，再数
+052.8s	日志重演/案例数据-4d11a53bstep22-69 | README写入/修改 | 5 | 写入，数行数，再写，再数
+053.6s	日志重演/案例数据·4d11a53bstep22-69 | README写入/修改 | 7 | 36 | 1M10
+054.4s	日志重演/案例数据-4d11a53bstep22-69 | README写入/修改 | 10 | 同一个文件，改了22次
+055.3s	·日重演/案例数据·4d11a53bstep22-69 | README写入/作改 | 13 | 49步x行OeRMEncot | E1.IIANA | 同一个文件，改了22次
+056.1s	·日重演/案例数据·4d11a53bstep22-69 | README写入/修改 | 17 | 58行 | OumpRLAOMEe | 同一个文件，改了22次
+056.9s	日志重演/案例数据·4d11a53bstep22-69 | README写入/修改 | 22 | 69行ADMk
+057.8s	日志重演/案例数据·4d11a53bstep22-69 | 第27步REAS0NING | 思考 | ..thelinev | “行数没有按预期下降
+058.6s	日志重演/案例数据·4d11a53bstep22-69 | 第27步REAS0NING | 思考 | ..the line count isn't dropping as exp | 模型推理原文节选，对箱户可见的回复 | “行数没有按预期下降
+059.4s	日志重演/案例数据·4d11a53bstep22-69 | 第27步REAS0NING | 思考 | .the line count isn't dropping as expected. | 第44步REASONING | 思考 | 模型推理原文节透，重对用户可见的应复 | “也许写入被拒绝了？
+060.3s	日志重演/案例数据·4d11a53bstep22-69 | 第27步REASONING | 思考 | ..the line count isn't dropping as expected | 第44步REASONIG | 思考 | ..maybe it's a truncation issue or th | 模型推理原文节选，非对用户可见的回复 | “也许写入被拒绝了？
+061.1s	日志重演/案例数据·4d11a53b$tep22-69 | 第27步REASONING | 思考 | ..the line count isn't dropping as expected.. | 第44 步REASONING | 思考 | .maybe it's a truncation issue or the write is being rejected somehow. | 模型推理原文节选，非对用户可见的回复
+061.9s	日志重演/案例数据-4d11a53bstep22-69 | 48步 | 这一段走了48步
+062.8s	日志重演/案例数据·4d11a53bstep22-69 | 48步.1,818,222 | token | README腊环-第22-69步 | 格I-飞度-镇token | 这一段走了48步
+063.6s	日志重演/案例数据·4d11a53bstep22-69 | 48步.2,310,148 | token | README腊环-第22-69步 | 格-度-ok
+064.4s	日志重演/案例数据·4d11a53bstep22-69 | 48步.2,314,175 | token·占全程79.6% | README循环·第22-69步 | 指指I-飞度该token | 最终自报renderer.js168行，规格120-160 | 吃掉全程79.6%的token
+065.2s	日志重演/案例数据·4d11a53bstep22-69 | 48步·2,314,175 | token·占全程79.6% | README循环·第22-69步 | 格I护-高是=国炉 token | 最终自报xenderer.js168行，规格120-160 | 吃掉全程79.6%的token
+066.1s	48步.2,314,175 | token·占全程79.6% | README错环·第22-69步 | 10 | 最终自报renderer.je16B行，规格120-160
+066.9s	模型 | 工具 | tools | 土下文 | 如果不让模型每步亲自开
+067.7s	模型 | 执行器 | 工具 | Copon | Tools | 如果不让模型每步亲自开
+068.6s	模型 | 执行器 | 工具 | node) | run,code | tools | 如果不让模型每步亲自开
+069.4s	驾驶程序 | 模型 | 执行器 | 工具 | mode) | ron,code | tools | 而是写一份驾驶程序
+070.2s	驾驶程序 | 模型 | 执行器 | 工具 | model. | run.code | tools | 而是写一份驾驶程序
+071.1s	驾驶程序 | 模型 | 执行器 | 工具 | model | run_code | tools | 而是写一份驾驶程序
+071.9s	日志重演/案例数据·842281 | 驾驶程序 | 模型 | 执行器 | 工具 | nodel | run_code | tools | e8421投程序-执行器调用工共的实际联序 | 执行器照着程序连续开车
+072.7s	日志重演/案例数据·842281 | 驾驶程序 | 模型 | 执行器 | 工具 | podel | run_code | tool9 | e842第1领程序-执行器调用工具的实限最序 | wrste | 执行器照着程序连续开车
+074.0s	日重演/案例数据·842281 | 驾驶程序 | 模型 | 执行器 | 工具 | nodel | xun,code | tools | e842第1段程序·执行器调用工具的实际联序 | ops_bash | vlite | writo | vzite | vrate | soa_bash | 执行器照着程序连续开车
+074.8s	日志重演/案例数·842281 | 驾驶程序 | 模型 | 执行器 | 工具 | model | zoh_cod9 | tools | e842第1段程序·执行目调用工具的实际联序 | ops_bash | vtito | Krite | wrate | wrate | ops_bash | 只把程序结果交回模型
+075.6s	日志重演/案例数据·e842281e | 驾驶程序 | 模型 | 执行器 | 工具 | del | Tun_oode | tools | 842第1投程序·执行调用工其的实际频疗 | opi_bash | MTite | NTite | VTite | NEEto | MTite | vrate | obanh | #RiCeatemcench game fles and sapshot copy | 中间调用保留日志；只有程序输出回到模型历史 | 只把程序结果交回模型
+076.8s	日志重演/案例数据·e842281e | 驾驶程序 | 模型 | 执行器 | 工具 | run_code | S1001 | 8421段程序·执行冠罚用工其的买际顾示 | ops_bash | uTate | wzite | vrite | write | HTAtO | vrate | I i Qeate mc-bench game fles and srapshot copy | 中间调用保留日志；只有程序输出回到模型历史 | 这就是PTC：程序化工具调用
+079.6s	日志重演/案例数据 | 08422810 | 驾驶程序 | 模型 | 执行器 | 工具 | nodel | run_code | tools | PTC | 上下文 | e842第1段程序·执行冠调用工用的买际期序 | ops_bash | write | wrate | write | srite | write | wTita | ops_bash | # f七B码  Oreate mc-bench game flies and snapshot copy | 中间调用保留日志；只有程序输出回到模型历史。
+080.4s	日志重演/案例数据·4d11a53b/84942396 | DSH 官方 PTCRUN_CODE | 先把机械动作移出模型回路 | 标准模式·70步 | 普通PTC·9步 | 2,905,841 | 本案例总token：2,905.841→307,998·约9.4倍 | 环境路线：Linux/Bash;Windows可用ops将通用命令改走Bash | 数值取自Windows会话-普通PTC姐已载ops路由
+081.2s	日重滨/案例数：411a53b/84942396 | DSH官方PTCRUN_CODE | 先把机械动作移出模型回路 | 标准模式·70步 | 普通PTC·9步 | 2,905,841 | 58,351 | 本案例总token：2,905.841→307,998·约9.4倍 | 环境路线：Linux/Bash;Windows可用ops将通用命令改走Bash | 数值取自Windows会话-普遇PTC组已载ops路由 | 官方PTC先减少模型往返
+083.1s	日重演/案例数据·4d11a53b/84942396 | DSH 官方 PTCRUN_CODE | 先把机械动作移出模型回路 | 标准模式·70步 | 普通PTC·9步 | 2,905,841 | 307,998 | 本案例总token：2,905.841→307,998·约9.4倍 | 环境路线：Linux/Bash;Windows可用ops将通用命令改走Bash | 数值取自Windows会话-普遇PTC组已载ops路由
+085.0s	日志重演/案例数据·4d11a53b/84942396 | DSH官方PTCRUN_CODE | 先把机械动作移出模型回路 | 标准模式·70步 | 普通PTC·9步 | 2,905,841 | 307,998 | 本案例总token：2,905.841→307,998·约9.4倍 | 环境路线：Linux/Bash;Windows可用ops将通用命令改走Bash | 画图数值取自Window会话·普通PTC组已加载ops路由 | 本案例291万token | 降到约30.8万
+086.1s	日志重演/案例数据·4d11a53b/84942396 | DSH 官方 PTC·RUN_CODE | 先把机械动作移出模型回路 | 标准模式·70步 | 普通PTC·9步 | 2,905,841 | 307,998 | 本案例总token：2,905.841→307,998·约9.4倍 | 环境路线：Linux/Bash;Windows可用ops将通用命令改走Bash | 画数值取自Window会话·普通PTC组已加载ops路由
+086.9s	日志重演/案例数据·4d11a53b/84942396 | DSH官方PTCRUN_CODE | 先把机械动作移出模型回路 | 标准模式·70步 | 普通PTC·9步 | 2,905,841 | 307,998 | 本案例总token：2,905.841→307,998·约9.4倍 | 环境路线：Linux/Bash;Windows可用ops将通用命令改走Bash | 画图数值取自Window会话·普通PTC组已加载ops路由 | Linux/Bash的执行路线 | Windows可用ops改走Bash
+088.2s	日志重演/案例数据·4d11a53b/84942396 | DSH 官方 PTCRUN_CODE | 先把机械动作移出模型回路 | 标准模式·70步 | 间 | 普通PTC·9步 | 2,905,841 | 307,998 | 本案例总token：2,905.841→307,998·约9.4倍 | 环境路线：Linux/Bash;Windows可用ops将通用命令改走Bash | 画数值取自Window会话·普通PTC组已加载ops路由 | Linux/Bash的执行路线 | Windows可用ops改走Bash
+089.1s	日志重演/案例数据·4d11a53b/84942396 | 但是，还不够。 | 批量执行≠自动摆脱错误反馈与反复确认 | Linux/Bash的执行路线 | Windows可用ops改走Bash
+089.9s	日志重演/案例数据·4d11a53b/84942396 | 但是，还不够。 | 批量执行≠自动摆脱错误反馈与反复确认 | 但是，还不够
+090.7s	日志重演/案例数据·4d11a53b/84942396 | 但是，还不够。 | 还可以继续优化！ | 批量执行≠自动摆脱错误反馈与反复确认 | 但是，还不够
+094.9s	日志重演/案例·4d11a53b/84942396 | 间一个README，改了22次 | 但是，还不够。 | 还可以继续优化！ | 批量执行≠自动摆脱错误反馈与反复确认
+095.7s	日志案例图扣README环 | 还记得吗？同一个README，改了22次。 | README.md·反复确认的I日路线 | 操作示意·非现场录屏 | #Minecraft Demo | 启动：打开index.html | 写入 | mc-bnl/SFADME md | 操作：WASD移动 | S检查README的行数 | 还记得刚才吗？ | AI改了22次README
+096.6s	日志案例图扣README环 | 还记得吗？同一个README，改了22次。 | README.md·反复确认的I日路线 | 操作示意·非现场录屏 | #Minecraft Demo | 启动：打开index.html | 写入 | mc-bnl/SFADME md | 操作：WASD移动 | S检查README的行数 | 读回像没变 | 也许写入没有生效？ | 再写一次...第8/22次 | 还记得刚才吗？ | AI改了22次README
+099.7s	日志案例图扣README环 | 还记得吗？同一个README，改了22次。 | README.md·反复确认的I日路线 | 操作示意·非现场录屏 | #Minecraft Demo | 启动：打开index.html | 写入 | mc-benrl/SFADMF md | 操作：WASD移动 | $检查README的行数 | 读回像没变 | 也许写入没有生效？ | 再写一次...第22/22次
+100.5s	具体接作示意PTC专用力独立展示，原例调用 | 先让工具反馈更明确：这三行，到底写进去没有？ | README.md·用实际读回的内容说话 | 操作示意·非现场录屏 | #Minecraft Demo | 启动：打开index.html | 操作：ASD移动 | 先让工具反馈更明确
+101.4s	具体提作示意：PTC专用力独立展示，原案例调用 | 先让工具反馈更明确：这三行，到底写进去没有？ | README.md·用实际读回的内容说话 | 操作示意·非现场录屏 | #Minecraft Demo | 启动：打开index.html | 工 | ops_inspect,local_Sle- mc-bencdh/READMF.md | 操作：WASD移动 | UTF-8·读回事实 | $ ops_inspe | 先让工具反馈更明确
+102.2s	具体接作示意PTC专用力独立展示，原例调用 | 先让工具反馈更明确：这三行，到底写进去没有？ | README.md·用实际读回的内容说话 | 操作示意·非现场录屏 | #Minecraft Demo | 启动：打开index.html | 工 | opsinspect,JocaUSile- mc-beochy/READMF.md | 操作：WASD移动 | UTF-8-读回事实 | $ops_inspect_local_file | Minecr
+103.1s	具体接作示意PTC专用力独立展示，原例调用 | 先让工具反馈更明确：这三行，到底写进去没有？ | README.md·用实际读回的内容说话 | 操作示意·非现场录屏 | #Minecraft Demo | 启动：打开index.html | 工 | ops_inspect,_Jocal_Sle- mc-bench/READMFmd | 操作：WASD移动 | $ops_inspect_local_file | Minecraft Demo | 启动：打开index.html | 操作：WASD移动 | 读回三行，中文正常 | 不用再猜有没有写进去
+104.7s	具体接作示意PTC专用力独立展示，原例调用 | 先让工具反馈更明确：这三行，到底写进去没有？ | README.md·用实际读回的内容说话 | 操作示意·非现场录屏 | #Minecraft Demo | 工 | 启动：打开index.html | - opsinspect_Jocal_Sle- mc-bencdy/READMF.md | 操作：WASD移动 | $ops_inspect_local_file | Minecraft Demo | 启动：打开index.html | 操作：WASD移动 | √中文正常·三行内容对上了
+105.5s	具体操作示意·PTC专用能力独立展示，原案例调用 | 一次连着做完：复制快照，再核验它。 | run_code-ops_bash·不在两步之间重新问模型 | 操作示意·非现场录屏 | cp README.md snapshot/README.md | WC-1README.md | cmp README.md snapshot/README.md | 更长、引号更多的脚本-scriptpath，不在JSON里硬塞多层转义 | 复制、数行数、比较 | 连着验证，不再问一轮
+106.9s	具体操作示意·PTC专用能力独立展示，原案例调用 | 一次连着做完：复制快照，再核验它。 | run_code-ops_bash·不在两步之间重新问模型 | 操作示意·非现场录屏 | cpREADME.mdsnapshot/README.md | C-1README.md | 工目润-opsba，塑期，数行政，比技 | cmp README.md snapshot/README.md | scp→wC-1→cmp | 更长、引号更多的脚本-scriptpath，不在JSON里硬塞多层转义 | 复制、数行数、比较 | 连着验证，不再问一轮
+108.1s	具体操作示意·PTC专用能力独立展示，原案例调用 | 一次连着做完：复制快照，再核验它。 | run_code-ops_bash·不在两步之间重新问模型 | 操作示意，非现场录屏 | cp README.md snapshot/README.md | WC-1README.md | 工目润-opsba.复制.政行数.比校 | cmp README.md snapshot/README.md | $cp→wC-1→cmp | 3 README.md | snapshot matches | exitCode:0 | 更长、引号更多的脚本-scriptpath，不在JSON里硬塞多层转义 | 复制、数行数、比较 | 连着验证，不再问一轮
+109.7s	具体操作示意·PTC专用能力独立展示，原案例调用 | 一次连着做完：复制快照，再核验它。 | run_code-ops_bash·不在两步之间重新问模型 | 操作示意，非现场录屏 | cp README.md snapshot/README.md | WC-1README.md | 工目润-opsb.复.政行数.比校 | cmp README.md snapshot/README.md | scp→wC-1→cmp | 3 README.md | snapshot matches | exitCode:0 | 更长、引号更多的脚本-scriptpath，不在JSON里硬塞多层转义 | √写入成功，快照一致。不必再写。
+110.5s	具体操作示意·PTC专用能力独立展示，原案例调用 | 复制四个文件：一次预检，一次执行，一次核验。 | ops_batch.copy·全部预检后才开始 | 操作示意·非现场录屏 | README.md | index.html | style.css | world.js | 预检：目标不覆盖、路径不穿链接 | 复制四个文件 | 先预检，再执行
+112.2s	具体操作示意·PTC专用能力独立展示，原案例调用 | 复制四个文件：一次预检，一次执行，一次核验。 | ops_batch.copy·全部预检后才开始 | 操作示意，非现场录屏 | README.md | 复制中 | index.html | 目一复制中 | style.css | 一复制中 | world.js | 制中 | done:4/4-failed:0 | 复制四个文件 | 先预检，再执行
+113.0s	具体操作示意·PTC专用能力独立展示，原案例调用 | 复制四个文件：一次预检，一次执行，一次核验。 | ops_batch.copy·全部预检后才开始 | 操作示意·非现场录屏 | README.md | √SHA-256-致 | index.html | √SHA-256-致 | style.css | √SHA-256致 | world.js | √SHA-256-致 | done:4/4-failed:0 | 校验一致，再宣布成功
+114.7s	具体操作示意·PTC专用能力独立展示，原案例调用 | 复制四个文件：一次预检，一次执行，一次核验。 | ops_batch.copy·全部预检后才开始 | 操作示意·非现场录屏 | README.md | √SHA-256-致 | index.html | √SHA-256-致 | style.css | √SHA-256致 | world.js | √SHA-256-致 | done:4/4-failed:0 | √不是一句成功，而是验证过的结果。 | 校验一致，再宣布成功
+115.5s	具体操作示意·PTC专用能力验立展示，原案例调用 | 如果结果不确定呢？别盲目再做一遍。 | 一个失败分支·按状态接验，而不是福环重试 | 操作示意非现场录屏 | 复制world.js→snapshot/world.js | 执行中断：effectState=unknown | 工国用 | 先检查目标和审计记录 | 重试→重试一重试 | 如果结果不确定 | 先核验，不要盲目重试
+116.9s	具体操作示意，PTC专用能力独立展示，原案例调用 | 如果结果不确定呢？别盲目再做一遍。 | 一个失致分支·按状态接验，而不是福环重试 | 操作示意，非现场录屏 | 复制world.js→snapshot/world.js | 执行中断：effectState=unknown | 工用 | 先检查目标和审计记录 | sops_工esult·查这项审计详情 | state:unknown | 垂试重试重试 | nextAction:ins | 停止窗量试 | 如果结果不确定 | 先核验，不要盲目重试
+117.7s	具体操作示意，PTC专用能力独立展示，原案例调用 | 如果结果不确定呢？别盲目再做一遍。 | 一个失致分支·按状态接验，而不是福环重试 | 操作示意，非现场录屏 | 复制world.js→snapshot/world.js | 执行中断：effectStateunknown | 工用 | 先检查目标和审计记录 | $ops_result·查这项审计详情 | state:unknown | 重试一重试—重试 | nextAction: inspect postconditions | 不要自动重试这项操作 | 先核验：需要决策时再交给模型。 | 如果结果不确定 | 先核验，不要盲目重试
+119.7s	具体操作示意，PTC专用能力独立展示，原案例调用 | 如果结果不确定呢？别盲目再做一遍。 | 一个失致分支·按状态接验，而不是福环重试 | 操作示意非现场录屏 | 复制world.js→snapshot/world.js | 执行中断：effectStateunknown | 工用 | 先检查目标和审计记录 | $ops_esult·查这项审计详情 | state:unknon | nextAction: inspect postconditions | 不要自动重试这项操作 | 先核验：需要决策时再交给模型
+120.5s	具体操作示意·PTC专用能力独立展示，原案例调用 | 验证闭环留在程序里，模型拿到可交付的事实。 | run_code·本地验证-一张结果回执 | 操作示意·非现场录屏 | 写入 | 写入、检查、必要修正 | 最后给模型一张回执
+121.9s	具体操作示意·PTC专用能力独立展示，原案例调用 | 验证闭环留在程序里，模型拿到可交付的事实。 | run_code·本地验证-一张结果回执 | 操作示意·非现场录屏 | 写入√ | 读回√ | 比较√ | 必要修正 | 写入、检查、必要修正 | 最后给模型一张回执
+122.7s	具体操作示意·PTC专用能力独立展示，原案例调用 | 验证闭环留在程序里，模型拿到可交付的事实。 | run_code·本地验证-一张结果回执 | 操作示意·非现场录屏 | 写入√ | 读回√ | 比较√ | 必要修正√ | 行·snspshotOK | 中间记录留在本地；不再每一步打断模型、制造新的怀疑 | 写入、检查、必要修正 | 最后给模型一张回执
+124.7s	具体操作示意·PTC专用能力独立展示，原案例调用 | 验证闭环留在程序里，模型拿到可交付的事实。 | run_code·本地验证-一张结果回执 | 操作示意·非现场录屏 | 写入√ | 读回√ | 比较√ | 必要修正√ | 交付：文件已写入，快照一致。 | 中间记录留在本地：不再每一步打断模型、制造新的怀疑。
+125.5s	独立工具演示c1100k_bate结果文本计数，非模型用量 | 只问‘有多少处”，为什么要把每一处都读一遍？ | 搜索api/V1·200个文件/1,000处匹配 | 操作示意·非现场录屏 | 问题：api/v1一共有多少处？ | ops_grep({ pattexn:*api/v1 | handler-eeo.js:api/v1/resource/e | handler-0e1.js-ap1/v1/xesource/1 | handler-082.js-api/v1/resource/2 | handler-003.js:ap1/v1/resource/3 | handler-004.js-api/v1/resource/4 | handler-ee5.js-ap1/v1/resource/5 | handler-0e6.js-ap1/v1/resource/6 | 只问有多少处 | 就不用回一千行命中
+128.6s	独立工具演示c1100k_bate结果文本计数，非模型用量 | 只问‘有多少处”，为什么要把每一处都读一遍？ | 搜索api/V1·200个文件/1,000处匹配 | 操作示意，非现场录屏 | 问题：api/v1一共有多少处？ | 工用·opsgp·统计匹配致量 | ops_grep({ pattern:"api/v1", | outputMode:count}) | hac1er-000.15 | hangler-001.j0 | ag1/v1/xesource/a | nc1er-002.16a0f/3/res0u1c/2 | ap1/v3/resosrce/1 | tod1e1-004. | handler-ee3.js-aot/va/fesoures/3 | handler-006.16-ap1/v1re0ouroc/5 | hand2e1-006.36-ap1/vl/eg0utc/6 | Nend3ez-887-15 -: 8p1/v1/retsu(tce/7 | 只问有多少处 | 就不用回一千行命中
+129.4s	独立工具演示c1100k_bate结果文本计数，非模型用量 | 只问‘有多少处”，为什么要把每一处都读一遍？ | 搜索api/V1·200个文件/1.000处匹配 | 操作示意·非现场录屏 | 问题：api/v1一共有多少处？ | 工用·pp·统计匹配数量 | ops_grep({ pattern:"api/v1", | outputMode:count*}) | 1,000 | 处匹配·数量已 | 只回政量，不回千行命中 | 只问有多少处 | 就不用回一千行命中
+130.2s	独立工具演示·cl10ek_base结果文本计数，非模型用量 | 只问‘有多少处”，为什么要把每一处都读一遍？ | 搜索api/V1·200个文件/1,000处匹配 | 操作示意·非现场录屏 | 问题：ap1/v1一共有多少处？ | 工具调用·opsgrep·统计色配股量 | ops_grep((pattern:"api/v1", | outputMode:count}) | 1,000 | 只卧数量，不图千行命中 | 匹配·数量已经足够回答
+131.1s	独立工具演示·cl10ek_base结果文本计数，非模型用量 | 只问‘有多少处”，为什么要把每一处都读一遍？ | 搜索api/v1·200个文件/1,000处匹配 | 操作示意·非现场录屏 | 问题：api/v1一共有多少处？ | ops_grep({pattern:"api/v1', | 工具调用·opsgrep·统计色配股量 | outputMode:“count"3) | 1,000 | 处匹配·数量已经足够回答 | 只回数量 | 结果文本token少92.6%
+131.9s	独立工具演示·c11ek_bas果文本计数，非模型用量 | 只问‘有多少处”，为什么要把每一处都读一遍？ | 搜索api/V1·200个文件/1,000处匹配 | 操作示意·非现场录屏 | 问题：api/v1一共有多少处？ | ops_grep（{pattern:*api/v1", | 工具调用·opsp·统计色配股量 | outputMode:count}) | 1,000 | 处匹配·数量已经足够回答 | 结果文本token | 36,055-3,408 | 减少92.6% | 只回数量 | 结果文本token少92.6%
+134.7s	独立工具演示·cl10ek_base结果文本计数，非模型用量 | 只问“有多少处”，为什么要把每一处都读一遍？ | 搜索api/V1·200个文件/1,000处匹配 | 操作示意·非现场录屏 | 问题：api/v1一共有多少处？ | 工具调用·op·统计色配股量 | ops_grep((pattern:"api/v1", | outputMode:“count}) | 1,000 | 处匹配·数量已经足够回答 | 结果文本token | 36,055→2,653 | 减少92.6%
+135.5s	独立工具演示·cl10ek_base继果文本计数，非模型用量 | 两百行执行结果：先看眼前需要的十行。 | ops_result-本地存完整结果，分页取path/status | 操作示意·非现场录屏 | 本地完整结果·200行 | handler-Dee.js - hash - lines - verbose details. | handlez-Del.gs- hash - Lines-- vetbose details. | 完整结果没有删除：需要下一页时，再按引用取。 | 两百行结果，先取十行 | 只看文件和状态
+136.3s	独立工具演示·cl1k_base随果文本计数，非模型用量 | 两百行执行结果：先看眼前需要的十行。 | ops_result-本地存完整结果，分页取path/status | 操作示意·非现场录屏 | 本地完整结果·200行 | 工具网用-p·只取+行pus | handler-Dee.js-hash.lines·verbose details. | handler-oo1.js-hash.lines-verbose details. | handler-002.js·hash-1ines-verbose details. | handler-@e3.js·hash.1ines·verbose details- | handler-0o4.js·hash.lines·verbose details | handler-0e5.js-hash·lines-verbose details. | handler-ee6.js·hash.lines·verbose details. | handler-oo7.js-hash·lines·verbose details | 完整结果没有删除：需要下一页时，再按引用取 | 两百行结果，先取十行 | 只看文件和状态
+137.8s	独立工具演示·cl1k_base随果文本计数，非模型用量 | 两百行执行结果：先看眼前需要的十行。 | ops_result-本地存完整结果，分页取path/status | 操作示意·非现场录屏 | 本地完整结果·200行 | limit:10 | 工具用·p·只取十行p | handler-Dee.js.hash.lines-verbose details. | handler-oo1.js-hash.lines-verbose details. | fields: | handler-0e2.js·hash-1ines-verbose details- | path./status | handler-@e3.js·hash.1ines·verbose details. | handler-eee.js | comploted | handler-0@1.js/completed | handler-oe5.js-hash-lines-verbose details | handler-@@2.js√completed | handler-ee6.js·hash.lines·verbose details. | handler-@e3.js/ completed | handler-oe7.js.hash·lines.verbose details | handler-ee4.jscompleted | 完整结果没有删除：需要下一页时，再按引用取 | 本页10行·其余190行仍可取 | 两百行结果，先取十行 | 只看文件和状态
+138.6s	独立工具演示·cl1k_base随果文本计数，非模型用量 | 两百行执行结果：先看眼前需要的十行。 | ops_result-本地存完整结果，分页取path/status | 操作示意·非现场录屏 | 本地完整结果·200行 | limit:10 | 工具到用·op·只取+行pu | handler-0oo.jo | handler-001.js | fields: | handler-002.js | handler-003.js | handlez-eoe.js/completed | handler-004.js | handler-o01.js√completed | handler-005.js | handler-@02.js√completed | handler-006.js | handler-@e3.js √completed | handler-007.js | handler-004.js√completed | 完整结果没有删除：需要下一页时，再按引用取。 | 本页10行·其余190行仍可取 | 两百行结果，先取十行 | 只看文件和状态
+139.7s	独立工具演示·cl1k_base随果文本计数，非模型用量 | 两百行执行结果：先看眼前需要的十行。 | ops_result-本地存完整结果，分页取path/status | 操作示意·非现场录屏 | 本地完整结果·200行 | limit:10 | 工月用-ps只取十行pat | handler-0oo.js | handler-001.js | fields: | handler-002.js | handler-003.js | handler-000.js√completed | handler-004.js | handler-0e1.js√completed | handler-005.js | handler-002.js√completed | handler-006.js | handler-ea3.js √completed | handler-007.js | handler-084.js√completed | 完整结果没有删除：需要下一页时，再按引用取。 | 本页10行-其余190行仍可取 | 两百行结果，先取十行 | 只看文件和状态
+140.5s	独立工具演示·cl10ek_base继果文本计数，非模型用量 | 两百行执行结果：先看眼前需要的十行。 | ops_result-本地存完整结果，分页取path/status | 操作示意·非现场录屏 | 本地完整结果·200行 | limit: 10 | 工具用·op·只取十行pttt | handler-000.js | handler-001.js | fields: | handler-02.js | path/status | handler-0e3.je | handler-e0e.js√completed | handler-004.js | handler-0e1.js√completed | handler-005.js | handler-0e2.js√conpleted | handler-006.js | handler-@e3.js √completed | handler-007.js | handler-034.js √completed | 完整结果没有删除；需要下一页时，再按引用取。 | 本页10行·其余190行仍可取用 | 其它结果仍可取回 | 本页文本token少99.1%
+144.7s	独立工具演示·cl10ek_base结果文本计数，非模型用量 | 两百行执行结果：先看眼前需要的十行。 | ops_result-本地存完整结果，分页取path/status | 操作示意·非现场录屏 | 本地完整结果·200行 | limit: 10 | 工具用·op·只取十行pttt | handler-000.js | handler-001.js | fields: | handler-002.js | path/status | handler-0e3.je | handler-eo0.js√completed | handler-004.js | handler-eo1.js√completed | handler-005.js | handler-0e2.js√completed | handler-006.js | handler-@e3.js √ completed | handler-007.js | handler-004.js√completed | 完整结果没有删除；需要下一页时，再按引用取。 | 本页10行·其余190行仍可取 | 结果文本token | 14,693-138 | 减少99.1%
+145.5s	独立工具演示·cl10ek_base继果文本计数，非模型用量 | 复制两百个文件：两百张回执，还是一张汇总？ | ops_batch·验证完再汇总，详情留在本地 | 操作示意·非现场录屏 | 每个文件都已核验·不把每条详细回执塞给模型 | 复制两百个文件 | 不必两百次向模型汇报
+148.2s	独立工具演示·cl10ek_base继果文本计数，非模型用量 | 复制两百个文件：两百张回执，还是一张汇总？ | ops_batch·验证完再汇总，详情留在本地 | 操作示意·非现场录屏 | √ | 日√ | 日√ | 时√ | 每个文件都已核验·不把每条详细回执塞给模型 | 复制两百个文件 | 不必两百次向模型汇报
+149.1s	独立工具演示·cl10ek_base继果文本计数，非模型用量 | 复制两百个文件：两百张回执，还是一张汇总？ | ops_batch·验证完再汇总，详情留在本地 | 操作示意，非现场录屏 | 一张经过验证的回执 | done:200 | failed:0-unknown:0 | detailsRef-随时查详情 | 复制两百个文件 | 不必两百次向模型汇报
+149.9s	独立工具演示·cl10ek_base继果文本计数，非模型用量 | 复制两百个文件：两百张回执，还是一张汇总？ | ops_batch·验证完再汇总，详情留在本地 | 操作示意，非现场录屏 | 一张经过验证的回执 | done:200 | 200个动作-一张回执 | ed:0-unknown:0 | detailsRef-随时查详情
+150.7s	独立工具演示·cl100k_base继果文本计数，非模型用量 | 复制两百个文件：两百张回执，还是一张汇总？ | ops_batch·验证完再汇总详情留在本地 | 操作示意·非现场录屏 | 一张经过验证的回执 | done:200 | 200个动作-一张回执 | failed: 0 - unknown: 0 | detailsRef→随时查详情 | 验证汇总，详情留在本地 | 结果文本token少99.4%
+151.5s	独立工具演示·cl100k_base继果文本计数，非模型用量 | 复制两百个文件：两百张回执，还是一张汇总？ | ops_batch·验证完再汇总详情留在本地 | 操作示意·非现场录屏 | 一张经过验证的回执 | done:200 | failed: 0 - unknown: 0 | detailsRef→随时查详情 | 结果文本token | 14,693-8,19 | %6 | 验证汇总，详情留在本地 | 结果文本token少99.4%
+154.7s	独立工具演示·cl100k_base继果文本计数，非模型用量 | 复制两百个文件：两百张回执，还是一张汇总？ | ops_batch·验证完再汇总详情留在本地 | 操作示意·非现场录屏 | 一张经过验证的回执 | done:200 | failed: 0- unknown: 0 | detailsRef→随时查详情 | 结果文本token | 14,693-83 | %66
+155.5s	日志重滨7案例数据，左4d11a53b·右842281 | X | 0.0 | 标准式11 | dsh-ops+PTC | 边行号
+156.3s	日志重演/案例数据：左4g13530·右842281 | 2.4 | 标准模式11 | dsh-ops+PTC542 | 同一道题，两种开法
+157.5s	日志重演/案例数据：左4g13530·右842281 | 12.0 | 标准模式11 | dsh-ops+PTCb2 | M24 | CEA | IETP | 证中 | 11.942 | 同一道题，两种开法
+158.3s	日志重滨7案例数据：左4d11a53b·右842281e | 18.4 | 标准模式l1 | dsh-ops+PTC+042 | A | 人 | 079.544 | 27,282.2
+159.1s	日志重演/案例数据：左411530·右42281 | 25.1 | 标准模式1 | dsh-ops+PTC842 | bn/4du53 | -1 | 行中 | 27,2820.05 | 右边：先写整段程序
+159.9s	日志重演/案例数据：左411530·右42281 | 31.5 | 标准模式11 | dsh-ops+PTC2 | MM] | -t | WHHL. | 行中 | 证行中 | 右边：先写整段程序
+160.7s	日志重演/案例数据·左4d11a53b·右e842281e | 37.9 | 标准模式11 | dsh-ops+PTC | 0842 | NNI-L | S-HENLCMA | 通行中 | 行中 | 85.543 2.95 | 右边：先写整段程序
+161.6s	日志重演/案例数据·左4d11a53b·右e842281e | 44.5 | 标准模式411 | dsh-ops+PTC*2 | LC'HL | ovrureare.p'.ea | Nne-',. | 选行中 | 130,584 4.37 | 左边：一步一步亲自开
+162.4s	日志重演/案例数据·左4d11a53b·右e842281e | B8 5x | 50.9 | 月月-时网 | 标准模式41 | dsh-ops+PTC842 | .. | La,w]. | C行中 | C行 | 225,144 7.7% | 0 0.05 | 左边：一步一步亲自开
+163.2s	日志重演/案例数据·左4d11a53b·右e842281e | 57.6 | 标准横式411 | dsh-ops+PTC2 | B54-CIN | I'EC- | sesttuos', cu, | a', ]. | 8600- | ,me], | 000-141 | TE12P | 通行中 | 249,744 1.05 | 0 0.05 | 左边：一步一步亲自开
+164.2s	日志重演/案例数据·左4d11a53b·右e842281e | 65.6 | 月月-时网 | 标准视式4011 | dsh-ops+PTC | e842 | 4m5lb | 4042291e | IEA | SAAOMA | 1'x-vsoc', ]. | (teaeers', w], | ' | f'mvvimeae.',rmdees), | ['w.va,m], | 1 | Ereo  way osg ine nvt | 行 | 275,974 9.55 | 0:01
+165.0s	日志重演/案例数据·左4d11a53b·右e842281e | 72.0 | 标准模式4d11 | dsh-ops+PTC842 | nch/ 4dlla53s | w-1 | 22100 | Fnal syk iand line cosnt | I'K-ovue | (w-e.):acah] | Curt pt | 1纶%2 | 01 168C tok | 行中 | 365,40912.6 | 0.0%
+165.8s	日志重演/案例数据·左4d11a53b·右e842281e | 78.4 | 标准模式4d11 | dsh-ops+PTC | 842 | bench / 4dlla53 | C入 | . | C | REAOMInd | HORTEN | 1轮2 | 01390C 40 | 进中 | 51E19 | 0.0& | 行中 | 396,200 13.6% | 33,793 1.25 | 程序连续执行 | 九个动作，再修一次
+166.6s	日志重演/案例数据·左4d11a53b·右e842281e | 85.1 | 标准模式4d11 | dsh-ops+PTC2 | 4fla53s | areo | SLA | LA | 入 | //- | / | ac-o/e/n,36 | 125100 | 518 teta1 | 进行中 | 进行中 | 428,187 14.7% | 33.7931.2% | 程序连续执行 | 九个动作，再修一次
+167.4s	日志重演/案例数据·左4d11a53b·右e842281e | 91.5 | 标准模式4d11 | dsh-ops+PTC2 | dxrch/ 4dma5R | 0228e | 5o#total | YRIAOMLnO | 5 | Chek | 79 ac-ben | 39 ac-benchy/inder.ttal | 96ac-benc/e/et.s | Sae0-bench/sec/aa5n.3s | 587 teta1 | 量生6个营2月507行 | 0 eXuk | 进行中 | 竞成7 | 496,748 | 17.5% | 右边交付：3步 | 只用了89.7秒
+168.2s	日志重演/案例数据.左4d11a53b·右e842281e | 97.9 | 标准模式 | dsh-ops+PTC842 | 510tets2 | ac-senca/styla.css | ALPW | //006.2 | ser tetsa | 9407s | 605'409 | LM,A35 | 右边交付：3步 | 只用了89.7秒
+169.1s	日志重演/案例数据·左4d11a53b·右e842281e | 104.5 | 标准模式 | dsh-ops+PTC542 | 82704 | GRANMRAMA | Frigl Je ud | 右边交付：3步 | 只用了89.7秒
+169.9s	日志重演/案例数据·左4d11a53b·右e842281e | 发x | 110.9 | 标准模式1 | nc-beh/. | 4dtlaS1o | README际/45 | dsh-ops+PTC2 | YB | E人 | Reosunt aed iyritei.ctedk | m-CREADNEa | mc-beONREADME.g | RC-teNRAOMEd | 91298 | B Rsk | 通行申 | 右边交付：3步 | 只用了89.7秒
+170.7s	日志重演/案例数据·左4d11a53b·右842281e | 117.6 | 标准模式11 | mc-bench/ 4dtta53b | README指F1/48 | dsh-ops+PTCe42 | C3E人·cbenh | 3EARAM | SeTwlnecoont | C 3I人ecbMRIACMD | Recoart and pnstax chiec | cbendIADMLnd | CE人 ·eCnRACMLnd | R9.90 D/4 3NOYB D8D - 4-85 ° | 3E人RADMLd | B0-9 | P1地9 | 6As | 行中 | 963,796 33.2 | 左边才刚进入README循环
+172.7s	日志重演/案例数据·左4d11a53b·右842281e | 133.6 | 标准模式41 | nc-bench/ 4dmad1b | READE148 | C可入3ADME | dsh-ops+PTC2 | 3MRDADMLm | CSAADd | AE | ）.Seety ou | 入RM | CSXE入m-tnRADMLmd | C人RAM | 13Mk - | 80019% | 进行中 | 1,269,78943.7% | 左边才刚进入README循环
+173.5s	日志重演/案例数据·左4d11a53b·右842281e | 140.0 | 标准模式4 | mc-bench/4m | READMEF20/48 | CT人3RADME | dsh-ops+PTC42 | - | 3MAM | CARAM | Ee9eyRACME n | CE入 | p45 | CXEAPNRAMn | EM | 人mMRADM | md.RTADME du | 门1p | 1 - 0.99% | 行中 | 1,362,49440.%
+174.3s	日志重演/案例数据·左4d11a53b·右842281e | 146.4. | 标准模式 | me-bench/ | 4dltas3b | RAO24/48 | 行 | dsh-ops+PTC542 | e-9 - Wy RADME Ier cou | [SEXn-beaSADMEnd | C3人ecbRIADMLn | En-bNNADMLe | e | Nueed RTAOME Ou | CE人cbEADMLnd | RADE24 s | 5E人M | Ohdk wt | 21E69 | 16M Iok - 898M中 9% | 进行中 | 1,554,72253.5% | 这段循环，又走了48步
+175.1s	日志重演/案例数据·左4d11a53b·右e842281e | 153.1 | 标准模式4011 | nic-bench/ 4dta53b | README情际27/48 | PA - V S | dsh-ops+PTC42 | ISje9 - fioal rje and witod | C | AM | C人AM | liNmbdRACMEa | DS入-bRADME | 2 | Slfiee  Oed whes | C国人mc-bR[AMEm | EFieH  Veny R[ADML(0 | 1M k | 99% | 进行中 | 期证:109 | 1,703,85156.0% | 这段循环，又走了48步
+177.2s	回1x·月月一时间此 | 日志重演/案例数据·左4d11a53b·右e842281e | 169.6 | 标准模式411 | READML/45 | D人-benRLADMnd | dsh-ops+PTC2 | . S/ie4 Wrly READMEnoe 24 Inet | C RAmbecREADMEnd | 90090-499 | .Fi9yRDME cot cc | CACAMEd | 8OedRAMEseanflee | A-AOd | CE人c-bnoREADME | .OeAre | C NEAmc-bmoVEADMLnd | Oek RACMES | 1E55p | 2.1M t8 - W9.8 | 进行中 | 2.066.35471.3%
+180.0s	日志重演/案例数据·左4d11a53b·右e842281e | 标准模式4011 | 192.0 | mc-binch/ 4dtta53b | README474步 | dsh-ops+PTC2 | . SeHF - Cheo README siee anvHInei | . 区e-9 - Dvnp README tnes | D A : c-bend/RADM[,sd | 3. BFGB9 - WNy README JInes and syic | -mAOMd | .运e Wily RUADME Ine co | AEd | P- | -OEADE | c-bn可AM | 23MI | 通行中 | 2,789,478 96.0%
+180.8s	日志重演/案例数据·左4d11a53b·右e842281e | 标准模式4011 | 198.4 | mc-bonch/ 4dtfa53b | .Se - O READMLt and Inc | dsh-ops+PTC2 | . e9 - Ovep R[ADM[ twes | C入AM | .B -Wy RADMESe | RC-OIADMEmd | .ErieWny RUD in | sc-benNRIADMEmd | Ohod READMS[ foe | D-AM | tos RIADME buea | 完成1904 | 左边才到站：70步 | 2.905.841_100 | 用了198.4秒
+181.7s	日志重演/案例数据·左4d11a53b·右e842281e | 198.4 | 标准模式41 | dsh-ops+PTCB42 | iwpar kr3wo weo - 0e8 | s09 teta1 | Nityls.09s | tetal | 18.4 | R17 | 104,835 3.55 | 2,995,843 | 左边才到站：70步 | 用了198.4秒
+182.5s	日志重演/案例数据·左4d11a53b·右842281e | 198.4 | 标准模式41 | dsh-ops+PTC | 042 | bh/45 | KOMEBM4/49 | e04221 | Efe9 - OedIAM Rx) | 519total | 69158 | MBAOMUM | zrieo | CIREE | Dps/e-o6c | 2000 | CREC RACAE | /- | c-/sr/w6.s | / | (85-SA) | 587 tetal | sntpthet O | EROR. | -个 | 2MR | 成：90.4 | TE1 | 0.:9% | .09.7s | 2,905,641100.0 | 104,835 3.5% | 左边才到站：70步 | 用了198.4秒
+184.7s	日志重演/案例数据·左4d11a53b·右842281e | 198.4 | 标准模式4011 | dsh-ops+PTC842 | 3/4md3 | RLADNS | 4/49 | s422 | AEA | ZT | A | 48152 | 510total | MRUADMEe | MSUADMSI | hRIACMnd | 9ac-/tye.css | 1 0WOU1UAOME | 06ac-//. | //-90 | areo | 587tetal | snaphet ox | 其12个 | 1.1279 | 112Mk | 成190.4 | 成09.7 | 2,905,841100.05 | 504,8353.0%
+185.5s	日吉重演/案例数据·4G11a53b/e8422810 | 同一道题，少绕多少弯路？ | 标准模式 | dsh-ops+PTC
+186.3s	日吉重演/案例数据·4G11a53b/e8422810 | 同一道题，少绕多少弯路？ | 标准模式 | dsh-ops+PTC | 模型步骤 | 70步 | 3步 | 23.3x | 70步，变成3步
+187.1s	日吉重演/案例数据·4G11a53b/e8422810 | 同一道题，少绕多少弯路？ | 标准模式 | dsh-ops+PTC | 模型步骤 | 70步 | 3步 | 23.3x | 实际任务时间 | 180.7S | 81.7S | 2.2x | 70步，变成3步
+188.0s	日吉重演/案例数据·4G11a53b/e8422810 | 同一道题，少绕多少弯路？ | 标准模式 | dsh-ops+PTC | 模型步骤 | 70步 | 3步 | 23.3x | 实际任务时间 | 198.4s | 89.7s | 2.2x | 996,33 | 35,96 | 70步，变成3步
+190.0s	日志重演/案例数据.4d11a53b/e842281e | 同一道题，少绕多少弯路？ | 标准模式 | dsh-ops+PTC | 模型步骤 | 70 步 | 3步 | 23.3x | 实际任务时间 | 198.4s | 89.7 s | 2.2x | 案例总token | 2,905,841 | 104,835 | 27.7x | 198.4秒，变成89.7秒
+191.2s	日志重演/案例数据.4d11a53b/e842281e | 同一道题，少绕多少弯路？ | 标准模式 | dsh-ops+PTC | 模型步骤 | 70 步 | 3步 | 23.3x | 实际任务时间 | 198.4s | 89.7 s | 2.2x | 案例总token | 2,905,841 | 104,835 | 27.7x
+192.1s	日志重演/案例数.4d11a53b/e842281e | 同一道题，少绕多少弯路？ | 标准模式 | dsh-ops+PTC | 模型步骤 | 70 步 | 3步 | 23.3x | 实际任务时间 | 198.4s | 89.7 s | 2.2x | 案例总token | 2,905,841 | 104,835 | 27.7x | 右边已经交付，左边仍在README循环。省下的，是一次次重复确认。 | 本案例总token少27.7倍
+195.0s	日志重演/案例数据·4d11a53/842281 | 同一道题，少绕多少弯路？ | 标准模式 | dsh-ops+PTC | 模型步骤 | 70 步 | 3步 | 23.3x | 实际任务时间 | 198.4s | 89.7 s | 2.2x | 案例总token | 2,905,841 | 104,835 | 27.7x | 右边已经交付，左边仍在README循环。省下的，是一次次重复确认。
+200.0s	同一道题，少绕多少弯路？ | 标准模式 | dsh-ops+PTC | 模型步骤 | 70步 | 3步 | 23.3x | 实际任务时间 | 198.4s | 89.7 s | 2.2x | 案例总token | 2,905,841 | 104,835 | 27.7x | 右边已经交付，左边仍在README循环。省下的，是一次次重复确认。
+200.8s	dsh-ops 0.3.0 | 开发中版本 | .主DSH0.2.0-IC.2 | 让模型决定做什么 | 让模型决定做什么
+204.2s	dsh-ops 0.3.0 | 开发中版本 | 宿主DSH0.2.0-Ic.2 | 让模型决定做什么 | 终结无尽报错循环 | 终结无尽报错循环
+205.1s	dsh-ops0.3.0 | 开发中业 | .8主05x0:2.0-tc.2 | 让模型决定做什么 | 终结无尽报错循环 | 09H食返名（411/8494/842） | vsage Difl assistant/message.dhitavssge; | 0SK e.2.0-re.2 RIT, Copyr3ght (e) 2826 Deep5eek. | dsh-os KIT (R) KTT MO Aahe2.0) | 硬型 deepseekv4.1 fas方8由, | B23R型6R2力) deepseek-T1ash), | Gesst / Gesst Mono / Inter. / Moto Sans SC / Moeterrat | 字 SIL 0FL 1.1 | 齐期为真实机优件按业注染 | OSHRH. | (htt:/grtha.coe/vc-dun/fastctx); | Thls ptedact 1neiudes Faxi0ix | 928 (3) 1 | oT: Tho. Aacta L1cense 2.8 | 终结无尽报错循环
+206.4s	dsh-ops0.3.0 | 开发中级车 | 8王05x0.2.0-1o.2 | 让模型决定做什么 | 终结无尽报错循环 | 09话日（4011/8494/42） | ussge Bft asststant/eessoge.dats.usage: | SHe.2.8-r.2xIT,Copytgt （e)2825 Depeek | dsh-opsKTT (RTIR9 KTT AOAache-2.0) | 型 6esek v4.1 f3ash (方自, | B去国型R记力deepseek-flash), | Gesst / Gesst Mono / Tnter / sote Sans SC / lonteerrat | 字体SELOFL1.1 | 面力0真实续件位量发注染 | FastCtx | Thss groduct includee FastCtx | (https://gsthub.con/ye-duan/fastetx). | Copytight (e)2e26vc-duan, | 别总tn；导定收量证 | used undet the Apache License 2.e. | 立制，不代质Deeeek有方立场成用
+209.6s	dsh-ops0.3.0 | 开龙中本 | 让模型决定做什么 | 终结无尽报错循环 | 09H我话日（4011/8494/842等） | uoge BB assistant/oossege.dats.utsgp | dsh-0gs ITT (&疗 3ZT ANO Aache-2.0) | 提型dpsekv4.1 flash方通自由, | DSH 0.2.8-zc.2 RTT, Copytight (c) 2826 DeepSeek | 日达接设证力depceek-fiash) | Getet / Gesst toso / Lntet / siets Sans SC / lsnteerrat | T°11011986 | Fastots | BEHRR. | (https://githu.cos/ye-dgan/tawtetx), | This ptodact sncludes FestCtx | Copytight (e) 2825 ye-duan, | t；定证 | used undet the Acache Licente 2.e. | 推立，不代表Deek官方应场式育
