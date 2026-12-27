@@ -8,17 +8,18 @@
 - 结论用运行结果说话：跑测试 / CDP 截图 / 数据，不虚报。
 
 ## 红线
-- 只改 `D:\onedrive\Desktop\DuanCengAction`、`D:\AndroidProjects\_v24`、`D:\AndroidProjects\_opwork` 下的文件；不碰系统目录、其他项目、旧交付物（除非用户明确要）。
+- 只改 `D:\onedrive\Desktop\DuanCengAction`、`D:\AndroidProjects\_v24`、`D:\AndroidProjects\_v25`、`D:\AndroidProjects\_opwork` 下的文件；不碰系统目录、其他项目、旧交付物（除非用户明确要）。
 - 不动系统环境变量 / 注册表；不按进程名批量杀进程（清端口先查 PID）。
 - 不模拟物理键鼠、不全屏截图（窗口截图，网页用 CDP）。
 - 删除：先 dry-run → 移到待删目录 → 确认后再删。新路径只用英文数字下划线。
 - 不把微信/凭据外传；微信发消息只在用户明确要求时。
 
 ## 交付 / 构建
-- 版本名统一「2.3 预览版 1 / 2 / 3」（v2.4 这个旧名不要再出现）。
-- React 源码 `D:\AndroidProjects\_v24\ui\src\main.jsx`：改后 `node build.mjs` → `python D:\AndroidProjects\_v24\inject_v24.py` → 复制到项目根。
+- 版本名统一「2.3 正式版」「2.3 预览版 1 / 2 / 3」（v2.4 这个旧名不要再出现）。
+- 正式版源码 `D:\AndroidProjects\_v25`：`build_main.py` 用 `blocks\*` 拼 `ui\src\main.jsx` → `node ui\build.mjs` → `inject_v25.py` → 复制 `v25final.html` 到项目根 `断层行动html 2.3正式版.html`。`_v25\ui\node_modules` 是指向 `_v24\ui\node_modules` 的 junction。
+- 预览版3 源码在 `D:\AndroidProjects\_v24`（保留不动）；旧 `inject_v24.py` 的基线 HTML 已归档，不要直接重跑。
 - 新增样式只作用在 `#v24-root` / `body.v24-on` / `.v24-dlg`，别改坏 v2.3 基线 HTML 的样式。
-- 回归：`_v24\v24_test_a.py`、`v24_test_b.py`（CDP）；要求 0 JS error。
+- 回归（正式版）：`_v25\test_v25.py`（主流程）、`_v25\test_onboard.py`（首次引导）、`_v25\test_q4.py`（电影级/SSR/SSAO/动态分辨率）——三套 CDP 全 PASS 且 0 JS error。
 
 ## 上下文卫生
 - 一个任务一个会话；换任务或发现上下文乱了就新开，不在老对话硬拖。
