@@ -1,24 +1,28 @@
-PASS boot V26 ready | 1.77
+PASS boot V26 ready | 6.51
 PASS no JS errors at boot
 PASS 10 built-in skins + 4 archetype groups | (10, 4)
 PASS 5 Beta modals built (appearance/settings/keys/maps/lan) | 5
-PASS defaults: RT/SSR ON, SSAO ON, anti-flicker ON, HQ weapon ON | {'brightness': 100, 'contrast': 100, 'saturation': 100, 'fov': 74, 'ssr': 1, 'ssao': 1, 'antiFlicker': 1, 'weaponHQ': 1, 'showFps': 0, 'reduceFlash': 0, 'glassBlur': 26, 'perspective': '1p', 'touchScheme': 'codm', 'touchScale': 100, 'touchAlpha': 100, 'inputMode': 'auto'}
+PASS defaults: RT/SSR ON, SSAO ON, anti-flicker ON | {'brightness': 100, 'contrast': 100, 'saturation': 100, 'fov': 74, 'ssr': 1, 'ssao': 1, 'rtStrength': 45, 'aoStrength': 72, 'superRes': 'quality', 'sharpen': 60, 'antiFlicker': 1, 'showFps': 0, 'reduceFlash': 0, 'glassBlur': 26, 'perspective': '1p', 'touchScheme': 'codm', 'touchScale': 100, 'touchAl
+PASS super resolution default quality=0.85 really lowers internal buffer | {'pr': 0.85, 'cw': 1067, 'ch': 527, 'iw': 1256, 'ih': 621, 'filter': 'url("#v26-sr-sharpen")', 'sr': 'quality', 'sharpen': 60, 'errs': []}
+PASS super resolution applies SVG sharpening filter to game canvas | url("#v26-sr-sharpen")
+PASS super resolution performance=0.60 further lowers internal resolution | {'pr': 0.6, 'cw': 753, 'filter': 'url("#v26-sr-sharpen")'}
+PASS super resolution off restores native pixel ratio and no sharpen filter | {'pr': 1, 'cw': 1256, 'filter': 'none'}
 PASS RT/SSR switch turns engine SSR off | {'s': 0, 'en': False}
 PASS RT/SSR switch turns engine SSR back on | {'s': 1, 'en': True}
-PASS brightness slider applies to canvas | brightness(112%) contrast(100%) saturate(100%)
+PASS brightness slider applies to canvas | url("#v26-sr-sharpen") brightness(112%) contrast(100%) saturate(100%)
 PASS appearance preview rig has 15 bones + 7 clips
 PASS built-in skin click applies (crimson) | crimson
 PASS imported custom texture loads and persists | {'ct': True, 'active': 'custom', 'name': 'QA导入皮肤', 'errs': []}
 PASS map workshop registered sample map pack
 PASS map workshop modal list shows sample
-PASS custom map pack starts a real match | 0.62
+PASS custom map pack starts a real match | 0.07
 PASS custom match uses custom_beta_arena and spawns rigs | {'map': 'custom_beta_arena', 'deploy': True, 'rigs': 19, 'combatants': 20, 'errs': []}
 PASS start deployment animation overlay shown | True
 shot v26qa_deploy
 PASS AI combatants are rigged with 15 bones + 7 clips | {'variant': 2, 'variantName': '重装', 'skin': 'crimson', 'bones': ['hips', 'torso', 'head', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'legL', 'shinL', 'footL', 'legR', 'shinR', 'footR'], 'clips': ['idle', 'walk', 'run', 'jump', 'crouch', 'prone', 'dance'], 'current': 'idle'}
-PASS bone animation actually advances (armL quaternion changes) | ('-0.011459858072938894,-0.00048167798547287005,-0.04177378519284812,0.9990612547230096', '-0.01661818714348457,-0.0007467097492129563,-0.04486673209145929,0.9988544566335247')
+PASS bone animation actually advances (armL quaternion changes) | ('0.014082186487843174,0.0003704831339507391,-0.026448389840196186,0.9995509208814943', '0.01524603783112168,0.00039123272580608124,-0.025749776215960356,0.9995520643297306')
 PASS touch fire button visually enlarges with slider (100→130%) | ({'x': 1142, 'y': 507, 'width': 92, 'height': 92, 'top': 507, 'right': 1234, 'bottom': 599, 'left': 1142}, {'x': 1114.40625, 'y': 479.40625, 'width': 119.59375, 'height': 119.59375, 'top': 479.40625, 'right': 1234, 'bottom': 599, 'left': 1114.40625})
-PASS classic touch scheme exposes legacy buttons | 15
+PASS classic touch scheme exposes legacy buttons | 16
 PASS PC Q drops current gun (primary → knife / slot 1) | ({'slot': 'm4', 'inv': 2}, {'slot': 'knife', 'cur': 1})
 PASS PC 5 throws sticky grenade (inventory 2→1) | 1
 PASS third-person shows player rig and hides first-person gun | {'p': '3p', 'playerVisible': True, 'gun': False}
@@ -27,10 +31,10 @@ PASS second-person camera positions in front of player | {'p': '2p', 'dist': 3.4
 shot v26qa_2p
 PASS U / switch returns to first-person
 PASS auto input switches touch → keyboard/mouse | ('touch', 'kbm')
-PASS match end opens new MVP result overlay | 0.2
-PASS MVP layout: old result hidden, roster + stats + canvas visible | {'mvp': True, 'old': 'none', 'name': '苍鹰 01（你）', 'rows': 5, 'headline': '胜利 MVP 时刻', 'k': '8', 'canvas': 1256, 'errs': []}
+PASS match end opens new MVP result overlay | 0.87
+PASS MVP layout: old result hidden, roster + stats + canvas visible | {'mvp': True, 'old': 'none', 'name': '苍鹰 01（你）', 'rows': 5, 'headline': '胜利 MVP 时刻', 'k': '10', 'canvas': 1256, 'errs': []}
 shot v26qa_mvp
 PASS MVP 返回大厅 returns to lobby and hides overlay
 PASS no JS errors at end | []
 ============================================================
-RESULT: 30/30 PASS, 0 FAIL
+RESULT: 34/34 PASS, 0 FAIL

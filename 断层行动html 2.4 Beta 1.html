@@ -13267,8 +13267,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (MOBILE && innerHeight > innerWidth && state === 'PLAYING') pauseMatch();
   }
 
-  function initTouchControls() {
-    if (!MOBILE) return;
+  function initTouchControls(force) {
+    if (!MOBILE && !force) return;
+    if (window.__V26_TOUCH_BOUND && force) return;
+    window.__V26_TOUCH_BOUND = true;
     document.body.classList.add('is-mobile');
     $('touch-controls').setAttribute('aria-hidden', 'false');
     const onlineEl = document.querySelector('.online');
@@ -15775,6 +15777,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     makeWeapon: (id) => makeWeapon(id),
     rebuildViewmodel: () => rebuildViewmodel(),
     mergeStaticParts: (parent) => mergeStaticParts(parent),
+    initTouchControls: (force) => initTouchControls(force),
     lookBy: (dx, dy) => { yaw -= dx * .0022; pitch = clamp(pitch - dy * .0022, -1.25, 1.25); },
     OPERATORS
   };
@@ -29099,18 +29102,18 @@ body:not(.is-mobile) #hud .equip b { font-size: 10px; margin-left: 3px; }
       // v2.0：只有「电影级」档位（QUALITY >= 4）才启用 SSAO / SSR
       try {
         var __cine = (core.quality || 0) >= 4;
-        if (__cine && window.__SSAO) {
+        if ((core.quality || 0) >= 2 && window.__SSAO) {
           window.__SSAO.init(core, PP);
           if ('intensity' in window.__SSAO) window.__SSAO.intensity = 0.72;
         }
-        if (__cine && window.__SSR) {
+        if ((core.quality || 0) >= 2 && window.__SSR) {
           window.__SSR.init(core, PP);
           // 0.85 默认太像镜面了，调到"雨后湿沥青"的程度
           if ('intensity' in window.__SSR) window.__SSR.intensity = 0.32;
         }
         try {
           if (localStorage.getItem('fdc-ssao') === '0' && window.__SSAO) window.__SSAO.enabled = false;
-          if (localStorage.getItem('fdc-ssr') !== '1' && window.__SSR) window.__SSR.enabled = false;
+          if (localStorage.getItem('fdc-ssr') === '0' && window.__SSR) window.__SSR.enabled = false;
         } catch (e) {}
         /* @V2-SMAA */
         if (__cine && window.__SMAA && window.__SMAA.install) {
@@ -40570,7 +40573,6 @@ lucide-react/dist/esm/lucide-react.js:
   --v26-shadow: 0 26px 80px rgba(0, 0, 0, .52), inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .04);
   --v26-blur: 26px;
   --v26-touch-scale: 1;
-  --v26-scheme-tint: 108, 231, 255;
 }
 * { box-sizing: border-box; }
 .v26-hidden { display: none !important; }
@@ -40788,6 +40790,7 @@ body.playing.v26-input-touch.v26-touch-codm #touch-pause, body.playing.v26-input
   box-shadow: 0 10px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.26); border-radius: 50%;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   font-weight: 800; font-size: calc(11px * var(--v26-touch-scale)); line-height: 1.1; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none; cursor: pointer;
+  opacity: var(--v26-touch-alpha, 1);
 }
 .v26-tbtn small { font-size: calc(8px * var(--v26-touch-scale)); font-weight: 600; color: var(--v26-muted); }
 .v26-tbtn:active, .v26-tbtn.active { transform: scale(.94); background: linear-gradient(150deg, rgba(108,231,255,.34), rgba(20,42,64,.68)); border-color: rgba(108,231,255,.62); }
@@ -40808,6 +40811,7 @@ body.playing.v26-input-touch.v26-touch-codm #touch-pause, body.playing.v26-input
   position: absolute; right: calc(24px + env(safe-area-inset-right)); bottom: calc(224px + env(safe-area-inset-bottom)); width: min(300px, 74vw); pointer-events: auto;
   display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 10px; border-radius: 20px;
   background: var(--v26-glass-strong); border: 1px solid var(--v26-glass-line); -webkit-backdrop-filter: blur(24px) saturate(165%); backdrop-filter: blur(24px) saturate(165%); box-shadow: var(--v26-shadow);
+  opacity: var(--v26-touch-alpha, 1);
 }
 #v26-touch-equip.open { display: grid; }
 .v26-teq { display: flex; align-items: center; gap: 8px; text-align: left; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.055); color: #eff7ff; padding: 8px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
@@ -40818,7 +40822,12 @@ body.v26-input-kbm #v26-touch-ui { display: none !important; }
 body.playing.v26-input-touch.v26-touch-classic #touch-controls .touch-btn { zoom: var(--v26-touch-scale); }
 body.v26-input-kbm #touch-controls { display: none !important; }
 /* 2.4：旧版散装装备文字/扩展条由 Beta 1 统一键位提示与新触控条取代，避免堆在左下角 */
-body.v26-glass-ui .equipment, body.v26-glass-ui #ext-eq-hud, body.v26-glass-ui #fdc-touch, body.v26-glass-ui #fdc-cluster { display: none !important; }
+body.v26-glass-ui .equipment, body.v26-glass-ui #ext-eq-hud { display: none !important; }
+/* fdc-cluster（PC 终极充能）与 fdc-touch（触控终极）仍被引擎/旧版布局使用，保留可见并玻璃化 */
+body.v26-glass-ui #fdc-cluster, body.v26-glass-ui #fdc-touch {
+  -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+  border-radius: 14px !important;
+}
 body.v26-input-touch #v26-viewpill { display: none; }
 
 /* ---------- 部署动画 ---------- */
@@ -40988,6 +40997,1077 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
   .v26-lan-hud-main { max-width: 66vw; overflow: hidden; text-overflow: ellipsis; }
 }
 
+/* ---- ui_overrides.css ---- */
+/* =====================================================================
+ * 断层行动 2.4 Beta 1 · React 大厅「液态玻璃」覆层 (ui_overrides.css)
+ * ---------------------------------------------------------------------
+ * 只做视觉：圆角 16-24px / 半透明渐变 / backdrop-filter / 内高光 / 细边 / 柔和阴影。
+ * 不改 React 结构与交互，不改尺寸/间距/栅格，不碰 .v26-modal（外观/高级设置等 Beta 模态）。
+ * 依赖顺序：必须放在 beta1.css 之后注入（注入到 </body></html> 之前）。
+ * 说明：少量 !important 仅用于覆盖 beta1.css / 旧样式里已有的 !important。
+ * ===================================================================== */
+
+#v24-root .v24-app,
+.v24-dlg,
+#v26-dock,
+#gunsmith,
+#exp-overlay {
+  --lg-line: rgba(255, 255, 255, .16);
+  --lg-line-soft: rgba(255, 255, 255, .10);
+  --lg-hi: rgba(255, 255, 255, .26);
+  --lg-gold-hi: rgba(255, 232, 190, .42);
+  --lg-surface: linear-gradient(155deg, rgba(255, 255, 255, .115) 0%, rgba(255, 255, 255, .042) 36%, rgba(10, 17, 30, .34) 100%);
+  --lg-surface-soft: linear-gradient(155deg, rgba(255, 255, 255, .078) 0%, rgba(255, 255, 255, .026) 48%, rgba(8, 14, 26, .28) 100%);
+  --lg-gold: linear-gradient(140deg, rgba(255, 212, 136, .32) 0%, rgba(255, 176, 84, .11) 52%, rgba(255, 255, 255, .055) 100%);
+  --lg-gold-soft: linear-gradient(150deg, rgba(255, 204, 120, .23) 0%, rgba(255, 170, 84, .07) 55%, rgba(255, 255, 255, .03) 100%);
+  --lg-shadow: 0 16px 38px rgba(0, 0, 0, .36), 0 3px 8px rgba(0, 0, 0, .20), inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 -1px 0 rgba(255, 255, 255, .04);
+  --lg-shadow-soft: 0 8px 22px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .21), inset 0 -1px 0 rgba(255, 255, 255, .03);
+  --lg-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* =====================================================================
+ * 1) 大厅背景：深空蓝 + 暖金/冷蓝极光，让玻璃有可折射的环境光
+ * ===================================================================== */
+body.v26-glass-ui #v24-root > .v24-app {
+  background-color: #050912 !important;
+  background-image:
+    radial-gradient(1050px 660px at 10% -12%, rgba(72, 132, 255, .26), transparent 62%),
+    radial-gradient(920px 620px at 94% 108%, rgba(255, 168, 72, .19), transparent 62%),
+    radial-gradient(680px 480px at 56% 42%, rgba(102, 220, 255, .07), transparent 68%),
+    linear-gradient(160deg, #081020 0%, #050912 52%, #070b14 100%) !important;
+}
+/* 大厅背景图稍微提亮一点，让磨砂层背后有细节 */
+#v24-root .v24-app > img[class*="blur-md"] {
+  opacity: .27;
+  filter: blur(16px) saturate(1.15);
+}
+/* 压暗层从纯黑改为带蓝的深色、略透，保留可读性同时露出氛围光 */
+#v24-root .v24-app > div[class*="bg-[linear-gradient(180deg"] {
+  background-image: linear-gradient(180deg, rgba(4, 7, 12, .72) 0%, rgba(4, 7, 12, .38) 38%, rgba(4, 7, 12, .74) 100%);
+}
+
+/* =====================================================================
+ * 2) 顶栏：通栏磨砂条 + 玻璃胶囊
+ * ===================================================================== */
+#v24-root .v24-app > header {
+  background-color: rgba(10, 16, 28, .46);
+  background-image: linear-gradient(180deg, rgba(22, 33, 54, .78) 0%, rgba(12, 20, 36, .58) 58%, rgba(8, 13, 24, .44) 100%);
+  border-bottom-color: rgba(255, 255, 255, .13);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(255, 255, 255, .04);
+}
+/* 左上角徽标：琥珀玻璃 */
+#v24-root .v24-app > header > div:first-child > div:first-child {
+  border-radius: 12px;
+  background: linear-gradient(150deg, rgba(255, 212, 132, .42), rgba(255, 160, 60, .16));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), 0 0 0 1px rgba(255, 214, 140, .38), 0 6px 18px rgba(255, 170, 60, .18);
+}
+/* 右侧信息胶囊（干员 / 货币） */
+#v24-root .v24-app > header > div.ml-auto > div {
+  border-radius: 15px;
+  border-color: rgba(255, 255, 255, .15);
+  background-color: rgba(14, 22, 38, .30);
+  background-image: var(--lg-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .03), 0 6px 16px rgba(0, 0, 0, .22);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+#v24-root .v24-app > header > div.ml-auto > div:first-child > div:first-child {
+  border-radius: 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 4px 10px rgba(240, 160, 50, .22);
+}
+#v24-root .v24-app > header > div.ml-auto > div:first-child > div:first-child + div > div:last-child {
+  color: rgba(204, 218, 236, .66);
+}
+/* 顶栏按钮 */
+#v24-root .v24-app > header > div.ml-auto > button {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .15);
+  background-color: rgba(16, 25, 42, .30);
+  background-image: var(--lg-surface-soft);
+  color: #eef4ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 16px rgba(0, 0, 0, .22);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s, color .2s;
+}
+#v24-root .v24-app > header > div.ml-auto > button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 226, 178, .46);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 50%, rgba(10, 17, 30, .30));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 10px 22px rgba(0, 0, 0, .28);
+  color: #fff8ea;
+}
+#v24-root .v24-app > header > div.ml-auto > button[class*="bg-amber-300"] {
+  border-color: rgba(255, 221, 158, .56);
+  background-color: rgba(60, 42, 16, .28);
+  background-image: var(--lg-gold);
+  color: #fff6e2;
+  box-shadow: inset 0 1px 0 var(--lg-gold-hi), 0 8px 20px rgba(0, 0, 0, .24), 0 0 22px rgba(255, 176, 84, .12);
+}
+#v24-root .v24-app > header > div.ml-auto > button[class*="bg-amber-300"]:hover {
+  border-color: rgba(255, 232, 190, .78);
+  background-image: linear-gradient(140deg, rgba(255, 218, 148, .42), rgba(255, 180, 90, .16) 52%, rgba(255, 255, 255, .07));
+}
+#v24-root .v24-app > header > div.ml-auto > button > span[class~="bg-amber-300"] {
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fff0c2, #f8bd55);
+  color: #201504;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 3px 8px rgba(240, 160, 50, .26);
+}
+
+/* =====================================================================
+ * 3) 左列：模式玻璃卡 + 键位卡
+ * ===================================================================== */
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button {
+  border-radius: 17px;
+  clip-path: none;
+  border-color: rgba(255, 255, 255, .14);
+  background-color: rgba(14, 22, 38, .30);
+  background-image: var(--lg-surface-soft);
+  box-shadow: var(--lg-shadow-soft);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button:not([class*="border-amber-300"]):hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .30);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05) 46%, rgba(12, 20, 34, .30));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 12px 28px rgba(0, 0, 0, .32);
+}
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button[class*="border-amber-300"] {
+  border-color: rgba(255, 223, 162, .64);
+  background-color: rgba(52, 38, 18, .30);
+  background-image: linear-gradient(132deg, rgba(255, 208, 126, .34) 0%, rgba(255, 178, 86, .14) 42%, rgba(255, 255, 255, .065) 72%, rgba(255, 255, 255, .03) 100%);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .32), 0 4px 18px rgba(255, 170, 70, .16), inset 0 1px 0 rgba(255, 255, 255, .40), inset 0 0 22px rgba(255, 205, 130, .08);
+}
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button[class*="border-amber-300"]:hover {
+  border-color: rgba(255, 234, 194, .82);
+  background-image: linear-gradient(132deg, rgba(255, 214, 138, .40) 0%, rgba(255, 182, 92, .18) 42%, rgba(255, 255, 255, .08) 72%, rgba(255, 255, 255, .04) 100%);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .34), 0 6px 22px rgba(255, 170, 70, .22), inset 0 1px 0 rgba(255, 255, 255, .46);
+}
+/* 模式图标块 */
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button > span:first-child {
+  clip-path: none;
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, .14);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .035) 60%, rgba(8, 14, 26, .22));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 4px 10px rgba(0, 0, 0, .20);
+  color: #d8e4f6;
+}
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button[class*="border-amber-300"] > span:first-child {
+  border-color: rgba(255, 235, 190, .72);
+  background: linear-gradient(160deg, #ffe8aa 0%, #f8bd55 55%, #e69a30 100%);
+  color: #1b1305;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .68), 0 6px 16px rgba(240, 160, 50, .30);
+}
+/* “出战”小徽标 */
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button > span[class~="bg-amber-300"] {
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fff0c4, #f8bd55);
+  color: #201504;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .58), 0 4px 10px rgba(240, 160, 50, .26);
+}
+/* 选中态左侧灯条：变短并带辉光 */
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button > i {
+  top: 17px;
+  bottom: 17px;
+  left: 4px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff0c4, #ffbe55);
+  box-shadow: 0 0 10px rgba(255, 200, 100, .7);
+}
+/* 键位速查卡 */
+#v24-root .v24-app main > section:nth-child(1) > div:last-child {
+  border-radius: 18px;
+  border-color: rgba(255, 255, 255, .13);
+  background-color: rgba(14, 22, 38, .28);
+  background-image: var(--lg-surface-soft);
+  box-shadow: var(--lg-shadow-soft);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  color: rgba(214, 226, 242, .78);
+}
+#v24-root .v24-app main > section:nth-child(1) > div:last-child b {
+  color: #f7fbff;
+  text-shadow: 0 0 10px rgba(160, 210, 255, .28);
+}
+
+/* 标题内的细线改为渐隐 */
+#v24-root .v24-app main i[class~="h-px"] {
+  background: linear-gradient(90deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .02));
+}
+
+/* =====================================================================
+ * 4) 中列：干员展示主玻璃面板
+ * ===================================================================== */
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut {
+  border-radius: 24px;
+  clip-path: none;
+  border-color: rgba(255, 226, 174, .26);
+  background-color: rgba(10, 16, 28, .40);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .025) 36%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, .46), 0 4px 14px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .035), inset 0 0 70px rgba(255, 190, 110, .055);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+}
+/* 主面板内层的暖色氛围：保留金色光晕，但把不透明底改为半透明玻璃 */
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut > div:first-child {
+  background-image:
+    radial-gradient(85% 75% at 50% 16%, rgba(255, 192, 100, .26), transparent 60%),
+    radial-gradient(60% 55% at 86% 96%, rgba(94, 150, 220, .22), transparent 62%),
+    linear-gradient(180deg, rgba(19, 27, 42, .36) 0%, rgba(9, 14, 24, .30) 62%, rgba(6, 10, 18, .58) 100%);
+}
+/* 顶部斜向高光 + 底部暗角（保证干员名牌可读） */
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .035) 16%, transparent 30%, transparent 74%, rgba(255, 220, 170, .07) 100%);
+  opacity: .7;
+  mix-blend-mode: screen;
+}
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92px;
+  z-index: 1;
+  border-radius: 0 0 24px 24px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 8, 15, .56) 100%);
+}
+/* 干员面板内的玻璃铭牌 / 槽位 */
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut [class*="bg-black/"] {
+  border-radius: 11px;
+  border-color: rgba(255, 255, 255, .16);
+  background-color: rgba(8, 14, 24, .44);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 4px 12px rgba(0, 0, 0, .18);
+}
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut div[class*="border-amber-300"][class*="bg-amber-300"] {
+  border-radius: 11px;
+  border-color: rgba(255, 219, 156, .52);
+  background: linear-gradient(145deg, rgba(255, 206, 120, .22), rgba(255, 178, 86, .06) 60%, rgba(255, 255, 255, .03));
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 4px 12px rgba(0, 0, 0, .20);
+}
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut div[class*="border-amber-300"][class*="bg-amber-300"] > span:first-child {
+  border-radius: 8px;
+  border-color: rgba(255, 226, 170, .5);
+  background: linear-gradient(155deg, rgba(255, 214, 140, .30), rgba(255, 170, 84, .10));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+
+/* =====================================================================
+ * 5) 作战地图 / 战术技能 / AI 难度
+ * ===================================================================== */
+#v24-root .v24-app main .grid.grid-cols-5 > button {
+  border-radius: 13px;
+  border-color: rgba(255, 255, 255, .14);
+  background-color: rgba(14, 22, 36, .36);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .02) 60%, rgba(8, 14, 26, .26));
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .03);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s;
+}
+#v24-root .v24-app main .grid.grid-cols-5 > button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .32);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+#v24-root .v24-app main .grid.grid-cols-5 > button[class~="border-amber-300"] {
+  border-color: rgba(255, 225, 164, .82);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .30), 0 0 0 1px rgba(255, 214, 150, .20), 0 0 20px rgba(255, 180, 90, .10), inset 0 1px 0 rgba(255, 255, 255, .32);
+}
+#v24-root .v24-app main .grid.grid-cols-5 > button > img { opacity: .62; transition: opacity .25s, transform .3s; }
+#v24-root .v24-app main .grid.grid-cols-5 > button[class~="border-amber-300"] > img { opacity: .90; }
+#v24-root .v24-app main .grid.grid-cols-5 > button:hover > img { opacity: .82; }
+#v24-root .v24-app main .grid.grid-cols-5 > button > span[class*="bg-black/"] {
+  border-radius: 6px;
+  background-color: rgba(8, 14, 24, .68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+#v24-root .v24-app main .grid.grid-cols-5 > button > span[class~="bg-amber-300"] {
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fff0c2, #f8bd55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+
+/* 战术技能两卡 */
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button {
+  border-radius: 15px;
+  border-color: rgba(255, 255, 255, .14);
+  background-color: rgba(14, 22, 38, .28);
+  background-image: var(--lg-surface-soft);
+  box-shadow: var(--lg-shadow-soft);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .28);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .045) 48%, rgba(8, 14, 26, .28));
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .30);
+}
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button[class~="border-amber-300/70"] {
+  border-color: rgba(255, 221, 158, .62);
+  background-color: rgba(52, 38, 18, .24);
+  background-image: var(--lg-gold-soft);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .28), 0 0 20px rgba(255, 174, 80, .10), inset 0 1px 0 rgba(255, 255, 255, .36);
+}
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button[class~="border-amber-300/70"]:hover {
+  border-color: rgba(255, 234, 194, .82);
+  background-image: linear-gradient(150deg, rgba(255, 212, 136, .32), rgba(255, 176, 86, .11) 55%, rgba(255, 255, 255, .05));
+}
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button > span:first-child {
+  clip-path: none;
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, .14);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .035) 60%, rgba(8, 14, 26, .22));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 4px 10px rgba(0, 0, 0, .20);
+  color: #d6e2f4;
+}
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button[class~="border-amber-300/70"] > span:first-child {
+  border-color: rgba(255, 232, 184, .55);
+  background: linear-gradient(155deg, rgba(255, 216, 142, .34), rgba(255, 170, 84, .12));
+  color: #fff0d2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 4px 12px rgba(240, 160, 50, .18);
+}
+
+/* AI 难度条及其胶囊按钮 */
+#v24-root .v24-app main > section:nth-child(2) > div:last-child {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .13);
+  background-color: rgba(14, 22, 38, .30);
+  background-image: var(--lg-surface-soft);
+  box-shadow: var(--lg-shadow-soft);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+}
+#v24-root .v24-app main > section:nth-child(2) > div:last-child > button {
+  border-radius: 9px;
+  border-color: rgba(255, 255, 255, .13);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025) 60%, rgba(8, 14, 26, .20));
+  color: rgba(214, 226, 242, .80);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
+  transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+}
+#v24-root .v24-app main > section:nth-child(2) > div:last-child > button:hover {
+  border-color: rgba(255, 255, 255, .30);
+  color: #f4f8ff;
+}
+#v24-root .v24-app main > section:nth-child(2) > div:last-child > button[class~="border-amber-300/70"] {
+  border-color: rgba(255, 221, 158, .66);
+  background: var(--lg-gold-soft);
+  color: #fff0d2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 3px 10px rgba(255, 170, 70, .12);
+}
+
+/* =====================================================================
+ * 6) 右列：配装 / 技能 / 连杀
+ * ===================================================================== */
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button {
+  border-radius: 16px;
+  clip-path: none;
+  border-color: rgba(255, 255, 255, .15);
+  background-color: rgba(14, 22, 38, .30);
+  background-image: var(--lg-surface-soft);
+  box-shadow: var(--lg-shadow-soft);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button:not([class*="border-amber-300"]):hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .30);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .048) 50%, rgba(8, 14, 26, .28));
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .30);
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button[class*="border-amber-300"] {
+  border-color: rgba(255, 221, 158, .60);
+  background-color: rgba(52, 38, 18, .26);
+  background-image: var(--lg-gold-soft);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .28), 0 0 22px rgba(255, 174, 80, .11), inset 0 1px 0 rgba(255, 232, 190, .40);
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button[class*="border-amber-300"]:hover {
+  border-color: rgba(255, 234, 194, .82);
+  background-image: linear-gradient(150deg, rgba(255, 212, 136, .34), rgba(255, 176, 86, .12) 52%, rgba(255, 255, 255, .055));
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button > span:first-child {
+  clip-path: none;
+  border-radius: 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 4px 10px rgba(0, 0, 0, .20);
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button[class*="border-amber-300"] > span:first-child {
+  border-color: rgba(255, 235, 190, .68);
+  background: linear-gradient(160deg, #ffe8aa 0%, #f8bd55 55%, #e69a30 100%);
+  color: #1b1305;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .66), 0 6px 16px rgba(240, 160, 50, .28);
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button:not([class*="border-amber-300"]) > span:first-child {
+  background: linear-gradient(155deg, rgba(255, 214, 140, .24), rgba(255, 170, 84, .07));
+  border-color: rgba(255, 220, 160, .36);
+  color: #ffe2ac;
+}
+/* 三张配装卡 */
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(3) > div {
+  border-radius: 18px;
+  border-color: rgba(255, 255, 255, .13);
+  background-color: rgba(14, 22, 38, .26);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .028) 42%, rgba(8, 14, 26, .28) 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .21), inset 0 0 0 1px rgba(255, 255, 255, .025);
+  -webkit-backdrop-filter: blur(20px) saturate(158%);
+  backdrop-filter: blur(20px) saturate(158%);
+}
+/* 配装卡里的选项按钮（主/副武器、终极技能、连杀奖励） */
+#v24-root .v24-app main > section:nth-child(3) div[class~="rounded-[2px]"] { border-radius: 10px; }
+#v24-root .v24-app main > section:nth-child(3) button[class~="rounded-[2px]"] {
+  border-color: rgba(255, 255, 255, .13);
+  background-color: rgba(255, 255, 255, .015);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .028) 58%, rgba(8, 14, 26, .20) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 3px 8px rgba(0, 0, 0, .16);
+  transition: border-color .2s, background .2s, box-shadow .2s, transform .2s var(--lg-ease);
+}
+#v24-root .v24-app main > section:nth-child(3) button[class~="rounded-[2px]"]:not([class~="border-amber-300/70"]):hover {
+  border-color: rgba(255, 255, 255, .30);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .045) 58%, rgba(8, 14, 26, .20));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 5px 12px rgba(0, 0, 0, .20);
+}
+#v24-root .v24-app main > section:nth-child(3) button[class~="border-amber-300/70"] {
+  border-color: rgba(255, 216, 150, .64);
+  background-color: rgba(52, 38, 18, .22);
+  background-image: linear-gradient(150deg, rgba(255, 206, 122, .26) 0%, rgba(255, 172, 84, .085) 55%, rgba(255, 255, 255, .035) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 4px 12px rgba(0, 0, 0, .18), 0 0 14px rgba(255, 170, 70, .08);
+}
+#v24-root .v24-app main > section:nth-child(3) button[class~="border-amber-300/70"]:hover {
+  border-color: rgba(255, 232, 188, .82);
+  background-image: linear-gradient(150deg, rgba(255, 212, 136, .32) 0%, rgba(255, 178, 90, .12) 55%, rgba(255, 255, 255, .05) 100%);
+}
+/* 图标小方块 / 已选连杀槽位 */
+#v24-root .v24-app main > section:nth-child(3) button[class~="rounded-[2px]"] > span:first-child {
+  border-radius: 8px;
+  border-color: rgba(255, 255, 255, .12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+#v24-root .v24-app main > section:nth-child(3) button[class~="rounded-[2px]"][class~="border-amber-300/70"] > span:first-child {
+  border-color: rgba(255, 228, 170, .42);
+  background: linear-gradient(155deg, rgba(255, 212, 136, .28), rgba(255, 176, 86, .08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+#v24-root .v24-app main > section:nth-child(3) div[class~="rounded-[2px]"][class*="border-amber-300"] {
+  border-color: rgba(255, 216, 150, .50);
+  background: linear-gradient(150deg, rgba(255, 204, 120, .22), rgba(255, 170, 84, .065) 60%, rgba(255, 255, 255, .025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 3px 8px rgba(0, 0, 0, .14);
+}
+
+/* =====================================================================
+ * 7) 底部 CTA 栏：悬浮玻璃 dock 条 + 液态金开始按钮
+ * ===================================================================== */
+#v24-root .v24-app > footer {
+  background-color: rgba(9, 15, 26, .78);
+  background-image: linear-gradient(180deg, rgba(22, 33, 54, .76) 0%, rgba(10, 16, 28, .84) 100%);
+  border-top-color: rgba(255, 255, 255, .14);
+  border-radius: 24px 24px 0 0;
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: 0 -12px 36px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(0, 0, 0, .22);
+}
+#v24-root .v24-app > footer > button,
+#v24-root .v24-app > footer > div.ml-auto > button:not(.fdc-start) {
+  border-radius: 15px;
+  border-color: rgba(255, 255, 255, .16);
+  background-color: rgba(16, 25, 42, .30);
+  background-image: var(--lg-surface-soft);
+  color: #eef4ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 16px rgba(0, 0, 0, .22);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+#v24-root .v24-app > footer > button:hover,
+#v24-root .v24-app > footer > div.ml-auto > button:not(.fdc-start):hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .32);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .045) 50%, rgba(10, 17, 30, .30));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 10px 22px rgba(0, 0, 0, .28);
+}
+#v24-root .v24-app > footer > div.ml-auto > button[class*="bg-sky-300"] {
+  border-color: rgba(150, 220, 255, .32);
+  background-color: rgba(16, 38, 58, .28);
+  background-image: linear-gradient(150deg, rgba(125, 211, 252, .18) 0%, rgba(125, 211, 252, .05) 55%, rgba(255, 255, 255, .03) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 6px 16px rgba(0, 0, 0, .22);
+}
+#v24-root .v24-app > footer > div.ml-auto > button[class*="bg-sky-300"]:hover {
+  border-color: rgba(170, 228, 255, .56);
+  background-image: linear-gradient(150deg, rgba(125, 211, 252, .28), rgba(125, 211, 252, .09) 55%, rgba(255, 255, 255, .04));
+}
+/* 开始游戏：液态金 + 高光 + 柔和辉光（圆角矩形，不再是切角） */
+#v24-root .v24-app > footer .fdc-start {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  clip-path: none;
+  background-color: #f2ac3a;
+  background-image: linear-gradient(180deg, #ffeebc 0%, #ffd46e 24%, #f6ae3a 58%, #dd8a1e 100%);
+  color: #1b1305;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .78),
+    inset 0 0 0 1px rgba(255, 240, 204, .58),
+    inset 0 -3px 6px rgba(120, 62, 4, .30),
+    0 10px 28px rgba(242, 160, 42, .34),
+    0 3px 8px rgba(0, 0, 0, .34);
+  transition: transform .2s var(--lg-ease), filter .2s, box-shadow .2s;
+}
+#v24-root .v24-app > footer .fdc-start::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, rgba(255, 255, 255, .52) 0%, rgba(255, 255, 255, .12) 22%, transparent 42%, transparent 78%, rgba(255, 255, 255, .16) 100%);
+  mix-blend-mode: soft-light;
+}
+#v24-root .v24-app > footer .fdc-start:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04) saturate(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .82),
+    inset 0 0 0 1px rgba(255, 242, 210, .68),
+    inset 0 -3px 6px rgba(120, 62, 4, .28),
+    0 14px 34px rgba(242, 160, 42, .42),
+    0 3px 8px rgba(0, 0, 0, .34);
+}
+#v24-root .v24-app > footer .fdc-start:active { transform: scale(.975); }
+#v24-root .v24-app > footer .fdc-start svg { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .4)); }
+
+/* =====================================================================
+ * 8) Beta 悬浮 dock：统一玻璃质感；在窄/矮视口收进页脚中部，避免遮住右列连杀栏
+ * ===================================================================== */
+#v26-dock .v26-dock-tab {
+  border-radius: 15px;
+  color: #f2f7ff;
+  border-color: rgba(255, 255, 255, .20);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .04) 45%, rgba(8, 14, 26, .42) 100%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .03);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+#v26-dock .v26-dock-tab:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .36);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, .07) 45%, rgba(12, 22, 38, .44) 100%);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .36);
+}
+#v26-dock .v26-dock-tab:active { transform: scale(.97); }
+#v26-dock .v26-dock-ico {
+  border-radius: 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 0 0 1px rgba(108, 231, 255, .22);
+}
+#v26-dock .v26-beta-tag {
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffeab0, #f6bf55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+
+/* 视口较小/较矮时：dock 变成页脚中央的双排玻璃托盘，不再压住连杀奖励列表 */
+@media (min-width: 1200px) and (max-width: 1480px), (min-width: 1200px) and (max-height: 841px) {
+  #v26-dock {
+    right: auto;
+    left: 50%;
+    bottom: 3px;
+    transform: translateX(-50%);
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 330px;
+    gap: 4px 5px;
+  }
+  #v26-dock .v26-dock-tab {
+    height: 27px;
+    padding: 0 10px 0 7px;
+    font-size: 10.5px;
+    gap: 5px;
+    border-radius: 10px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .24);
+  }
+  #v26-dock .v26-dock-ico { width: 17px; height: 17px; font-size: 10px; border-radius: 6px; }
+  #v26-dock .v26-beta-tag { font-size: 7.5px; padding: 1px 4px; border-radius: 4px; }
+  #v26-dock .v26-dock-tab:hover { transform: translateY(-1px); }
+}
+
+/* 军械库打开时：dock 回到右下角，避免挡住属性数值列表（军械库自身是整屏浮层） */
+@media (min-width: 1200px) and (max-width: 1480px), (min-width: 1200px) and (max-height: 841px) {
+  body:has(#gunsmith:not(.hidden)) #v26-dock {
+    left: auto; right: 12px; bottom: 82px; transform: none; width: auto;
+    flex-direction: column; flex-wrap: nowrap; align-items: flex-end; gap: 8px;
+  }
+  body:has(#gunsmith:not(.hidden)) #v26-dock .v26-dock-tab {
+    height: 38px; padding: 0 14px 0 10px; font-size: 12px; gap: 8px; border-radius: 15px;
+  }
+  body:has(#gunsmith:not(.hidden)) #v26-dock .v26-dock-ico { width: 22px; height: 22px; font-size: 13px; border-radius: 9px; }
+  body:has(#gunsmith:not(.hidden)) #v26-dock .v26-beta-tag { font-size: 9px; padding: 2px 5px; border-radius: 6px; }
+}
+
+/* =====================================================================
+ * 9) 文本对比度（在深色玻璃上提升可读性，不改字号/字重/布局）
+ * ===================================================================== */
+#v24-root .v24-app .text-zinc-600 { color: rgba(190, 206, 226, .64); }
+#v24-root .v24-app .text-zinc-500 { color: rgba(204, 218, 235, .76); }
+#v24-root .v24-app .text-zinc-400 { color: rgba(222, 232, 244, .86); }
+#v24-root .v24-app [class*="text-amber-100/60"] { color: rgba(255, 236, 208, .86); }
+#v24-root .v24-app [class*="text-amber-200/80"] { color: rgba(255, 234, 205, .92); }
+.v24-dlg .text-zinc-600 { color: rgba(190, 206, 226, .66); }
+.v24-dlg .text-zinc-500 { color: rgba(204, 218, 235, .78); }
+.v24-dlg .text-zinc-400 { color: rgba(222, 232, 244, .88); }
+
+/* =====================================================================
+ * 10) React 旧弹层（商店中心 / 设置 / 全部功能等 .v24-dlg）：加厚玻璃 + 圆角内卡
+ * ===================================================================== */
+body.v26-glass-ui .v24-dlg[role="dialog"] {
+  border-radius: 28px !important;
+  border-color: rgba(255, 255, 255, .18) !important;
+  background:
+    radial-gradient(120% 100% at 84% -10%, rgba(255, 190, 100, .13), transparent 58%),
+    linear-gradient(155deg, rgba(40, 54, 78, .82) 0%, rgba(16, 25, 42, .78) 46%, rgba(8, 12, 22, .84) 100%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(175%) brightness(1.04);
+  backdrop-filter: blur(32px) saturate(175%) brightness(1.04);
+  box-shadow: 0 36px 100px rgba(0, 0, 0, .62), 0 8px 28px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .045) !important;
+}
+body.v26-glass-ui .v24-dlg > div:first-child {
+  background-image: linear-gradient(110deg, rgba(255, 205, 125, .11) 0%, rgba(255, 255, 255, .045) 30%, rgba(255, 255, 255, .012) 62%, transparent 100%);
+  border-bottom-color: rgba(255, 255, 255, .10);
+}
+body.v26-glass-ui .v24-dlg > div:first-child > div[class~="h-10"][class~="w-10"] {
+  border-radius: 13px;
+  border-color: rgba(255, 216, 150, .46);
+  background: linear-gradient(150deg, rgba(255, 206, 120, .34), rgba(255, 160, 60, .13));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 6px 16px rgba(255, 170, 60, .15);
+}
+/* 弹层头部小胶囊 / 提示条 */
+body.v26-glass-ui .v24-dlg [class~="rounded"] { border-radius: 12px; }
+body.v26-glass-ui .v24-dlg [class~="rounded"][class*="bg-black/"] {
+  background-color: rgba(6, 12, 22, .34);
+  border-color: rgba(255, 255, 255, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+body.v26-glass-ui .v24-dlg button[class~="rounded"] {
+  border-radius: 11px;
+  transition: border-color .2s, background .2s, box-shadow .2s, transform .2s var(--lg-ease);
+}
+body.v26-glass-ui .v24-dlg button[class~="rounded"][class*="border-white/15"] {
+  border-color: rgba(255, 255, 255, .16);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .035) 55%, rgba(8, 14, 26, .22));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), 0 4px 10px rgba(0, 0, 0, .18);
+  color: #eef4ff;
+}
+body.v26-glass-ui .v24-dlg button[class~="rounded"][class*="border-white/15"]:hover {
+  border-color: rgba(255, 255, 255, .32);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .055) 55%, rgba(8, 14, 26, .22));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 6px 14px rgba(0, 0, 0, .22);
+}
+/* 设置/列表里的圆角卡片 */
+body.v26-glass-ui .v24-dlg [class~="rounded-md"] {
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 0 6px 14px rgba(0, 0, 0, .14);
+}
+body.v26-glass-ui .v24-dlg [class~="rounded-md"][class*="bg-white/"] {
+  background: linear-gradient(150deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .025) 55%, rgba(8, 14, 26, .18) 100%);
+  border-color: rgba(255, 255, 255, .12);
+}
+body.v26-glass-ui .v24-dlg div[class~="rounded-md"][class*="bg-amber-300"] {
+  background: linear-gradient(150deg, rgba(255, 205, 120, .13) 0%, rgba(255, 180, 90, .04) 55%, rgba(255, 255, 255, .02) 100%);
+  border-color: rgba(255, 214, 150, .25);
+}
+/* 设置里的画质档位：选中项保持亮金实底（不能被上面的半透明卡片规则洗掉） */
+body.v26-glass-ui .v24-dlg button[class~="rounded-md"][class~="bg-amber-300"] {
+  border-color: rgba(255, 232, 180, .85);
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #ffe9ab 0%, #ffd166 38%, #f3ac3c 100%);
+  color: #1b1305;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .68), inset 0 0 0 1px rgba(255, 240, 204, .45), 0 6px 16px rgba(242, 166, 43, .26);
+}
+body.v26-glass-ui .v24-dlg button[class~="rounded-md"][class~="bg-amber-300"]:hover {
+  filter: brightness(1.05);
+}
+/* 商店中心的五张入口卡（原 fdc-cut-sm 切角） */
+body.v26-glass-ui .v24-dlg .fdc-cut-sm {
+  clip-path: none;
+  border-radius: 17px;
+  border-color: rgba(255, 255, 255, .13);
+  background-color: rgba(14, 22, 38, .22);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .095) 0%, rgba(255, 255, 255, .03) 52%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .21), 0 8px 18px rgba(0, 0, 0, .18);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+body.v26-glass-ui .v24-dlg .fdc-cut-sm:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 220, 160, .52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 14px 28px rgba(0, 0, 0, .26);
+}
+body.v26-glass-ui .v24-dlg .fdc-cut-sm[class*="from-amber-300"] {
+  border-color: rgba(255, 220, 160, .58);
+  background-image: linear-gradient(150deg, rgba(255, 206, 120, .26) 0%, rgba(255, 180, 90, .08) 52%, rgba(255, 255, 255, .035) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 10px 24px rgba(0, 0, 0, .20), 0 0 24px rgba(255, 180, 90, .10);
+}
+body.v26-glass-ui .v24-dlg .fdc-cut-sm > span:first-child {
+  border-radius: 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 4px 10px rgba(0, 0, 0, .16);
+}
+body.v26-glass-ui .v24-dlg .fdc-cut-sm[class*="from-amber-300"] > span:first-child {
+  background: linear-gradient(160deg, #ffe8aa 0%, #f8bd55 55%, #e69a30 100%);
+  color: #1b1305;
+  border-color: rgba(255, 235, 190, .68);
+}
+
+/* =====================================================================
+ * 11) 旧军械库 / 枪匠工坊（#gunsmith，body 直接子节点）：整屏 → 悬浮圆角玻璃工坊
+ * ===================================================================== */
+#gunsmith {
+  inset: 12px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  overflow: hidden;
+  color: #f2f7ff;
+  background-color: rgba(7, 12, 22, .88);
+  background-image:
+    radial-gradient(900px 620px at 12% -12%, rgba(72, 132, 255, .20), transparent 60%),
+    radial-gradient(820px 600px at 92% 108%, rgba(255, 166, 74, .13), transparent 62%),
+    linear-gradient(155deg, rgba(28, 40, 62, .84) 0%, rgba(12, 19, 33, .88) 48%, rgba(7, 11, 20, .93) 100%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(160%);
+  box-shadow: 0 0 0 100vmax rgba(3, 6, 12, .74), 0 32px 90px rgba(0, 0, 0, .60), 0 0 0 1px rgba(255, 255, 255, .035), inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 0 80px rgba(120, 170, 255, .035);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .22) transparent;
+}
+#gunsmith .a-glow.g1 { background: radial-gradient(circle, rgba(255, 190, 100, .18), transparent 70%); }
+#gunsmith .a-glow.g2 { background: radial-gradient(circle, rgba(104, 170, 255, .16), transparent 70%); }
+#gunsmith .a-glow.g3 { background: radial-gradient(circle, rgba(255, 160, 90, .10), transparent 70%); }
+#gunsmith .gs-head {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .018) 70%, rgba(255, 255, 255, 0) 100%);
+  border-bottom-color: rgba(255, 255, 255, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+#gunsmith .gs-head h2 {
+  color: #f7faff;
+  font-weight: 700;
+  text-shadow: 0 0 18px rgba(255, 205, 130, .22);
+}
+#gunsmith #gs-back.btn {
+  border-radius: 13px;
+  clip-path: none;
+  border-color: rgba(255, 255, 255, .16);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .035) 55%, rgba(8, 14, 26, .28) 100%);
+  color: #f2f7ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 6px 16px rgba(0, 0, 0, .22);
+  transition: transform .2s var(--lg-ease), border-color .2s, background .2s, box-shadow .2s;
+}
+#gunsmith #gs-back.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 221, 158, .52);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .06) 55%, rgba(8, 14, 26, .28) 100%);
+  color: #fff8ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 10px 22px rgba(0, 0, 0, .28);
+}
+#gunsmith .gs-mode button {
+  border-radius: 11px;
+  border-color: rgba(255, 255, 255, .15);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .025) 60%, rgba(8, 14, 26, .22));
+  color: rgba(226, 236, 248, .80);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 3px 8px rgba(0, 0, 0, .16);
+  transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+}
+#gunsmith .gs-mode button:hover { border-color: rgba(255, 255, 255, .30); color: #fff; }
+#gunsmith .gs-mode button.sel {
+  border-color: rgba(255, 222, 160, .66);
+  color: #fff1d6;
+  background: var(--lg-gold-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 4px 12px rgba(255, 170, 70, .14);
+}
+#gunsmith .gs-body {
+  padding: 18px 22px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .22) transparent;
+}
+#gunsmith .gs-title {
+  color: #ffe6b0;
+  font-weight: 800;
+  text-shadow: 0 0 20px rgba(255, 190, 90, .26);
+}
+#gunsmith .gs-sub { color: rgba(214, 228, 244, .70); }
+/* 左侧武器列表卡片 */
+#gunsmith .weapon-card {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .025) 52%, rgba(8, 14, 26, .22) 100%);
+  color: #f2f7ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 6px 16px rgba(0, 0, 0, .20);
+  transition: transform .2s var(--lg-ease), border-color .2s, background .2s, box-shadow .2s;
+}
+#gunsmith .weapon-card:not(.active):not(.v23-locked):hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .28);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .045) 52%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 10px 22px rgba(0, 0, 0, .26);
+}
+#gunsmith .weapon-card.active {
+  border-color: rgba(255, 222, 160, .66);
+  background: linear-gradient(140deg, rgba(255, 206, 120, .28) 0%, rgba(255, 176, 84, .09) 52%, rgba(255, 255, 255, .04) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 10px 24px rgba(0, 0, 0, .28), 0 0 22px rgba(255, 170, 70, .14);
+}
+#gunsmith .weapon-card .gun-icon { color: #c3d0e2; text-shadow: 0 0 12px rgba(255, 200, 120, .14); }
+#gunsmith .weapon-card.active .gun-icon { color: #ffe7b3; }
+#gunsmith .weapon-card b { color: #f6f9ff; letter-spacing: .06em; }
+#gunsmith .a-badge {
+  clip-path: none;
+  border-radius: 7px;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, .12));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32);
+}
+#gunsmith .a-strip { border-radius: 0 0 14px 14px; opacity: .72; }
+/* 配件槽位 */
+#gunsmith .slot-row {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .13);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .028) 55%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 16px rgba(0, 0, 0, .18);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+#gunsmith .slot-row:hover {
+  border-color: rgba(255, 255, 255, .24);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .04) 55%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 8px 20px rgba(0, 0, 0, .22);
+}
+#gunsmith .a-slot-ico { color: #ffd88a; text-shadow: 0 0 12px rgba(255, 190, 90, .35); }
+#gunsmith .slot-row .slot-name { color: rgba(208, 222, 240, .72); }
+#gunsmith .slot-row .slot-val { color: #f5f9ff; font-weight: 600; }
+#gunsmith .slot-btn {
+  border-radius: 10px;
+  border-color: rgba(255, 220, 160, .34);
+  background: linear-gradient(150deg, rgba(255, 205, 120, .18) 0%, rgba(255, 170, 84, .05) 100%);
+  color: #ffe3ae;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 8px rgba(0, 0, 0, .20);
+  transition: background .2s, border-color .2s, color .2s, transform .2s var(--lg-ease);
+}
+#gunsmith .slot-btn:hover {
+  border-color: rgba(255, 228, 178, .62);
+  background: linear-gradient(150deg, rgba(255, 210, 130, .30) 0%, rgba(255, 176, 86, .10) 100%);
+  color: #fff5e0;
+  transform: translateY(-1px);
+}
+#gunsmith .slot-btn:active { transform: scale(.97); }
+/* 属性数值行 → 小玻璃药丸（只加左右内边距，不改变行高） */
+#gunsmith .gs-stats { color: rgba(208, 222, 240, .72); }
+#gunsmith .stat-row {
+  padding: 5px 10px;
+  border-bottom: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .055);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .075), inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+#gunsmith .stat-row b { color: #f4f8ff; font-weight: 700; }
+/* 迷彩页色板 */
+#gunsmith .a-camo-fx {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 14px rgba(0, 0, 0, .22);
+  transition: transform .2s var(--lg-ease), box-shadow .2s, border-color .2s;
+}
+#gunsmith .a-camo-fx:hover { border-color: rgba(255, 255, 255, .30); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 9px 18px rgba(0, 0, 0, .26); }
+#gunsmith .a-camo-fx.sel {
+  border-color: rgba(255, 222, 160, .82);
+  box-shadow: inset 0 0 0 2px rgba(255, 222, 160, .82), inset 0 1px 0 rgba(255, 255, 255, .30), 0 8px 18px rgba(0, 0, 0, .28), 0 0 18px rgba(255, 180, 90, .15);
+}
+
+/* =====================================================================
+ * 12) 旧扩展商店 / 生涯 / 成就总览（#exp-overlay .exp-panel）
+ * ===================================================================== */
+#exp-overlay {
+  background: radial-gradient(900px 600px at 50% 26%, rgba(22, 44, 78, .24), rgba(2, 5, 10, .66));
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  backdrop-filter: blur(10px) saturate(125%);
+}
+#exp-overlay .exp-panel {
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  overflow: hidden;
+  background:
+    radial-gradient(110% 90% at 84% 0%, rgba(255, 190, 100, .12), transparent 58%),
+    linear-gradient(155deg, rgba(36, 50, 74, .82) 0%, rgba(14, 22, 38, .78) 46%, rgba(7, 11, 20, .86) 100%);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 0 0 1px rgba(255, 255, 255, .035);
+}
+#exp-overlay .exp-panel::before {
+  width: 200px;
+  height: 2px;
+  border-radius: 0 0 2px 0;
+  background: linear-gradient(90deg, rgba(255, 208, 130, .92), rgba(255, 180, 90, .22) 60%, transparent);
+  opacity: .8;
+}
+#exp-overlay .exp-head {
+  border-bottom-color: rgba(255, 255, 255, .10);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .065) 0%, rgba(255, 255, 255, .012) 70%, transparent 100%);
+}
+#exp-overlay .exp-title b { color: #f8fbff; text-shadow: 0 0 18px rgba(255, 205, 130, .20); }
+#exp-overlay .exp-title small { color: rgba(214, 228, 244, .62); }
+#exp-overlay .exp-me {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .14);
+  background: var(--lg-surface-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), 0 4px 12px rgba(0, 0, 0, .18);
+}
+#exp-overlay .exp-wallet > span {
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, .14);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03) 60%, rgba(8, 14, 26, .20));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 10px rgba(0, 0, 0, .16);
+}
+#exp-overlay .exp-wallet > span.gold {
+  border-color: rgba(255, 220, 160, .24);
+  background: linear-gradient(155deg, rgba(255, 205, 120, .16), rgba(255, 176, 86, .04) 60%, rgba(255, 255, 255, .02));
+}
+#exp-overlay .exp-x {
+  border-radius: 50%;
+  border-color: rgba(255, 255, 255, .16);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .035) 60%, rgba(8, 14, 26, .24));
+  color: #e9f1fb;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 4px 10px rgba(0, 0, 0, .18);
+}
+#exp-overlay .exp-x:hover { color: #fff; background: rgba(255, 90, 90, .24); border-color: rgba(255, 120, 120, .55); }
+#exp-overlay .exp-section-title { color: #e9f0fa; }
+#exp-overlay .exp-card {
+  border-radius: 16px;
+  border-color: rgba(255, 255, 255, .12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .025) 48%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 20px rgba(0, 0, 0, .18);
+}
+#exp-overlay .exp-card:hover {
+  border-color: rgba(255, 214, 150, .48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 14px 28px rgba(0, 0, 0, .26);
+}
+#exp-overlay .exp-card.owned { border-color: rgba(190, 230, 120, .42); }
+#exp-overlay .exp-card .exp-swatch {
+  border-radius: 10px;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+#exp-overlay .exp-card .exp-desc { color: rgba(206, 220, 236, .74); }
+#exp-overlay .exp-btn {
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffd889 0%, #f2a63a 100%);
+  color: #1b1305;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .52), 0 4px 12px rgba(242, 166, 43, .22);
+}
+#exp-overlay .exp-btn:hover { background: linear-gradient(180deg, #ffe3a4 0%, #ffb64c 100%); }
+#exp-overlay .exp-btn.ghost {
+  background: linear-gradient(155deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .035) 60%, rgba(8, 14, 26, .20));
+  border-color: rgba(255, 255, 255, .16);
+  color: #eef4ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20);
+}
+#exp-overlay .exp-btn.dis,
+#exp-overlay .exp-btn:disabled { background: rgba(255, 255, 255, .08); color: rgba(204, 218, 235, .62); box-shadow: none; }
+#exp-overlay .exp-btn.lime { background: linear-gradient(180deg, #ecffb4, #c9ef7a); color: #15200a; }
+#exp-overlay .exp-tab, #exp-overlay .exp-qbtn { border-radius: 10px; }
+#exp-overlay .v23-wcard {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .025) 55%, rgba(8, 14, 26, .20) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .17), 0 6px 16px rgba(0, 0, 0, .18);
+}
+#exp-overlay .v23-wcard.owned { border-color: rgba(190, 230, 120, .30); }
+#exp-overlay .v23-wcard .v23-wbuy {
+  border-radius: 10px;
+  border-color: rgba(255, 216, 150, .50);
+  background: linear-gradient(150deg, rgba(255, 205, 120, .22), rgba(255, 170, 84, .07));
+  color: #ffe6b8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+#exp-overlay .v23-wcard .v23-wbuy:hover { background: linear-gradient(150deg, rgba(255, 210, 130, .34), rgba(255, 176, 86, .12)); }
+#exp-overlay .v23-wcard .v23-wname b { color: #f6f9ff; }
+#exp-overlay .v23-wcard .v23-wname small { color: rgba(204, 218, 235, .70); }
+#exp-overlay .exp-foot { border-top: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .02); }
+
+/* =====================================================================
+ * 13) 滚动条：细、半透明、圆角
+ * ===================================================================== */
+#v24-root .v24-app ::-webkit-scrollbar,
+.v24-dlg ::-webkit-scrollbar,
+#gunsmith ::-webkit-scrollbar,
+#exp-overlay ::-webkit-scrollbar { width: 7px; height: 7px; }
+#v24-root .v24-app ::-webkit-scrollbar-track,
+.v24-dlg ::-webkit-scrollbar-track,
+#gunsmith ::-webkit-scrollbar-track,
+#exp-overlay ::-webkit-scrollbar-track { background: transparent; }
+#v24-root .v24-app ::-webkit-scrollbar-thumb,
+.v24-dlg ::-webkit-scrollbar-thumb,
+#gunsmith ::-webkit-scrollbar-thumb,
+#exp-overlay ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .20);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+#v24-root .v24-app ::-webkit-scrollbar-thumb:hover,
+.v24-dlg ::-webkit-scrollbar-thumb:hover,
+#gunsmith ::-webkit-scrollbar-thumb:hover,
+#exp-overlay ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .32); background-clip: padding-box; }
+
+/* 旧军械库被 V26 打开时滚动条也会出现在 body 上 */
+body:has(#gunsmith:not(.hidden)) { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
+
+/* =====================================================================
+ * 14) 无障碍：降低透明度 / 减少动态
+ * ===================================================================== */
+@media (prefers-reduced-transparency: reduce) {
+  #v24-root .v24-app > header,
+  #v24-root .v24-app > footer,
+  #v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button,
+  #v24-root .v24-app main > section:nth-child(1) > div:last-child,
+  #v24-root .v24-app main > section:nth-child(2) > div.fdc-cut,
+  #v24-root .v24-app main > section:nth-child(3) > div:nth-child(3) > div,
+  #v26-dock .v26-dock-tab,
+  #gunsmith,
+  #exp-overlay .exp-panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  #v24-root .v24-app main > section:nth-child(2) > div.fdc-cut {
+    background-color: rgba(10, 16, 28, .92);
+  }
+  #gunsmith { background-color: rgba(8, 13, 24, .96); }
+  #exp-overlay .exp-panel { background-color: rgba(12, 18, 30, .94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #v24-root .v24-app button,
+  #v24-root .v24-app main > section:nth-child(2) > div.fdc-cut,
+  #v26-dock .v26-dock-tab,
+  #gunsmith button,
+  #exp-overlay button { transition: none; }
+  #v24-root .v24-app button:hover,
+  #v26-dock .v26-dock-tab:hover,
+  #gunsmith button:hover,
+  #exp-overlay button:hover,
+  #v24-root .v24-app > footer .fdc-start:hover { transform: none; }
+}
+
 </style>
 
 <script id="v26-beta-rig">
@@ -41058,13 +42138,14 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
   (function () {
     try {
       const data = localStorage.getItem(KEY_CUSTOM);
-      if (data) loadCustomTextureFromDataUrl(data);
+      if (data) loadCustomTextureFromDataUrl(data, function (tex) { if (tex && activeSkinId === 'custom' && window.V26 && window.V26.onSkinChanged) { try { window.V26.onSkinChanged('custom'); } catch (e) { } } });
     } catch (e) { }
   })();
 
   function currentSkin() {
     if (activeSkinId === 'custom') {
-      return { id: 'custom', name: customSkinName || '我的导入皮肤', era: '导入', cloth: 0xbfc4c8, vest: 0x3a3f46, armor: 0x878e94, accent: 0x70e7ff, skin: 0x9d7b66, rough: .6, metal: .25, custom: true };
+      if (customTex) return { id: 'custom', name: customSkinName || '我的导入皮肤', era: '导入', cloth: 0xbfc4c8, vest: 0x3a3f46, armor: 0x878e94, accent: 0x70e7ff, skin: 0x9d7b66, rough: .6, metal: .25, custom: true };
+      return SKIN_BY_ID.bronze; // 贴图异步加载/缺失时先用青铜，加载完成后 onSkinChanged 重建
     }
     return SKIN_BY_ID[activeSkinId] || SKIN_BY_ID.bronze;
   }
@@ -41114,6 +42195,172 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
   function addBox(parent, m, x, y, z, sx, sy, sz, rx, ry, rz) { return addMesh(parent, geo().box, m, x, y, z, sx, sy, sz, rx, ry, rz); }
   function addCap(parent, m, x, y, z, sx, sy, sz, rx, ry, rz) { return addMesh(parent, geo().capsule, m, x, y, z, sx, sy, sz, rx, ry, rz); }
   function addSph(parent, m, x, y, z, sx, sy, sz, rx, ry, rz) { return addMesh(parent, geo().sphere, m, x, y, z, sx, sy, sz, rx, ry, rz); }
+
+  /**
+   * 跨骨骼按材质合批（2.4 Beta 1 性能优化）：
+   * 把挂在各根 Bone 上的静态小网格，烘焙到「root 绑定姿态空间」（= 骨骼绑定世界矩阵 × 网格局部矩阵），
+   * 同一材质的顶点合并进一个 BufferGeometry，再以 SkinnedMesh（每顶点 100% 绑定所属骨骼）挂回 root；
+   * Skeleton 的 boneInverses 负责把绑定姿态顶点映射回各骨骼，动画仍由同一批 Bone 驱动。
+   * 15 根 Bone / 7 段 AnimationClip / 皮肤贴图 / 各职业组零件都不变，只把 ~37 个绘制调用压到材质数（8 个）。
+   * 失败时返回 false，由调用方回退到旧的逐骨骼 mergeStaticParts。
+   */
+  function mergeRigBody(root, bones) {
+    if (!T.SkinnedMesh || !T.Skeleton || !T.BufferAttribute) return false;
+    const boneIdx = new Map();
+    for (let i = 0; i < bones.length; i++) boneIdx.set(bones[i], i);
+    const buckets = new Map();
+    for (const b of bones) {
+      for (const c of b.children.slice()) {
+        if (!c.isMesh || !c.geometry || !c.material || Array.isArray(c.material)) continue;
+        const g = c.geometry;
+        if (!g.attributes || !g.attributes.position || !g.attributes.normal) continue;
+        const key = c.material.uuid;
+        if (!buckets.has(key)) buckets.set(key, { mat: c.material, items: [] });
+        buckets.get(key).items.push({ mesh: c, bi: boneIdx.get(b) });
+      }
+    }
+    if (!buckets.size) return false;
+    // 绑定姿态世界矩阵（root 此时为恒等变换；Skeleton 需要各骨骼当前 matrixWorld）
+    root.updateMatrixWorld(true);
+    const skinned = [];
+    const v = new T.Vector3(), n = new T.Vector3(), nm = new T.Matrix3();
+    for (const { mat, items } of buckets.values()) {
+      let vc = 0, ic = 0;
+      for (const it of items) {
+        const g = it.mesh.geometry;
+        vc += g.attributes.position.count;
+        ic += g.index ? g.index.count : g.attributes.position.count;
+      }
+      const pos = new Float32Array(vc * 3), nor = new Float32Array(vc * 3), uv = new Float32Array(vc * 2);
+      const sIdx = new Uint16Array(vc * 4), sWt = new Float32Array(vc * 4);
+      const idx = new Uint32Array(ic);
+      let vo = 0, io = 0;
+      for (const it of items) {
+        const c = it.mesh, g = c.geometry, p = g.attributes.position, nn = g.attributes.normal, u = g.attributes.uv;
+        // 顶点统一烘焙到「root 绑定姿态空间」：c.matrixWorld = 所属骨骼绑定世界矩阵 × 网格局部矩阵。
+        // Skeleton 的 boneInverses 负责把它再映射回各骨骼局部空间，之后由 bone.matrixWorld 驱动蒙皮。
+        nm.getNormalMatrix(c.matrixWorld);
+        const bi = it.bi;
+        for (let i = 0; i < p.count; i++) {
+          const q = vo + i;
+          v.fromBufferAttribute(p, i).applyMatrix4(c.matrixWorld);
+          pos[q * 3] = v.x; pos[q * 3 + 1] = v.y; pos[q * 3 + 2] = v.z;
+          n.fromBufferAttribute(nn, i).applyMatrix3(nm).normalize();
+          nor[q * 3] = n.x; nor[q * 3 + 1] = n.y; nor[q * 3 + 2] = n.z;
+          if (u) { uv[q * 2] = u.getX(i); uv[q * 2 + 1] = u.getY(i); }
+          sIdx[q * 4] = bi; sWt[q * 4] = 1;
+        }
+        if (g.index) {
+          for (let i = 0; i < g.index.count; i++) idx[io + i] = g.index.getX(i) + vo;
+          io += g.index.count;
+        } else {
+          for (let i = 0; i < p.count; i++) idx[io + i] = vo + i;
+          io += p.count;
+        }
+        vo += p.count;
+        c.parent.remove(c);
+      }
+      const bg = new T.BufferGeometry();
+      bg.setAttribute('position', new T.BufferAttribute(pos, 3));
+      bg.setAttribute('normal', new T.BufferAttribute(nor, 3));
+      bg.setAttribute('uv', new T.BufferAttribute(uv, 2));
+      bg.setAttribute('skinIndex', new T.BufferAttribute(sIdx, 4));
+      bg.setAttribute('skinWeight', new T.BufferAttribute(sWt, 4));
+      bg.setIndex(new T.BufferAttribute(idx, 1));
+      // 顶点是绑定姿态坐标，蒙皮动画后会超出绑定姿态的紧包围球，不能直接用 computeBoundingSphere 的结果做视锥剔除；
+      // 给一个覆盖 root 局部空间里整具角色（含举臂/下蹲/匍匐/兔子舞）的保守包围球（实测四职业全动画最远 1.50 < 2.05），
+      // 让离屏角色整具被剔除、屏内角色 8 个材质批次始终绘制。
+      bg.boundingSphere = new T.Sphere(new T.Vector3(0, 1.05, 0), 2.05);
+      const sm = new T.SkinnedMesh(bg, mat);
+      sm.name = 'v26_skin_' + skinned.length;
+      sm.castShadow = true; sm.receiveShadow = false;
+      sm.frustumCulled = true;
+      sm.userData.disposeGeometry = true;
+      sm.userData.v26Body = true;
+      root.add(sm);
+      skinned.push(sm);
+    }
+    // 所有蒙皮网格共享同一副 Skeleton（15 根骨），每个网格绑定到 root 绑定姿态
+    const skeleton = new T.Skeleton(bones);
+    root.updateMatrixWorld(true);
+    for (const sm of skinned) { sm.bind(skeleton, sm.matrixWorld); }
+    root.userData.v26BodyMeshes = skinned.length;
+    return true;
+  }
+
+  /**
+   * 把枪模（createWeaponModel 返回值或兜底枪）所有后代的 Mesh 按材质合并为枪根节点的直接子网格。
+   * 骨架上的枪只是挂件，没有弹匣/泵动动画；烘焙相对枪根的变换即可，外观与材质保持原样。
+   */
+  function mergeGunStatic(gun) {
+    if (!gun || !gun.isGroup || !T.Matrix4 || !T.BufferAttribute) return 0;
+    gun.updateMatrixWorld(true);
+    const inv = new T.Matrix4().copy(gun.matrixWorld).invert();
+    const meshes = [];
+    gun.traverse(o => { if (o !== gun && o.isMesh && o.geometry && o.material && !Array.isArray(o.material) && o.geometry.attributes && o.geometry.attributes.position && o.geometry.attributes.normal) meshes.push(o); });
+    if (meshes.length < 2) return meshes.length;
+    const buckets = new Map(), parents = new Set();
+    const mtx = new T.Matrix4();
+    for (const c of meshes) {
+      mtx.multiplyMatrices(inv, c.matrixWorld);
+      const key = c.material.uuid;
+      if (!buckets.has(key)) buckets.set(key, { mat: c.material, items: [] });
+      buckets.get(key).items.push({ mesh: c, mtx: mtx.clone() });
+      parents.add(c.parent);
+    }
+    const v = new T.Vector3(), n = new T.Vector3(), nm = new T.Matrix3();
+    const added = [];
+    for (const { mat, items } of buckets.values()) {
+      let vc = 0, ic = 0;
+      for (const it of items) {
+        const g = it.mesh.geometry;
+        vc += g.attributes.position.count;
+        ic += g.index ? g.index.count : g.attributes.position.count;
+      }
+      const pos = new Float32Array(vc * 3), nor = new Float32Array(vc * 3), uv = new Float32Array(vc * 2);
+      const idx = new Uint32Array(ic);
+      let vo = 0, io = 0;
+      for (const it of items) {
+        const c = it.mesh, g = c.geometry, p = g.attributes.position, nn = g.attributes.normal, u = g.attributes.uv;
+        nm.getNormalMatrix(it.mtx);
+        for (let i = 0; i < p.count; i++) {
+          const q = vo + i;
+          v.fromBufferAttribute(p, i).applyMatrix4(it.mtx);
+          pos[q * 3] = v.x; pos[q * 3 + 1] = v.y; pos[q * 3 + 2] = v.z;
+          n.fromBufferAttribute(nn, i).applyMatrix3(nm).normalize();
+          nor[q * 3] = n.x; nor[q * 3 + 1] = n.y; nor[q * 3 + 2] = n.z;
+          if (u) { uv[q * 2] = u.getX(i); uv[q * 2 + 1] = u.getY(i); }
+        }
+        if (g.index) {
+          for (let i = 0; i < g.index.count; i++) idx[io + i] = g.index.getX(i) + vo;
+          io += g.index.count;
+        } else {
+          for (let i = 0; i < p.count; i++) idx[io + i] = vo + i;
+          io += p.count;
+        }
+        vo += p.count;
+        c.parent.remove(c);
+      }
+      const bg = new T.BufferGeometry();
+      bg.setAttribute('position', new T.BufferAttribute(pos, 3));
+      bg.setAttribute('normal', new T.BufferAttribute(nor, 3));
+      bg.setAttribute('uv', new T.BufferAttribute(uv, 2));
+      bg.setIndex(new T.BufferAttribute(idx, 1));
+      bg.computeBoundingSphere();
+      const mesh = new T.Mesh(bg, mat);
+      mesh.castShadow = true; mesh.receiveShadow = false;
+      mesh.userData.disposeGeometry = true;
+      mesh.userData.v26GunMerged = true;
+      gun.add(mesh);
+      added.push(mesh);
+    }
+    // 清理被搬空的分组（保留枪根）
+    for (const p of parents) {
+      let q = p;
+      while (q && q !== gun && q.isGroup && q.children.length === 0) { const up = q.parent; up.remove(q); q = up; }
+    }
+    return added.length;
+  }
 
   /** Euler degrees -> quaternion */
   function Q(x, y, z) { return new T.Quaternion().setFromEuler(new T.Euler(T.MathUtils.degToRad(x || 0), T.MathUtils.degToRad(y || 0), T.MathUtils.degToRad(z || 0), 'XYZ')); }
@@ -41402,6 +42649,8 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
         addBox(gun, mGun, 0, -.10, .06, .05, .16, .08, -.25, 0, 0);
         addBox(gun, mDark, 0, -.005, .37, .04, .04, .22);
       }
+      // 骨架上的枪只作挂件：把枪模后代按材质压成每材质 1 个网格（不删零件、不改材质）
+      try { mergeGunStatic(gun); } catch (e) { }
       gun.scale.setScalar(.68); gun.position.set(.16, 1.26, .46); gun.rotation.y = Math.PI;
       root.add(gun);
     }
@@ -41412,8 +42661,11 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
     root.userData.body = dummyBody;
     root.userData.gun = gun;
     root.userData.marker = marker;
-    // 把同一根骨骼上同材质的静态网格合批，减少 draw call（动画仍由 Bone 驱动）
-    if (window.__V26_INTERNALS && window.__V26_INTERNALS.mergeStaticParts) {
+    // 跨骨骼按材质合批：身体小网格 → 每材质 1 个 SkinnedMesh（动画仍由同一批 Bone 驱动，15 骨不变）
+    let __bodyMerged = false;
+    try { __bodyMerged = mergeRigBody(root, bones); } catch (e) { __bodyMerged = false; root.userData.v26MergeError = String(e && e.message || e); }
+    // 兜底：蒙皮合批失败时退回旧的逐骨骼同材质合批
+    if (!__bodyMerged && window.__V26_INTERNALS && window.__V26_INTERNALS.mergeStaticParts) {
       for (const b of bones) { try { window.__V26_INTERNALS.mergeStaticParts(b); } catch (e) { } }
     }
 
@@ -41501,7 +42753,9 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
       if (customTex) { try { customTex.dispose(); } catch (e) { } customTex = null; }
       if (!dataUrl) {
         try { localStorage.removeItem(KEY_CUSTOM); } catch (e) { }
-        customTexImage = null; if (window.V26 && window.V26.onSkinChanged) window.V26.onSkinChanged(activeSkinId);
+        customTexImage = null;
+        if (activeSkinId === 'custom') { activeSkinId = 'bronze'; try { localStorage.setItem(KEY_SKIN, 'bronze'); } catch (e) { } }
+        if (window.V26 && window.V26.onSkinChanged) window.V26.onSkinChanged(activeSkinId);
         return Promise.resolve(null);
       }
       try { localStorage.setItem(KEY_CUSTOM, dataUrl); } catch (e) { }
@@ -41547,7 +42801,9 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
   const SKEY = 'v26_settings_v1', KKEY = 'v26_keys_v1', IKEY = 'v26_input_mode_effective';
   const DEFAULTS = {
     brightness: 100, contrast: 100, saturation: 100, fov: 74,
-    ssr: 1, ssao: 1, antiFlicker: 1, weaponHQ: 1, showFps: 0, reduceFlash: 0,
+    ssr: 1, ssao: 1, rtStrength: 45, aoStrength: 72,
+    superRes: 'quality', sharpen: 60,
+    antiFlicker: 1, showFps: 0, reduceFlash: 0,
     glassBlur: 26, perspective: '1p',
     touchScheme: 'codm', touchScale: 100, touchAlpha: 100, inputMode: 'auto'
   };
@@ -41602,6 +42858,42 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
   }
 
   // ---------------- 设置实际生效 ----------------
+  const SR_SCALES = { off: 1, quality: .85, balanced: .72, performance: .60 };
+  function rtIntensity() { return Math.max(0, Math.min(1.2, Number(S.rtStrength || 45) / 100 * .85)); }
+  function aoIntensity() { return Math.max(0, Math.min(1, Number(S.aoStrength == null ? 72 : S.aoStrength) / 100)); }
+  function ensureSRFilter() {
+    if ($$id('v26-sr-sharpen')) return;
+    try {
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg'); svg.id = 'v26-svg-defs'; svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true'); svg.style.cssText = 'position:absolute;left:-9999px;top:-9999px;pointer-events:none';
+      const defs = document.createElementNS(NS, 'defs'); const filter = document.createElementNS(NS, 'filter'); filter.id = 'v26-sr-sharpen'; filter.setAttribute('x', '-2%'); filter.setAttribute('y', '-2%'); filter.setAttribute('width', '104%'); filter.setAttribute('height', '104%'); filter.setAttribute('color-interpolation-filters', 'sRGB');
+      const conv = document.createElementNS(NS, 'feConvolveMatrix'); conv.id = 'v26-sr-conv'; conv.setAttribute('order', '3'); conv.setAttribute('preserveAlpha', 'true'); conv.setAttribute('edgeMode', 'duplicate'); conv.setAttribute('kernelMatrix', '0 -0.12 0 -0.12 1.48 -0.12 0 -0.12 0');
+      filter.appendChild(conv); defs.appendChild(filter); svg.appendChild(defs); document.body.appendChild(svg);
+    } catch (e) { console.warn('[V26] SR filter', e); }
+  }
+  function applyCanvasFilter() {
+    const canvas = I.renderer && I.renderer.domElement; if (!canvas) return;
+    const parts = [];
+    if ((S.superRes || 'off') !== 'off' && Number(S.sharpen) > 0) {
+      ensureSRFilter(); const conv = $$id('v26-sr-conv');
+      if (conv) { const k = Math.max(0, Math.min(.22, Number(S.sharpen) / 100 * .20)); conv.setAttribute('kernelMatrix', `0 ${-k} 0 ${-k} ${1 + 4 * k} ${-k} 0 ${-k} 0`); parts.push('url(#v26-sr-sharpen)'); }
+    }
+    if (Number(S.brightness) !== 100 || Number(S.contrast) !== 100 || Number(S.saturation) !== 100) parts.push(`brightness(${S.brightness}%) contrast(${S.contrast}%) saturate(${S.saturation}%)`);
+    canvas.style.filter = parts.length ? parts.join(' ') : 'none';
+  }
+  function applySR(force, updateFilter) {
+    try {
+      const r = I.renderer; if (!r) return;
+      if (V26._srBasePR == null) V26._srBasePR = r.getPixelRatio() || 1;
+      const want = (V26._srBasePR || 1) * (SR_SCALES[S.superRes] || 1);
+      const key = want.toFixed(3) + '|' + window.innerWidth + 'x' + window.innerHeight;
+      if (force || V26._srKey !== key || Math.abs(r.getPixelRatio() - want) > .002) {
+        r.setPixelRatio(want); r.setSize(window.innerWidth, window.innerHeight, false); V26._srKey = key;
+      }
+    } catch (e) { }
+    if (updateFilter !== false) applyCanvasFilter();
+  }
+  V26._applySR = applySR;
   function applySettings() {
     const b = document.body;
     b.classList.add('v26-glass-ui');
@@ -41609,14 +42901,14 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
     b.classList.toggle('v26-touch-codm', S.touchScheme === 'codm');
     b.classList.toggle('v26-touch-classic', S.touchScheme === 'classic');
     document.documentElement.style.setProperty('--v26-touch-scale', (Number(S.touchScale) / 100).toFixed(2));
+    document.documentElement.style.setProperty('--v26-touch-alpha', (Number(S.touchAlpha) / 100).toFixed(2));
     document.documentElement.style.setProperty('--v26-blur', Number(S.glassBlur) + 'px');
-    try {
-      const canvas = I.renderer && I.renderer.domElement;
-      if (canvas) canvas.style.filter = (Number(S.brightness) === 100 && Number(S.contrast) === 100 && Number(S.saturation) === 100) ? 'none' : `brightness(${S.brightness}%) contrast(${S.contrast}%) saturate(${S.saturation}%)`;
-    } catch (e) { }
+    applySR(true);
     try {
       if (window.__SSR) window.__SSR.enabled = !!S.ssr;
       if (window.__SSAO) window.__SSAO.enabled = !!S.ssao;
+      try { if (window.__SSR && 'intensity' in window.__SSR) window.__SSR.intensity = rtIntensity(); } catch (e) { }
+      try { if (window.__SSAO && 'intensity' in window.__SSAO) window.__SSAO.intensity = aoIntensity(); } catch (e) { }
       localStorage.setItem('fdc-ssr', S.ssr ? '1' : '0');
       localStorage.setItem('fdc-ssao', S.ssao ? '1' : '0');
     } catch (e) { }
@@ -41683,6 +42975,7 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
     const p = I.player, slot = I.currentSlot;
     if (slot === 2) { toast('手里只有近战武器，没有枪可丢'); return; }
     const w = I.currentWeapon(); const id = w && w.id; const cfg = I.WEAPONS[id] || {};
+    if (!id || id === 'knife') { toast('没有枪可丢了'); return; }
     try {
       const mesh = I.createWeaponModel(id); mesh.scale.setScalar(.95);
       const fx = -Math.sin(I.yaw), fz = -Math.cos(I.yaw);
@@ -41745,6 +43038,13 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
     b.classList.toggle('v26-input-touch', effectiveInput === 'touch');
     b.classList.toggle('v26-input-kbm', effectiveInput !== 'touch');
   }
+  function ensureTouchBound() {
+    if (window.__V26_FORCE_TOUCH_BOUND) return;
+    if (document.body.classList.contains('is-mobile')) { window.__V26_FORCE_TOUCH_BOUND = true; return; }
+    try {
+      if (I.initTouchControls) { I.initTouchControls(true); window.__V26_FORCE_TOUCH_BOUND = true; }
+    } catch (e) { console.warn('[V26] late touch bind', e); }
+  }
   function chooseEffectiveInput() {
     if (S.inputMode === 'touch') effectiveInput = 'touch';
     else if (S.inputMode === 'kbm') effectiveInput = 'kbm';
@@ -41753,6 +43053,7 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
       effectiveInput = urlTouch || bIsTouch() ? 'touch' : 'kbm';
     }
     applyInputClasses();
+    if (effectiveInput === 'touch') ensureTouchBound();
   }
   function bIsTouch() {
     if (/[?&]touch=1/.test(location.search)) return true;
@@ -41764,6 +43065,7 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
     if (S.inputMode !== 'auto' && fromAuto) return;
     if (effectiveInput === kind) return;
     effectiveInput = kind; applyInputClasses();
+    if (kind === 'touch') ensureTouchBound();
     if (!fromAuto) chooseEffectiveInput();
     toast(kind === 'touch' ? '已切换到触屏方案' : '已切换到键鼠方案');
   }
@@ -42011,6 +43313,7 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
 
   // ---------------- 每帧钩子 ----------------
   V26.beforeRender = function (dt, state) {
+    try { applySR(false, false); } catch (e) { }
     if (state === 'PLAYING' && prevState !== 'PLAYING') startDeploy();
     if (state === 'RESULT' && prevState !== 'RESULT' && !mvp?.active) showMVP();
     if (state !== 'RESULT' && mvp?.active) hideMVP();
@@ -42052,7 +43355,11 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
           cam.updateMatrixWorld();
         }
         // 光线追踪 / 各向后处理开关再同步（引擎可能重建）
-        try { if (window.__SSR) window.__SSR.enabled = !!S.ssr; if (window.__SSAO) window.__SSAO.enabled = !!S.ssao; } catch (e) { }
+        try {
+          applySR(false, false);
+          if (window.__SSR) { window.__SSR.enabled = !!S.ssr; if ('intensity' in window.__SSR) window.__SSR.intensity = rtIntensity(); }
+          if (window.__SSAO) { window.__SSAO.enabled = !!S.ssao; if ('intensity' in window.__SSAO) window.__SSAO.intensity = aoIntensity(); }
+        } catch (e) { }
         if (S.antiFlicker && I.renderer) {
           V26._af = (V26._af || 0) + 1;
           try { if (I.renderer.shadowMap) { I.renderer.shadowMap.autoUpdate = false; if (V26._af % 6 === 0) I.renderer.shadowMap.needsUpdate = true; } } catch (e) { }
@@ -42165,10 +43472,13 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
     const seg = (k, label, small, vals) => `<div class="v26-row"><label>${label}<small>${small || ''}</small></label><div class="v26-seg" data-setseg="${k}">${vals.map(([v, t]) => `<button type="button" data-val="${v}" class="${String(S[k]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div></div>`;
     const body = `<div class="v26-settings-grid">
       <div class="v26-set-card"><h3>画质与光影 <small>默认开启好用的，不只是摆设</small></h3>
-        ${toggle('ssr', '光追反射 RT / SSR', '屏幕空间反射；默认开。电影级画质下生效，关闭可省性能')}
-        ${toggle('ssao', '环境光遮蔽 SSAO', '接触阴影更立体，默认开')}
+        ${toggle('ssr', '光线追踪反射 RT-SSR', '屏幕空间光线步进反射；默认开，高清(Q2)及以上真实初始化；关闭可省性能')}
+        ${toggle('ssao', '光线追踪 AO / SSAO', '屏幕空间接触阴影，默认开')}
+        ${range('rtStrength', 'RT 反射强度', '光线步进反射的混合强度（不是 RTX 硬件光追）', 0, 100, 1, '%')}
+        ${range('aoStrength', 'RT AO 强度', '环境光遮蔽混合强度', 0, 100, 1, '%')}
+        ${seg('superRes', '超分模式', 'FSR 风格空间超分：降低内部渲染分辨率，再锐化重建；非硬件 DLSS', [['off', '关'], ['quality', '质量 85%'], ['balanced', '均衡 72%'], ['performance', '性能 60%']])}
+        ${range('sharpen', '超分锐化', '补偿降低内部分辨率后的软糊', 0, 100, 1, '%')}
         ${toggle('antiFlicker', '防闪烁（稳定阴影）', '降低阴影/反射抖动，默认开；会稍微减少动态阴影更新频率')}
-        ${toggle('weaponHQ', '高精度枪械材质', '默认开：512 枪金属/聚合物贴图 + 校正弹匣')}
         ${range('brightness', '画面亮度', '只作用于游戏场景，不改系统', 75, 130, 1, '%')}
         ${range('contrast', '画面对比度', '让暗部更通透', 80, 130, 1, '%')}
         ${range('saturation', '画面饱和度', '低饱和更写实，高饱和更艳丽', 60, 160, 1, '%')}
@@ -42184,10 +43494,10 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
         ${range('touchScale', '触控按钮大小', '真的改变按钮宽高（不是只有碰撞箱）', 75, 150, 5, '%')}
         ${range('touchAlpha', '触控按钮不透明度', '最低 35%，防止挡视野', 35, 100, 5, '%')}
         <div class="v26-row"><label>新增战术键位<small>E 交互/技能、Q 丢枪、5 粘雷、6 燃烧瓶、7 飞斧、8 闪光、9 烟雾</small></label><button type="button" class="v26-btn ghost" id="v26-open-keys-inline">改键</button></div>
-        <div class="v26-settings-note">视角：<b>第一人称</b>正常射击；<b>第三人称</b>越肩视角，仍按镜头方向射击；<b>第二人称</b>是观察/合影视角（镜头在角色前看向自己，此时开火方向不用于瞄准，建议切回一/三人称战斗）。<br>“光追反射”与现有引擎的 SSR 后处理联动；如果画质不是电影级，引擎可能只保留开关状态而不启用全部效果。</div>
+        <div class="v26-settings-note">视角：<b>第一人称</b>正常射击；<b>第三人称</b>越肩视角，仍按镜头方向射击；<b>第二人称</b>是观察/合影视角（镜头在角色前看向自己，此时开火方向不用于瞄准，建议切回一/三人称战斗）。<br>“光追反射 RT-SSR / RT AO”是屏幕空间光线步进与接触遮蔽，默认高清(Q2)及以上真实初始化；浏览器 WebGL 没有显卡 RTX 硬件光追。超分是 FSR 风格的空间降内部分辨率 + 锐化重建，不是 DLSS 的 AI 帧生成。</div>
       </div></div>
       <div class="v26-reset-line"><button type="button" class="v26-btn ghost" id="v26-reset-settings">恢复 2.4 默认设置</button><span>更改会立即生效并保存在本机。</span></div>`;
-    const el = makeModal('v26-settings', '高级设置', 'BETA 1 · VISUAL & INPUT LAB', '画面、光影、视角、触控、输入方案都可以调；每一项都真正生效。', body, '<span class="v26-pill">默认：光追开 / SSAO 开 / 防闪烁开 / 高精度枪械开</span><span class="v26-spacer" style="flex:1"></span><button class="v26-btn primary" data-v26close="1">完成</button>');
+    const el = makeModal('v26-settings', '高级设置', 'BETA 1 · VISUAL & INPUT LAB', '画面、光影、视角、触控、输入方案都可以调；每一项都真正生效。', body, '<span class="v26-pill">默认：RT 开 / AO 开 / 防闪烁开 / 超分质量 85%</span><span class="v26-spacer" style="flex:1"></span><button class="v26-btn primary" data-v26close="1">完成</button>');
     el.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.set; if (!k) return; S[k] = Number(e.target.value); applySettings(); });
     el.addEventListener('click', e => {
       const t = e.target.closest('[data-set]'); if (t && t.classList.contains('v26-switch')) { const k = t.dataset.set; S[k] = S[k] ? 0 : 1; applySettings(); return; }
@@ -42232,22 +43542,10 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
       arr.forEach(n => { n.nodeValue = n.nodeValue.replace(/2\.3\s*正式版/g, '2.4 Beta 1').replace(/2\.3\s*预览版/g, '2.4 Beta 1'); });
     } catch (e) { }
   }
-  function initHudExtras() {
-    try {
-      const eq = document.querySelector('#hud .equipment') || document.querySelector('.equipment');
-      if (eq && !eq.querySelector('.v26-equip-extra')) {
-        const wrap = document.createElement('span'); wrap.className = 'v26-equip-extra';
-        wrap.innerHTML = '<div class="equip">E 交互/技能</div><div class="equip">Q 丢枪</div><div class="equip">5 粘雷 · 6 燃烧 · 7 飞斧</div>';
-        wrap.style.cssText = 'display:contents';
-        eq.appendChild(wrap);
-      }
-    } catch (e) { }
-  }
-
   // ---------------- 初始化 ----------------
   function init() {
     buildDock(); buildViewPill(); buildAppearanceUI(); buildSettingsUI(); buildKeysUI(); initPreviewStage(); initTouchUI();
-    initInputDetection(); applySettings(); ensurePlayerRig(false); initHudExtras(); updateVersionWords();
+    initInputDetection(); applySettings(); ensurePlayerRig(false); updateVersionWords();
     setInterval(updateVersionWords, 1600);
     // 禁用/开启高精度枪械贴图：切换后下一次 rebuildViewmodel 生效；同时清除缓存纹理，立即重生成
     V26.hideAllModals = () => { ['v26-appearance', 'v26-settings', 'v26-keys', 'v26-maps', 'v26-lan'].forEach(closeModal); };
@@ -42505,7 +43803,9 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
   }
   async function leaveRoom() {
     if (LAN.cred) { try { await call('POST', '/api/room/leave', { code: LAN.cred.code, playerId: LAN.cred.playerId, token: LAN.cred.token }); } catch (e) { } }
-    stopPolling(); LAN.cred = null; LAN.room = null; LAN.players = []; LAN.lastSeq = 0; saveCred(); LAN.chat = []; exitLanMatch(); showSetup(); setStatus('已离开房间', false); refreshRooms();
+    stopPolling(); LAN.cred = null; LAN.room = null; LAN.players = []; LAN.lastSeq = 0; saveCred(); LAN.chat = []; exitLanMatch();
+    try { if (G.state === 'PLAYING' || G.state === 'PAUSED' || G.state === 'RESULT') I.returnLobby(); } catch (e) { }
+    showSetup(); setStatus('已离开房间', false); refreshRooms();
   }
   function applyRoom(room, players) {
     if (room) LAN.room = room;
@@ -42612,7 +43912,7 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
     const chats = LAN.chat.slice(-10).map(c => `<div class="v26-lan-chat-row"><b>${esc(c.name)}</b> ${esc(c.text)}</div>`).join('') || '<div class="v26-muted">还没有聊天，打个招呼吧。</div>';
     box.innerHTML = `<div class="v26-lan-lobby-head"><div><div class="v26-kicker">ROOM · ${esc(room.code)} · ${stateTxt}</div><h3>${esc(room.name || '未命名房间')}</h3><p>${mapNames[room.map] || esc(room.map)} · ${modeNames[room.mode] || esc(room.mode)} · 房间码 <b class="v26-lan-code-big">${esc(room.code)}</b>（告诉朋友）</p></div><div class="v26-lan-head-actions">${isHost ? `<button class="v26-btn ghost" id="v26-lan-end">${room.state === 'playing' ? '结束对局' : '关闭房间'}</button>` : ''}</div></div>
       <div class="v26-lan-lobby-grid"><div><div class="v26-section-label">房间里的人 <small>${LAN.players.length}/8 · 至少 2 人可开局；建议全部准备</small></div><div class="v26-lan-players">${playerRows}</div>
-      <div class="v26-lan-lobby-actions">${room.state === 'lobby' ? `<button type="button" class="v26-btn ${readyMe ? 'ghost' : 'cyan'}" id="v26-lan-ready">${readyMe ? '取消准备' : '准备'}</button>${isHost ? `<button type="button" class="v26-btn primary" id="v26-lan-start" ${LAN.players.length < 2 ? 'disabled' : ''}>开始对局</button>` : '<span class="v26-pill">等待房主开始…</span>'}` : '<span class="v26-pill">已进入对局 · 关闭本窗口继续玩</span>'}</div>
+      <div class="v26-lan-lobby-actions">${room.state === 'lobby' ? `<button type="button" class="v26-btn ${readyMe ? 'ghost' : 'cyan'}" id="v26-lan-ready">${readyMe ? '取消准备' : '准备'}</button>${isHost ? `<button type="button" class="v26-btn primary" id="v26-lan-start" ${LAN.players.length < 2 ? 'disabled' : ''}>开始对局</button>` : '<span class="v26-pill">等待房主开始…</span>'}` : room.state === 'ended' ? (isHost ? `<button type="button" class="v26-btn primary" id="v26-lan-rematch" ${LAN.players.length < 2 ? 'disabled' : ''}>再来一局</button>` : '<span class="v26-pill">本局已结束 · 等待房主再来一局…</span>') : '<span class="v26-pill">已进入对局 · 关闭本窗口继续玩</span>'}</div>
       ${room.state === 'lobby' ? `<div class="v26-lan-hostcfg"><label>规则<select id="v26-lan-mode-lobby" ${isHost ? '' : 'disabled'}>${modes.map(([v, t]) => `<option value="${v}" ${room.mode === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label>地图<select id="v26-lan-map-lobby" ${isHost ? '' : 'disabled'}>${Object.keys(mapNames).map(k => `<option value="${k}" ${room.map === k ? 'selected' : ''}>${mapNames[k]}</option>`).join('')}</select></label>${isHost ? '<small>房主更改后立即同步给所有人</small>' : '<small>只有房主可以改规则/地图</small>'}</div>` : ''}</div>
       <div class="v26-lan-chat"><div class="v26-section-label">房间聊天 <small>最多 200 字</small></div><div class="v26-lan-chatlog" id="v26-lan-chatlog">${chats}</div><div class="v26-lan-chatbar"><input id="v26-lan-chat-input" maxlength="200" placeholder="说点什么…（回车发送）"><button type="button" class="v26-btn cyan" id="v26-lan-send">发送</button></div><div class="v26-lan-emotes"><button type="button" class="v26-mini-btn" data-v26emote="wave">挥手</button><button type="button" class="v26-mini-btn" data-v26emote="dance">跳舞</button><button type="button" class="v26-mini-btn" data-v26emote="cheer">点赞</button></div></div></div>`;
     const cl = id('v26-lan-chatlog'); if (cl) cl.scrollTop = cl.scrollHeight;
@@ -42621,6 +43921,7 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
   function onLobbyClick(e) {
     if (e.target.closest('#v26-lan-ready')) { const me = LAN.players.find(p => p.id === LAN.cred.playerId) || {}; doAction('ready', { ready: !me.ready }); return; }
     if (e.target.closest('#v26-lan-start')) { doAction('start'); return; }
+    if (e.target.closest('#v26-lan-rematch')) { doAction('rematch').then(r => { if (r && r.room && r.room.state === 'lobby') doAction('start'); }); return; }
     if (e.target.closest('#v26-lan-end')) { if (LAN.room && LAN.room.hostId === LAN.cred.playerId) { if (LAN.room.state === 'playing') doAction('finish'); else doAction('close').then(() => leaveRoom()); } return; }
     if (e.target.closest('#v26-lan-send')) { sendChat(); return; }
     const em = e.target.closest('[data-v26emote]'); if (em) { sendEmote(em.dataset.v26emote); return; }
@@ -42690,7 +43991,7 @@ body.v26-mvp-on #v26-lan-hud, body.v26-deploying #v26-lan-hud { display: none !i
   function ensureRemote(p) {
     if (!G.scene || LAN.remotes.has(p.id)) return LAN.remotes.get(p.id);
     try {
-      const rig = R.buildRig({ team: p.team === 1 ? 1 : 0, name: p.name, variant: (R.hashName(p.name || '') + (p.team ? 2 : 0)) & 3, danceOnly: true, skinId: R.SKINS.includes(p.skin) ? p.skin : (p.skin === 'custom' ? 'bronze' : 'bronze') });
+      const rig = R.buildRig({ team: p.team === 1 ? 1 : 0, name: p.name, variant: (R.hashName(p.name || '') + (p.team ? 2 : 0)) & 3, danceOnly: true, skinId: R.SKINS.some(s => s.id === p.skin) ? p.skin : 'bronze' });
       rig.position.set(p.pos ? p.pos.x : 0, Math.max(0, p.pos ? p.pos.y : 0), p.pos ? p.pos.z : 0);
       rig.rotation.y = (p.yaw || 0) + Math.PI;
       rig.userData.marker.visible = true;

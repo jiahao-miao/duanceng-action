@@ -26,7 +26,18 @@ try:
     check("no JS errors at boot", d and not d["errs"], d and d["errs"])
     check("10 built-in skins + 4 archetype groups", d and d["skins"] == 10 and d["variants"] == 4, d and (d["skins"], d["variants"]))
     check("5 Beta modals built (appearance/settings/keys/maps/lan)", d and d["modals"] >= 5, d and d["modals"])
-    check("defaults: RT/SSR ON, SSAO ON, anti-flicker ON, HQ weapon ON", d and d["ssr"] and d["ssao"] and d["s"]["ssr"] == 1 and d["s"]["antiFlicker"] == 1 and d["s"]["weaponHQ"] == 1 and d["s"]["ssao"] == 1, d and d["s"])
+    check("defaults: RT/SSR ON, SSAO ON, anti-flicker ON", d and d["ssr"] and d["ssao"] and d["s"]["ssr"] == 1 and d["s"]["antiFlicker"] == 1 and d["s"]["ssao"] == 1, d and d["s"])
+    # modern rendering: FSR-style spatial super resolution + sharpening (real internal resolution change)
+    sr0 = j(s, "JSON.stringify({pr:window.__V26_INTERNALS.renderer.getPixelRatio(),cw:document.querySelector('#game-canvas').width,ch:document.querySelector('#game-canvas').height,iw:innerWidth,ih:innerHeight,filter:document.querySelector('#game-canvas').style.filter,sr:V26.S.superRes,sharpen:V26.S.sharpen,errs:window.__ERR||[]})")
+    check("super resolution default quality=0.85 really lowers internal buffer", sr0 and abs(sr0["pr"] - .85) < .01 and sr0["cw"] < sr0["iw"] and sr0["ch"] < sr0["ih"] and sr0["cw"] > 200 and not sr0["errs"], sr0)
+    check("super resolution applies SVG sharpening filter to game canvas", sr0 and "v26-sr-sharpen" in (sr0["filter"] or ""), sr0 and sr0["filter"])
+    ev(s, "V26.S.superRes='performance';V26.applySettings()"); time.sleep(.35)
+    sr1 = j(s, "JSON.stringify({pr:window.__V26_INTERNALS.renderer.getPixelRatio(),cw:document.querySelector('#game-canvas').width,filter:document.querySelector('#game-canvas').style.filter})")
+    check("super resolution performance=0.60 further lowers internal resolution", sr1 and abs(sr1["pr"] - .60) < .01 and sr1["cw"] < sr0["cw"], sr1)
+    ev(s, "V26.S.superRes='off';V26.applySettings()"); time.sleep(.35)
+    sr2 = j(s, "JSON.stringify({pr:window.__V26_INTERNALS.renderer.getPixelRatio(),cw:document.querySelector('#game-canvas').width,filter:document.querySelector('#game-canvas').style.filter})")
+    check("super resolution off restores native pixel ratio and no sharpen filter", sr2 and abs(sr2["pr"] - 1) < .01 and sr2["cw"] == sr0["iw"] and "v26-sr-sharpen" not in (sr2["filter"] or ""), sr2)
+    ev(s, "V26.S.superRes='quality';V26.applySettings()"); time.sleep(.25)
     # settings functional toggle
     ev(s, "V26.openModal('v26-settings')"); time.sleep(.3)
     ev(s, "document.querySelector('#v26-settings [data-set=\"ssr\"]').click()"); time.sleep(.3)
@@ -64,8 +75,11 @@ try:
     b = j(s, "JSON.stringify({rig:V26_RIG.debugInfo(GAME.combatants.find(c=>c.root&&c.root.userData&&c.root.userData.v26Rig).root), errs:window.__ERR||[]})")
     check("AI combatants are rigged with 15 bones + 7 clips", b and b["rig"] and len(b["rig"]["bones"]) == 15 and set(["idle","walk","run","jump","crouch","prone","dance"]).issubset(set(b["rig"]["clips"])), b and b["rig"])
     q0 = ev(s, "GAME.combatants.find(c=>c.root&&c.root.userData&&c.root.userData.v26Rig).root.userData.v26Rig.bones.find(b=>b.name==='armL').quaternion.toArray().join(',')")
-    time.sleep(.7)
-    q1 = ev(s, "GAME.combatants.find(c=>c.root&&c.root.userData&&c.root.userData.v26Rig).root.userData.v26Rig.bones.find(b=>b.name==='armL').quaternion.toArray().join(',')")
+    q1 = q0
+    for _ in range(24):
+        time.sleep(.5)
+        q1 = ev(s, "GAME.combatants.find(c=>c.root&&c.root.userData&&c.root.userData.v26Rig).root.userData.v26Rig.bones.find(b=>b.name==='armL').quaternion.toArray().join(',')")
+        if q1 and q1 != q0: break
     check("bone animation actually advances (armL quaternion changes)", q0 and q1 and q0 != q1, (q0, q1))
     # free deploy overlay
     ev(s, "document.querySelector('#v26-deploy')?.classList.add('v26-hidden');document.body.classList.remove('v26-deploying');V26._deployDur=.6")

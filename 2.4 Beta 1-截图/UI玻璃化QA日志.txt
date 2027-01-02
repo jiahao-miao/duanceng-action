@@ -1,0 +1,97 @@
+built temp beta1_glass_test.html: css=53304 chars, html=5829212 bytes; official beta1.html sha256=5b815fad2cec0489a5bcb962810b5c73fec2b00456ab6d162bbcd105ad66a459
+PASS [1256x621] boot V26 lobby | 2.91
+  lobby shot: lobby_1256x621.png | errs: []
+PASS [1256x621] no horizontal overflow (doc/body/main/sections; app has overflow-hidden + scaled bg img) | (1256, 1256, 1319, 1256, [0, 0, 0])
+PASS [1256x621] start button visible & clickable (not covered) | ([1008, 565, 228, 52], True, 'START · ENTER ↵ 开始游戏')
+PASS [1256x621] start button liquid-gold glass (radius>=16, clip none, gradient) | ('18px', 'none', 'linear-gradient(rgb(255, 238, 188) 0%, rgb(255, 212, 110) 24')
+PASS [1256x621] 5 mode buttons visible & clickable | [('团队死斗 TDM 率先 ', True), ('据点争夺 DOM 控制 ', True), ('搜索与摧毁 S&D CT', True), ('自由混战 FFA 率先 ', True), ('枪战升级 GG 每 2 ', True)]
+PASS [1256x621] mode buttons glass (radius>=14, clip none, backdrop-filter) | [('17px', 'none', 'blur(20px) saturate(1.6)'), ('17px', 'none', 'blur(20px) saturate(1.6)')]
+PASS [1256x621] header/footer glass (backdrop blur) | ('blur(26px) saturate(1.7)', 'blur(28px) saturate(1.7)', '24px')
+PASS [1256x621] hero glass (radius 24, clip none, blur) | {'radius': '24px', 'clip': 'none', 'bf': 'blur(26px) saturate(1.65)', 'bgi': 'linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.024) 36%, rgba('}
+PASS [1256x621] armory/shop entry buttons glass (clip none, radius>=16, blur) | {'clip': 'none', 'radius': '16px', 'bf': 'blur(18px) saturate(1.6)'}
+PASS [1256x621] right loadout/skill/streak cards glass (3 cards, radius>=16, blur) | [('18px', 'blur(20px) saturate(1.58)', [935, 142, 297, 114]), ('18px', 'blur(20px) saturate(1.58)', [935, 262, 297, 114]), ('18px', 'blur(20px) saturate(1.58)', [935, 382, 297, 156])]
+PASS [1256x621] Beta dock tabs all visible & clickable (5) | [('◈ 外观皮肤 BETA 1', True, [487, 560, 126, 27]), ('✦ 高级设置', True, [618, 560, 84, 27]), ('⌨ 按键', True, [707, 560, 62, 27]), ('▦ 地图工坊', True, [520, 591, 84, 27]), ('◎ 局域网联机 Beta', True, [609, 591, 127, 27])]
+PASS [1256x621] dock does not cover right loadout/skill/streak interactive items | {'overlap': 0, 'dock': [463, 560, 330, 58], 'dir': 'row', 'inFooter': True}
+PASS [1256x621] tail killstreak row clickable (not covered by dock) | {'hit': True, 'rect': [1085, 489, 140, 23]}
+PASS [1256x621] dock glass (radius>=10) | [('10px', [560, 126, 27]), ('10px', [560, 84, 27]), ('10px', [560, 62, 27]), ('10px', [591, 84, 27]), ('10px', [591, 127, 27])]
+PASS [1256x621] no JS errors in lobby | []
+PASS [1256x621] click 军械库 opens #gunsmith | {'ok': True, 'text': '军械库 换枪 · 配件', 'cls': 'fdc-cut-sm group flex items-center gap-2 border border-amber-300/55 bg-gradi
+  armory shot: armory_1256x621.png | errs: []
+PASS [1256x621] armory floating glass sheet (rounded 24, blur, inset 12px) | {'rect': [12, 12, 1232, 597], 'radius': '24px', 'bf': 'blur(30px) saturate(1.6)'}
+PASS [1256x621] armory weapon cards/slots/stats glass rounded | {'weapon': {'radius': '14px', 'bg': 'linear-gradient(140deg, rgba(255, 206, 120, 0.28) 0%, rgba(255, 176, 84, 0.09) 52%, rgba(2'}, 'slot': {'radius': '14px', 'bg': 'linear-gradient(150deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.027)'}, 'slotBtn': 
+PASS [1256x621] armory back button visible, rounded, clip none; 14 weapons listed | (True, '13px', 'none', 14)
+PASS [1256x621] armory no horizontal overflow | 1256
+PASS [1256x621] armory still functional: select AK-47 updates title | AK-47 战斗步枪
+PASS [1256x621] armory camo swatches glass rounded | {'n': 15, 'radius': '12px', 'clip': 'none'}
+PASS [1256x621] armory back returns to React lobby | (0.0, 0.0)
+PASS [1256x621] click 商店 opens shop-center dialog | {'ok': True, 'text': '商店 商店中心', 'cls': 'fdc-cut-sm group flex items-center gap-2 border border-white
+  shop shot: shop_1256x621.png | errs: []
+PASS [1256x621] shop dialog thick glass (radius 28, blur, gradient) | {'radius': '28px', 'bf': 'blur(32px) saturate(1.75) brightness(1.04)', 'title': '商店中心'}
+PASS [1256x621] shop center 5 entry cards rounded glass, clip none | [('17px', 'none'), ('17px', 'none'), ('17px', 'none')]
+PASS [1256x621] shop dialog no horizontal overflow & close button rounded | (880, 880, {'rect': [985, 171, 63, 30], 'radius': '11px', 'bg': 'linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035) 55'})
+PASS [1256x621] shop entry opens old expansion store overlay | ("{'ok': True, 'text': '商店 ARMORY STORE CP 购买头像框 / 猩红迷彩 / 武器', 'cls': 'fdc-cut-sm ", 0.3)
+  store shot: shop_store_1256x621.png | errs: []
+PASS [1256x621] old store panel glass (radius 26, blur) + cards rounded | ('26px', {'radius': '16px', 'bg': 'linear-gradient(155deg, rgba(255, 255, 255, 0.086) 0%, rgba(255, 255, 255, 0.024) 48%, rgba(8, 14, 2'}, {'radius': '14px', 'bg': 'linear-gradient(155deg, rgba(255, 255, 255, 0.086) 0%, rgba(255, 255, 255, 0.024) 55%, rgba(8, 
+PASS [1256x621] old store no horizontal overflow | 1256
+  exp overlay closed: 0.01
+PASS [1256x621] shop dialog closed back to lobby | 0.0
+PASS [1256x621] click 设置 opens settings dialog | {'ok': True, 'text': '设置', 'cls': 'flex h-9 items-center gap-1.5 rounded-[3px] border border-white/1
+  settings shot: settings_1256x621.png | errs: []
+PASS [1256x621] settings dialog thick glass (radius 28, blur), title 设置 | {'radius': '28px', 'bf': 'blur(32px) saturate(1.75) brightness(1.04)', 'title': '设置', 'rect': [88, 87, 1080, 447]}
+PASS [1256x621] settings cards rounded glass (>=10 cards radius>=14) | [('16px', 'linear-gradient(150deg, '), ('16px', 'linear-gradient(rgb(255,'), ('16px', 'linear-gradient(150deg, '), ('16px', 'linear-gradient(150deg, ')]
+PASS [1256x621] settings dialog fits width, close button clickable | (1080, 1080, {'rect': [1085, 106, 63, 26], 'radius': '11px', 'hit': True})
+PASS [1256x621] settings active quality tier keeps bright gold active state | {'bg': 'linear-gradient(rgb(255, 233, 171) 0%, rgb(255, 209, 102) 38%, rgb(243, 172, 60) 100%)', 'color': 'rgb(27, 19, 5)', 'radius': '16px'}
+PASS [1256x621] settings dialog closes back to lobby | 0.06
+PASS [1256x621] 全部功能 dialog opens with glass style & no overflow | ("{'ok': True, 'text': '全部功能 ALL FUNCTIONS', 'cls': 'flex h-10", {'title': '全部功能', 'radius': '28px', 'bf': 'blur(32px) saturate(1.75) brightness(1.04)', 'sw': 1040, 'cw': 1040, 'errs': []})
+PASS [1256x621] Beta 外观工坊 modal opens via dock & keeps its own glass style | ("{'ok': True, 'text': '◈ 外观皮肤 BETA 1', 'cls': 'v26-dock-tab', 'id': '',", {'open': True, 'radius': '28px', 'bf': 'blur(32px) saturate(1.7)', 'bg': 'linear-gradient(150deg, rgba(34, 50, 76, 0.86), rgba(6, 11, 20, 0.78))', 'errs': []})
+PASS [1256x621] Beta 高级设置 modal opens via dock & keeps its own glass style | ("{'ok': True, 'text': '✦ 高级设置', 'cls': 'v26-dock-tab gold', 'id': '', '", {'open': True, 'radius': '28px', 'bf': 'blur(32px) saturate(1.7)', 'bg': 'linear-gradient(150deg, rgba(34, 50, 76, 0.86), rgba(6, 11, 20, 0.78))', 'errs': []})
+PASS [1256x621] no JS errors after all overlays | {'window.__ERR': [], 'console': []}
+PASS [1600x900] boot V26 lobby | 5.81
+  lobby shot: lobby_1600x900.png | errs: []
+PASS [1600x900] no horizontal overflow (doc/body/main/sections; app has overflow-hidden + scaled bg img) | (1600, 1600, 1680, 1600, [0, 0, 0])
+PASS [1600x900] start button visible & clickable (not covered) | ([1352, 844, 228, 52], True, 'START · ENTER ↵ 开始游戏')
+PASS [1600x900] start button liquid-gold glass (radius>=16, clip none, gradient) | ('18px', 'none', 'linear-gradient(rgb(255, 238, 188) 0%, rgb(255, 212, 110) 24')
+PASS [1600x900] 5 mode buttons visible & clickable | [('团队死斗 TDM 率先 ', True), ('据点争夺 DOM 控制 ', True), ('搜索与摧毁 S&D CT', True), ('自由混战 FFA 率先 ', True), ('枪战升级 GG 每 2 ', True)]
+PASS [1600x900] mode buttons glass (radius>=14, clip none, backdrop-filter) | [('17px', 'none', 'blur(20px) saturate(1.6)'), ('17px', 'none', 'blur(20px) saturate(1.6)')]
+PASS [1600x900] header/footer glass (backdrop blur) | ('blur(26px) saturate(1.7)', 'blur(28px) saturate(1.7)', '24px')
+PASS [1600x900] hero glass (radius 24, clip none, blur) | {'radius': '24px', 'clip': 'none', 'bf': 'blur(26px) saturate(1.65)', 'bgi': 'linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.024) 36%, rgba('}
+PASS [1600x900] armory/shop entry buttons glass (clip none, radius>=16, blur) | {'clip': 'none', 'radius': '16px', 'bf': 'blur(18px) saturate(1.6)'}
+PASS [1600x900] right loadout/skill/streak cards glass (3 cards, radius>=16, blur) | [('18px', 'blur(20px) saturate(1.58)', [1200, 142, 376, 114]), ('18px', 'blur(20px) saturate(1.58)', [1200, 262, 376, 114]), ('18px', 'blur(20px) saturate(1.58)', [1200, 382, 376, 156])]
+PASS [1600x900] Beta dock tabs all visible & clickable (5) | [('◈ 外观皮肤 BETA 1', True, [1430, 596, 158, 38]), ('✦ 高级设置', True, [1483, 642, 105, 38]), ('⌨ 按键', True, [1508, 688, 80, 38]), ('▦ 地图工坊', True, [1483, 734, 105, 38]), ('◎ 局域网联机 Beta', True, [1430, 780, 158, 38])]
+PASS [1600x900] dock does not cover right loadout/skill/streak interactive items | {'overlap': 0, 'dock': [1430, 596, 158, 222], 'dir': 'column', 'inFooter': False}
+PASS [1600x900] tail killstreak row clickable (not covered by dock) | {'hit': True, 'rect': [1390, 489, 179, 23]}
+PASS [1600x900] dock glass (radius>=10) | [('15px', [596, 158, 38]), ('15px', [642, 105, 38]), ('15px', [688, 80, 38]), ('15px', [734, 105, 38]), ('15px', [780, 158, 38])]
+PASS [1600x900] no JS errors in lobby | []
+PASS [1600x900] click 军械库 opens #gunsmith | {'ok': True, 'text': '军械库 换枪 · 配件', 'cls': 'fdc-cut-sm group flex items-center gap-2 border border-amber-300/55 bg-gradi
+  armory shot: armory_1600x900.png | errs: []
+PASS [1600x900] armory floating glass sheet (rounded 24, blur, inset 12px) | {'rect': [12, 12, 1576, 876], 'radius': '24px', 'bf': 'blur(30px) saturate(1.6)'}
+PASS [1600x900] armory weapon cards/slots/stats glass rounded | {'weapon': {'radius': '14px', 'bg': 'linear-gradient(140deg, rgba(255, 206, 120, 0.28) 0%, rgba(255, 176, 84, 0.09) 52%, rgba(2'}, 'slot': {'radius': '14px', 'bg': 'linear-gradient(150deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.027)'}, 'slotBtn': 
+PASS [1600x900] armory back button visible, rounded, clip none; 14 weapons listed | (True, '13px', 'none', 14)
+PASS [1600x900] armory no horizontal overflow | 1600
+PASS [1600x900] armory still functional: select AK-47 updates title | AK-47 战斗步枪
+PASS [1600x900] armory camo swatches glass rounded | {'n': 15, 'radius': '12px', 'clip': 'none'}
+PASS [1600x900] armory back returns to React lobby | (0.04, 0.48)
+PASS [1600x900] click 商店 opens shop-center dialog | {'ok': True, 'text': '商店 商店中心', 'cls': 'fdc-cut-sm group flex items-center gap-2 border border-white
+  shop shot: shop_1600x900.png | errs: []
+PASS [1600x900] shop dialog thick glass (radius 28, blur, gradient) | {'radius': '28px', 'bf': 'blur(32px) saturate(1.75) brightness(1.04)', 'title': '商店中心'}
+PASS [1600x900] shop center 5 entry cards rounded glass, clip none | [('17px', 'none'), ('17px', 'none'), ('17px', 'none')]
+PASS [1600x900] shop dialog no horizontal overflow & close button rounded | (880, 880, {'rect': [1157, 310, 63, 30], 'radius': '11px', 'bg': 'linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035) 55'})
+PASS [1600x900] shop entry opens old expansion store overlay | ("{'ok': True, 'text': '商店 ARMORY STORE CP 购买头像框 / 猩红迷彩 / 武器', 'cls': 'fdc-cut-sm ", 0.54)
+  store shot: shop_store_1600x900.png | errs: []
+PASS [1600x900] old store panel glass (radius 26, blur) + cards rounded | ('26px', {'radius': '16px', 'bg': 'linear-gradient(155deg, rgba(255, 255, 255, 0.086) 0%, rgba(255, 255, 255, 0.024) 48%, rgba(8, 14, 2'}, {'radius': '14px', 'bg': 'linear-gradient(155deg, rgba(255, 255, 255, 0.086) 0%, rgba(255, 255, 255, 0.024) 55%, rgba(8, 
+PASS [1600x900] old store no horizontal overflow | 1600
+  exp overlay closed: 0.44
+PASS [1600x900] shop dialog closed back to lobby | 0.01
+PASS [1600x900] click 设置 opens settings dialog | {'ok': True, 'text': '设置', 'cls': 'flex h-9 items-center gap-1.5 rounded-[3px] border border-white/1
+  settings shot: settings_1600x900.png | errs: []
+PASS [1600x900] settings dialog thick glass (radius 28, blur), title 设置 | {'radius': '28px', 'bf': 'blur(32px) saturate(1.75) brightness(1.04)', 'title': '设置', 'rect': [260, 226, 1080, 447]}
+PASS [1600x900] settings cards rounded glass (>=10 cards radius>=14) | [('16px', 'linear-gradient(150deg, '), ('16px', 'linear-gradient(rgb(255,'), ('16px', 'linear-gradient(150deg, '), ('16px', 'linear-gradient(150deg, ')]
+PASS [1600x900] settings dialog fits width, close button clickable | (1080, 1080, {'rect': [1257, 246, 63, 26], 'radius': '11px', 'hit': True})
+PASS [1600x900] settings active quality tier keeps bright gold active state | {'bg': 'linear-gradient(rgb(255, 233, 171) 0%, rgb(255, 209, 102) 38%, rgb(243, 172, 60) 100%)', 'color': 'rgb(27, 19, 5)', 'radius': '16px'}
+PASS [1600x900] settings dialog closes back to lobby | 0.03
+PASS [1600x900] Beta 外观工坊 modal opens via dock & keeps its own glass style | ("{'ok': True, 'text': '◈ 外观皮肤 BETA 1', 'cls': 'v26-dock-tab', 'id': '',", {'open': True, 'radius': '28px', 'bf': 'blur(32px) saturate(1.7)', 'bg': 'linear-gradient(150deg, rgba(34, 50, 76, 0.86), rgba(6, 11, 20, 0.78))', 'errs': []})
+PASS [1600x900] Beta 高级设置 modal opens via dock & keeps its own glass style | ("{'ok': True, 'text': '✦ 高级设置', 'cls': 'v26-dock-tab gold', 'id': '', '", {'open': True, 'radius': '28px', 'bf': 'blur(32px) saturate(1.7)', 'bg': 'linear-gradient(150deg, rgba(34, 50, 76, 0.86), rgba(6, 11, 20, 0.78))', 'errs': []})
+PASS [1600x900] no JS errors after all overlays | {'window.__ERR': [], 'console': []}
+PASS official beta1.html untouched (sha256 before==after) | 5b815fad2cec0489
+======================================================================
+RESULT: 82/82 PASS, 0 FAIL

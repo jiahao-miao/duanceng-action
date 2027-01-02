@@ -13,7 +13,9 @@
   const SKEY = 'v26_settings_v1', KKEY = 'v26_keys_v1', IKEY = 'v26_input_mode_effective';
   const DEFAULTS = {
     brightness: 100, contrast: 100, saturation: 100, fov: 74,
-    ssr: 1, ssao: 1, antiFlicker: 1, weaponHQ: 1, showFps: 0, reduceFlash: 0,
+    ssr: 1, ssao: 1, rtStrength: 45, aoStrength: 72,
+    superRes: 'quality', sharpen: 60,
+    antiFlicker: 1, showFps: 0, reduceFlash: 0,
     glassBlur: 26, perspective: '1p',
     touchScheme: 'codm', touchScale: 100, touchAlpha: 100, inputMode: 'auto'
   };
@@ -68,6 +70,42 @@
   }
 
   // ---------------- 设置实际生效 ----------------
+  const SR_SCALES = { off: 1, quality: .85, balanced: .72, performance: .60 };
+  function rtIntensity() { return Math.max(0, Math.min(1.2, Number(S.rtStrength || 45) / 100 * .85)); }
+  function aoIntensity() { return Math.max(0, Math.min(1, Number(S.aoStrength == null ? 72 : S.aoStrength) / 100)); }
+  function ensureSRFilter() {
+    if ($$id('v26-sr-sharpen')) return;
+    try {
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg'); svg.id = 'v26-svg-defs'; svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true'); svg.style.cssText = 'position:absolute;left:-9999px;top:-9999px;pointer-events:none';
+      const defs = document.createElementNS(NS, 'defs'); const filter = document.createElementNS(NS, 'filter'); filter.id = 'v26-sr-sharpen'; filter.setAttribute('x', '-2%'); filter.setAttribute('y', '-2%'); filter.setAttribute('width', '104%'); filter.setAttribute('height', '104%'); filter.setAttribute('color-interpolation-filters', 'sRGB');
+      const conv = document.createElementNS(NS, 'feConvolveMatrix'); conv.id = 'v26-sr-conv'; conv.setAttribute('order', '3'); conv.setAttribute('preserveAlpha', 'true'); conv.setAttribute('edgeMode', 'duplicate'); conv.setAttribute('kernelMatrix', '0 -0.12 0 -0.12 1.48 -0.12 0 -0.12 0');
+      filter.appendChild(conv); defs.appendChild(filter); svg.appendChild(defs); document.body.appendChild(svg);
+    } catch (e) { console.warn('[V26] SR filter', e); }
+  }
+  function applyCanvasFilter() {
+    const canvas = I.renderer && I.renderer.domElement; if (!canvas) return;
+    const parts = [];
+    if ((S.superRes || 'off') !== 'off' && Number(S.sharpen) > 0) {
+      ensureSRFilter(); const conv = $$id('v26-sr-conv');
+      if (conv) { const k = Math.max(0, Math.min(.22, Number(S.sharpen) / 100 * .20)); conv.setAttribute('kernelMatrix', `0 ${-k} 0 ${-k} ${1 + 4 * k} ${-k} 0 ${-k} 0`); parts.push('url(#v26-sr-sharpen)'); }
+    }
+    if (Number(S.brightness) !== 100 || Number(S.contrast) !== 100 || Number(S.saturation) !== 100) parts.push(`brightness(${S.brightness}%) contrast(${S.contrast}%) saturate(${S.saturation}%)`);
+    canvas.style.filter = parts.length ? parts.join(' ') : 'none';
+  }
+  function applySR(force, updateFilter) {
+    try {
+      const r = I.renderer; if (!r) return;
+      if (V26._srBasePR == null) V26._srBasePR = r.getPixelRatio() || 1;
+      const want = (V26._srBasePR || 1) * (SR_SCALES[S.superRes] || 1);
+      const key = want.toFixed(3) + '|' + window.innerWidth + 'x' + window.innerHeight;
+      if (force || V26._srKey !== key || Math.abs(r.getPixelRatio() - want) > .002) {
+        r.setPixelRatio(want); r.setSize(window.innerWidth, window.innerHeight, false); V26._srKey = key;
+      }
+    } catch (e) { }
+    if (updateFilter !== false) applyCanvasFilter();
+  }
+  V26._applySR = applySR;
   function applySettings() {
     const b = document.body;
     b.classList.add('v26-glass-ui');
@@ -75,14 +113,14 @@
     b.classList.toggle('v26-touch-codm', S.touchScheme === 'codm');
     b.classList.toggle('v26-touch-classic', S.touchScheme === 'classic');
     document.documentElement.style.setProperty('--v26-touch-scale', (Number(S.touchScale) / 100).toFixed(2));
+    document.documentElement.style.setProperty('--v26-touch-alpha', (Number(S.touchAlpha) / 100).toFixed(2));
     document.documentElement.style.setProperty('--v26-blur', Number(S.glassBlur) + 'px');
-    try {
-      const canvas = I.renderer && I.renderer.domElement;
-      if (canvas) canvas.style.filter = (Number(S.brightness) === 100 && Number(S.contrast) === 100 && Number(S.saturation) === 100) ? 'none' : `brightness(${S.brightness}%) contrast(${S.contrast}%) saturate(${S.saturation}%)`;
-    } catch (e) { }
+    applySR(true);
     try {
       if (window.__SSR) window.__SSR.enabled = !!S.ssr;
       if (window.__SSAO) window.__SSAO.enabled = !!S.ssao;
+      try { if (window.__SSR && 'intensity' in window.__SSR) window.__SSR.intensity = rtIntensity(); } catch (e) { }
+      try { if (window.__SSAO && 'intensity' in window.__SSAO) window.__SSAO.intensity = aoIntensity(); } catch (e) { }
       localStorage.setItem('fdc-ssr', S.ssr ? '1' : '0');
       localStorage.setItem('fdc-ssao', S.ssao ? '1' : '0');
     } catch (e) { }
@@ -149,6 +187,7 @@
     const p = I.player, slot = I.currentSlot;
     if (slot === 2) { toast('手里只有近战武器，没有枪可丢'); return; }
     const w = I.currentWeapon(); const id = w && w.id; const cfg = I.WEAPONS[id] || {};
+    if (!id || id === 'knife') { toast('没有枪可丢了'); return; }
     try {
       const mesh = I.createWeaponModel(id); mesh.scale.setScalar(.95);
       const fx = -Math.sin(I.yaw), fz = -Math.cos(I.yaw);
@@ -211,6 +250,13 @@
     b.classList.toggle('v26-input-touch', effectiveInput === 'touch');
     b.classList.toggle('v26-input-kbm', effectiveInput !== 'touch');
   }
+  function ensureTouchBound() {
+    if (window.__V26_FORCE_TOUCH_BOUND) return;
+    if (document.body.classList.contains('is-mobile')) { window.__V26_FORCE_TOUCH_BOUND = true; return; }
+    try {
+      if (I.initTouchControls) { I.initTouchControls(true); window.__V26_FORCE_TOUCH_BOUND = true; }
+    } catch (e) { console.warn('[V26] late touch bind', e); }
+  }
   function chooseEffectiveInput() {
     if (S.inputMode === 'touch') effectiveInput = 'touch';
     else if (S.inputMode === 'kbm') effectiveInput = 'kbm';
@@ -219,6 +265,7 @@
       effectiveInput = urlTouch || bIsTouch() ? 'touch' : 'kbm';
     }
     applyInputClasses();
+    if (effectiveInput === 'touch') ensureTouchBound();
   }
   function bIsTouch() {
     if (/[?&]touch=1/.test(location.search)) return true;
@@ -230,6 +277,7 @@
     if (S.inputMode !== 'auto' && fromAuto) return;
     if (effectiveInput === kind) return;
     effectiveInput = kind; applyInputClasses();
+    if (kind === 'touch') ensureTouchBound();
     if (!fromAuto) chooseEffectiveInput();
     toast(kind === 'touch' ? '已切换到触屏方案' : '已切换到键鼠方案');
   }
@@ -477,6 +525,7 @@
 
   // ---------------- 每帧钩子 ----------------
   V26.beforeRender = function (dt, state) {
+    try { applySR(false, false); } catch (e) { }
     if (state === 'PLAYING' && prevState !== 'PLAYING') startDeploy();
     if (state === 'RESULT' && prevState !== 'RESULT' && !mvp?.active) showMVP();
     if (state !== 'RESULT' && mvp?.active) hideMVP();
@@ -518,7 +567,11 @@
           cam.updateMatrixWorld();
         }
         // 光线追踪 / 各向后处理开关再同步（引擎可能重建）
-        try { if (window.__SSR) window.__SSR.enabled = !!S.ssr; if (window.__SSAO) window.__SSAO.enabled = !!S.ssao; } catch (e) { }
+        try {
+          applySR(false, false);
+          if (window.__SSR) { window.__SSR.enabled = !!S.ssr; if ('intensity' in window.__SSR) window.__SSR.intensity = rtIntensity(); }
+          if (window.__SSAO) { window.__SSAO.enabled = !!S.ssao; if ('intensity' in window.__SSAO) window.__SSAO.intensity = aoIntensity(); }
+        } catch (e) { }
         if (S.antiFlicker && I.renderer) {
           V26._af = (V26._af || 0) + 1;
           try { if (I.renderer.shadowMap) { I.renderer.shadowMap.autoUpdate = false; if (V26._af % 6 === 0) I.renderer.shadowMap.needsUpdate = true; } } catch (e) { }
@@ -631,10 +684,13 @@
     const seg = (k, label, small, vals) => `<div class="v26-row"><label>${label}<small>${small || ''}</small></label><div class="v26-seg" data-setseg="${k}">${vals.map(([v, t]) => `<button type="button" data-val="${v}" class="${String(S[k]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div></div>`;
     const body = `<div class="v26-settings-grid">
       <div class="v26-set-card"><h3>画质与光影 <small>默认开启好用的，不只是摆设</small></h3>
-        ${toggle('ssr', '光追反射 RT / SSR', '屏幕空间反射；默认开。电影级画质下生效，关闭可省性能')}
-        ${toggle('ssao', '环境光遮蔽 SSAO', '接触阴影更立体，默认开')}
+        ${toggle('ssr', '光线追踪反射 RT-SSR', '屏幕空间光线步进反射；默认开，高清(Q2)及以上真实初始化；关闭可省性能')}
+        ${toggle('ssao', '光线追踪 AO / SSAO', '屏幕空间接触阴影，默认开')}
+        ${range('rtStrength', 'RT 反射强度', '光线步进反射的混合强度（不是 RTX 硬件光追）', 0, 100, 1, '%')}
+        ${range('aoStrength', 'RT AO 强度', '环境光遮蔽混合强度', 0, 100, 1, '%')}
+        ${seg('superRes', '超分模式', 'FSR 风格空间超分：降低内部渲染分辨率，再锐化重建；非硬件 DLSS', [['off', '关'], ['quality', '质量 85%'], ['balanced', '均衡 72%'], ['performance', '性能 60%']])}
+        ${range('sharpen', '超分锐化', '补偿降低内部分辨率后的软糊', 0, 100, 1, '%')}
         ${toggle('antiFlicker', '防闪烁（稳定阴影）', '降低阴影/反射抖动，默认开；会稍微减少动态阴影更新频率')}
-        ${toggle('weaponHQ', '高精度枪械材质', '默认开：512 枪金属/聚合物贴图 + 校正弹匣')}
         ${range('brightness', '画面亮度', '只作用于游戏场景，不改系统', 75, 130, 1, '%')}
         ${range('contrast', '画面对比度', '让暗部更通透', 80, 130, 1, '%')}
         ${range('saturation', '画面饱和度', '低饱和更写实，高饱和更艳丽', 60, 160, 1, '%')}
@@ -650,10 +706,10 @@
         ${range('touchScale', '触控按钮大小', '真的改变按钮宽高（不是只有碰撞箱）', 75, 150, 5, '%')}
         ${range('touchAlpha', '触控按钮不透明度', '最低 35%，防止挡视野', 35, 100, 5, '%')}
         <div class="v26-row"><label>新增战术键位<small>E 交互/技能、Q 丢枪、5 粘雷、6 燃烧瓶、7 飞斧、8 闪光、9 烟雾</small></label><button type="button" class="v26-btn ghost" id="v26-open-keys-inline">改键</button></div>
-        <div class="v26-settings-note">视角：<b>第一人称</b>正常射击；<b>第三人称</b>越肩视角，仍按镜头方向射击；<b>第二人称</b>是观察/合影视角（镜头在角色前看向自己，此时开火方向不用于瞄准，建议切回一/三人称战斗）。<br>“光追反射”与现有引擎的 SSR 后处理联动；如果画质不是电影级，引擎可能只保留开关状态而不启用全部效果。</div>
+        <div class="v26-settings-note">视角：<b>第一人称</b>正常射击；<b>第三人称</b>越肩视角，仍按镜头方向射击；<b>第二人称</b>是观察/合影视角（镜头在角色前看向自己，此时开火方向不用于瞄准，建议切回一/三人称战斗）。<br>“光追反射 RT-SSR / RT AO”是屏幕空间光线步进与接触遮蔽，默认高清(Q2)及以上真实初始化；浏览器 WebGL 没有显卡 RTX 硬件光追。超分是 FSR 风格的空间降内部分辨率 + 锐化重建，不是 DLSS 的 AI 帧生成。</div>
       </div></div>
       <div class="v26-reset-line"><button type="button" class="v26-btn ghost" id="v26-reset-settings">恢复 2.4 默认设置</button><span>更改会立即生效并保存在本机。</span></div>`;
-    const el = makeModal('v26-settings', '高级设置', 'BETA 1 · VISUAL & INPUT LAB', '画面、光影、视角、触控、输入方案都可以调；每一项都真正生效。', body, '<span class="v26-pill">默认：光追开 / SSAO 开 / 防闪烁开 / 高精度枪械开</span><span class="v26-spacer" style="flex:1"></span><button class="v26-btn primary" data-v26close="1">完成</button>');
+    const el = makeModal('v26-settings', '高级设置', 'BETA 1 · VISUAL & INPUT LAB', '画面、光影、视角、触控、输入方案都可以调；每一项都真正生效。', body, '<span class="v26-pill">默认：RT 开 / AO 开 / 防闪烁开 / 超分质量 85%</span><span class="v26-spacer" style="flex:1"></span><button class="v26-btn primary" data-v26close="1">完成</button>');
     el.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.set; if (!k) return; S[k] = Number(e.target.value); applySettings(); });
     el.addEventListener('click', e => {
       const t = e.target.closest('[data-set]'); if (t && t.classList.contains('v26-switch')) { const k = t.dataset.set; S[k] = S[k] ? 0 : 1; applySettings(); return; }
@@ -698,22 +754,10 @@
       arr.forEach(n => { n.nodeValue = n.nodeValue.replace(/2\.3\s*正式版/g, '2.4 Beta 1').replace(/2\.3\s*预览版/g, '2.4 Beta 1'); });
     } catch (e) { }
   }
-  function initHudExtras() {
-    try {
-      const eq = document.querySelector('#hud .equipment') || document.querySelector('.equipment');
-      if (eq && !eq.querySelector('.v26-equip-extra')) {
-        const wrap = document.createElement('span'); wrap.className = 'v26-equip-extra';
-        wrap.innerHTML = '<div class="equip">E 交互/技能</div><div class="equip">Q 丢枪</div><div class="equip">5 粘雷 · 6 燃烧 · 7 飞斧</div>';
-        wrap.style.cssText = 'display:contents';
-        eq.appendChild(wrap);
-      }
-    } catch (e) { }
-  }
-
   // ---------------- 初始化 ----------------
   function init() {
     buildDock(); buildViewPill(); buildAppearanceUI(); buildSettingsUI(); buildKeysUI(); initPreviewStage(); initTouchUI();
-    initInputDetection(); applySettings(); ensurePlayerRig(false); initHudExtras(); updateVersionWords();
+    initInputDetection(); applySettings(); ensurePlayerRig(false); updateVersionWords();
     setInterval(updateVersionWords, 1600);
     // 禁用/开启高精度枪械贴图：切换后下一次 rebuildViewmodel 生效；同时清除缓存纹理，立即重生成
     V26.hideAllModals = () => { ['v26-appearance', 'v26-settings', 'v26-keys', 'v26-maps', 'v26-lan'].forEach(closeModal); };

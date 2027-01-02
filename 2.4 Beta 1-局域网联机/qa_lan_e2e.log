@@ -1,7 +1,7 @@
 PASS LAN server started
 PASS client A loads
 PASS host creates room
-PASS room code issued | ZPFA
+PASS room code issued | 92ZB
 PASS client B loads
 PASS guest joins by room code
 PASS both lobby lists show both players | (['队长甲', '队员乙'], ['队长甲', '队员乙'])
@@ -14,7 +14,7 @@ PASS host in LAN match: 1 remote rig, local bots removed | {'inMatch': True, 're
 PASS guest in LAN match: 1 remote rig, local bots removed | {'inMatch': True, 'remotes': 1, 'combatants': 1, 'pos': [-2.6, 64], 'remote': [['队长甲', -2.6, -64]], 'modal': 'v26-modal v26-hidden', 'errs': []}
 PASS players spawn apart and see each other's position | ([-2.6, -64], [-2.6, 64], [['队员乙', -2.6, 64]], [['队长甲', -2.6, -64]])
 PASS LAN HUD visible and lobby modal auto-closed | ('v26-modal v26-hidden', 'v26-modal v26-hidden')
-PASS LAN HUD shows room / player count | LAN ZPFA
+PASS LAN HUD shows room / player count | LAN 92ZB
 你 0 杀 · 100 HP · 房间 2 人 · 榜首 队长甲 0 杀
 LAN
 房间/聊天

@@ -65,13 +65,14 @@
   (function () {
     try {
       const data = localStorage.getItem(KEY_CUSTOM);
-      if (data) loadCustomTextureFromDataUrl(data);
+      if (data) loadCustomTextureFromDataUrl(data, function (tex) { if (tex && activeSkinId === 'custom' && window.V26 && window.V26.onSkinChanged) { try { window.V26.onSkinChanged('custom'); } catch (e) { } } });
     } catch (e) { }
   })();
 
   function currentSkin() {
     if (activeSkinId === 'custom') {
-      return { id: 'custom', name: customSkinName || '我的导入皮肤', era: '导入', cloth: 0xbfc4c8, vest: 0x3a3f46, armor: 0x878e94, accent: 0x70e7ff, skin: 0x9d7b66, rough: .6, metal: .25, custom: true };
+      if (customTex) return { id: 'custom', name: customSkinName || '我的导入皮肤', era: '导入', cloth: 0xbfc4c8, vest: 0x3a3f46, armor: 0x878e94, accent: 0x70e7ff, skin: 0x9d7b66, rough: .6, metal: .25, custom: true };
+      return SKIN_BY_ID.bronze; // 贴图异步加载/缺失时先用青铜，加载完成后 onSkinChanged 重建
     }
     return SKIN_BY_ID[activeSkinId] || SKIN_BY_ID.bronze;
   }
@@ -121,6 +122,172 @@
   function addBox(parent, m, x, y, z, sx, sy, sz, rx, ry, rz) { return addMesh(parent, geo().box, m, x, y, z, sx, sy, sz, rx, ry, rz); }
   function addCap(parent, m, x, y, z, sx, sy, sz, rx, ry, rz) { return addMesh(parent, geo().capsule, m, x, y, z, sx, sy, sz, rx, ry, rz); }
   function addSph(parent, m, x, y, z, sx, sy, sz, rx, ry, rz) { return addMesh(parent, geo().sphere, m, x, y, z, sx, sy, sz, rx, ry, rz); }
+
+  /**
+   * 跨骨骼按材质合批（2.4 Beta 1 性能优化）：
+   * 把挂在各根 Bone 上的静态小网格，烘焙到「root 绑定姿态空间」（= 骨骼绑定世界矩阵 × 网格局部矩阵），
+   * 同一材质的顶点合并进一个 BufferGeometry，再以 SkinnedMesh（每顶点 100% 绑定所属骨骼）挂回 root；
+   * Skeleton 的 boneInverses 负责把绑定姿态顶点映射回各骨骼，动画仍由同一批 Bone 驱动。
+   * 15 根 Bone / 7 段 AnimationClip / 皮肤贴图 / 各职业组零件都不变，只把 ~37 个绘制调用压到材质数（8 个）。
+   * 失败时返回 false，由调用方回退到旧的逐骨骼 mergeStaticParts。
+   */
+  function mergeRigBody(root, bones) {
+    if (!T.SkinnedMesh || !T.Skeleton || !T.BufferAttribute) return false;
+    const boneIdx = new Map();
+    for (let i = 0; i < bones.length; i++) boneIdx.set(bones[i], i);
+    const buckets = new Map();
+    for (const b of bones) {
+      for (const c of b.children.slice()) {
+        if (!c.isMesh || !c.geometry || !c.material || Array.isArray(c.material)) continue;
+        const g = c.geometry;
+        if (!g.attributes || !g.attributes.position || !g.attributes.normal) continue;
+        const key = c.material.uuid;
+        if (!buckets.has(key)) buckets.set(key, { mat: c.material, items: [] });
+        buckets.get(key).items.push({ mesh: c, bi: boneIdx.get(b) });
+      }
+    }
+    if (!buckets.size) return false;
+    // 绑定姿态世界矩阵（root 此时为恒等变换；Skeleton 需要各骨骼当前 matrixWorld）
+    root.updateMatrixWorld(true);
+    const skinned = [];
+    const v = new T.Vector3(), n = new T.Vector3(), nm = new T.Matrix3();
+    for (const { mat, items } of buckets.values()) {
+      let vc = 0, ic = 0;
+      for (const it of items) {
+        const g = it.mesh.geometry;
+        vc += g.attributes.position.count;
+        ic += g.index ? g.index.count : g.attributes.position.count;
+      }
+      const pos = new Float32Array(vc * 3), nor = new Float32Array(vc * 3), uv = new Float32Array(vc * 2);
+      const sIdx = new Uint16Array(vc * 4), sWt = new Float32Array(vc * 4);
+      const idx = new Uint32Array(ic);
+      let vo = 0, io = 0;
+      for (const it of items) {
+        const c = it.mesh, g = c.geometry, p = g.attributes.position, nn = g.attributes.normal, u = g.attributes.uv;
+        // 顶点统一烘焙到「root 绑定姿态空间」：c.matrixWorld = 所属骨骼绑定世界矩阵 × 网格局部矩阵。
+        // Skeleton 的 boneInverses 负责把它再映射回各骨骼局部空间，之后由 bone.matrixWorld 驱动蒙皮。
+        nm.getNormalMatrix(c.matrixWorld);
+        const bi = it.bi;
+        for (let i = 0; i < p.count; i++) {
+          const q = vo + i;
+          v.fromBufferAttribute(p, i).applyMatrix4(c.matrixWorld);
+          pos[q * 3] = v.x; pos[q * 3 + 1] = v.y; pos[q * 3 + 2] = v.z;
+          n.fromBufferAttribute(nn, i).applyMatrix3(nm).normalize();
+          nor[q * 3] = n.x; nor[q * 3 + 1] = n.y; nor[q * 3 + 2] = n.z;
+          if (u) { uv[q * 2] = u.getX(i); uv[q * 2 + 1] = u.getY(i); }
+          sIdx[q * 4] = bi; sWt[q * 4] = 1;
+        }
+        if (g.index) {
+          for (let i = 0; i < g.index.count; i++) idx[io + i] = g.index.getX(i) + vo;
+          io += g.index.count;
+        } else {
+          for (let i = 0; i < p.count; i++) idx[io + i] = vo + i;
+          io += p.count;
+        }
+        vo += p.count;
+        c.parent.remove(c);
+      }
+      const bg = new T.BufferGeometry();
+      bg.setAttribute('position', new T.BufferAttribute(pos, 3));
+      bg.setAttribute('normal', new T.BufferAttribute(nor, 3));
+      bg.setAttribute('uv', new T.BufferAttribute(uv, 2));
+      bg.setAttribute('skinIndex', new T.BufferAttribute(sIdx, 4));
+      bg.setAttribute('skinWeight', new T.BufferAttribute(sWt, 4));
+      bg.setIndex(new T.BufferAttribute(idx, 1));
+      // 顶点是绑定姿态坐标，蒙皮动画后会超出绑定姿态的紧包围球，不能直接用 computeBoundingSphere 的结果做视锥剔除；
+      // 给一个覆盖 root 局部空间里整具角色（含举臂/下蹲/匍匐/兔子舞）的保守包围球（实测四职业全动画最远 1.50 < 2.05），
+      // 让离屏角色整具被剔除、屏内角色 8 个材质批次始终绘制。
+      bg.boundingSphere = new T.Sphere(new T.Vector3(0, 1.05, 0), 2.05);
+      const sm = new T.SkinnedMesh(bg, mat);
+      sm.name = 'v26_skin_' + skinned.length;
+      sm.castShadow = true; sm.receiveShadow = false;
+      sm.frustumCulled = true;
+      sm.userData.disposeGeometry = true;
+      sm.userData.v26Body = true;
+      root.add(sm);
+      skinned.push(sm);
+    }
+    // 所有蒙皮网格共享同一副 Skeleton（15 根骨），每个网格绑定到 root 绑定姿态
+    const skeleton = new T.Skeleton(bones);
+    root.updateMatrixWorld(true);
+    for (const sm of skinned) { sm.bind(skeleton, sm.matrixWorld); }
+    root.userData.v26BodyMeshes = skinned.length;
+    return true;
+  }
+
+  /**
+   * 把枪模（createWeaponModel 返回值或兜底枪）所有后代的 Mesh 按材质合并为枪根节点的直接子网格。
+   * 骨架上的枪只是挂件，没有弹匣/泵动动画；烘焙相对枪根的变换即可，外观与材质保持原样。
+   */
+  function mergeGunStatic(gun) {
+    if (!gun || !gun.isGroup || !T.Matrix4 || !T.BufferAttribute) return 0;
+    gun.updateMatrixWorld(true);
+    const inv = new T.Matrix4().copy(gun.matrixWorld).invert();
+    const meshes = [];
+    gun.traverse(o => { if (o !== gun && o.isMesh && o.geometry && o.material && !Array.isArray(o.material) && o.geometry.attributes && o.geometry.attributes.position && o.geometry.attributes.normal) meshes.push(o); });
+    if (meshes.length < 2) return meshes.length;
+    const buckets = new Map(), parents = new Set();
+    const mtx = new T.Matrix4();
+    for (const c of meshes) {
+      mtx.multiplyMatrices(inv, c.matrixWorld);
+      const key = c.material.uuid;
+      if (!buckets.has(key)) buckets.set(key, { mat: c.material, items: [] });
+      buckets.get(key).items.push({ mesh: c, mtx: mtx.clone() });
+      parents.add(c.parent);
+    }
+    const v = new T.Vector3(), n = new T.Vector3(), nm = new T.Matrix3();
+    const added = [];
+    for (const { mat, items } of buckets.values()) {
+      let vc = 0, ic = 0;
+      for (const it of items) {
+        const g = it.mesh.geometry;
+        vc += g.attributes.position.count;
+        ic += g.index ? g.index.count : g.attributes.position.count;
+      }
+      const pos = new Float32Array(vc * 3), nor = new Float32Array(vc * 3), uv = new Float32Array(vc * 2);
+      const idx = new Uint32Array(ic);
+      let vo = 0, io = 0;
+      for (const it of items) {
+        const c = it.mesh, g = c.geometry, p = g.attributes.position, nn = g.attributes.normal, u = g.attributes.uv;
+        nm.getNormalMatrix(it.mtx);
+        for (let i = 0; i < p.count; i++) {
+          const q = vo + i;
+          v.fromBufferAttribute(p, i).applyMatrix4(it.mtx);
+          pos[q * 3] = v.x; pos[q * 3 + 1] = v.y; pos[q * 3 + 2] = v.z;
+          n.fromBufferAttribute(nn, i).applyMatrix3(nm).normalize();
+          nor[q * 3] = n.x; nor[q * 3 + 1] = n.y; nor[q * 3 + 2] = n.z;
+          if (u) { uv[q * 2] = u.getX(i); uv[q * 2 + 1] = u.getY(i); }
+        }
+        if (g.index) {
+          for (let i = 0; i < g.index.count; i++) idx[io + i] = g.index.getX(i) + vo;
+          io += g.index.count;
+        } else {
+          for (let i = 0; i < p.count; i++) idx[io + i] = vo + i;
+          io += p.count;
+        }
+        vo += p.count;
+        c.parent.remove(c);
+      }
+      const bg = new T.BufferGeometry();
+      bg.setAttribute('position', new T.BufferAttribute(pos, 3));
+      bg.setAttribute('normal', new T.BufferAttribute(nor, 3));
+      bg.setAttribute('uv', new T.BufferAttribute(uv, 2));
+      bg.setIndex(new T.BufferAttribute(idx, 1));
+      bg.computeBoundingSphere();
+      const mesh = new T.Mesh(bg, mat);
+      mesh.castShadow = true; mesh.receiveShadow = false;
+      mesh.userData.disposeGeometry = true;
+      mesh.userData.v26GunMerged = true;
+      gun.add(mesh);
+      added.push(mesh);
+    }
+    // 清理被搬空的分组（保留枪根）
+    for (const p of parents) {
+      let q = p;
+      while (q && q !== gun && q.isGroup && q.children.length === 0) { const up = q.parent; up.remove(q); q = up; }
+    }
+    return added.length;
+  }
 
   /** Euler degrees -> quaternion */
   function Q(x, y, z) { return new T.Quaternion().setFromEuler(new T.Euler(T.MathUtils.degToRad(x || 0), T.MathUtils.degToRad(y || 0), T.MathUtils.degToRad(z || 0), 'XYZ')); }
@@ -409,6 +576,8 @@
         addBox(gun, mGun, 0, -.10, .06, .05, .16, .08, -.25, 0, 0);
         addBox(gun, mDark, 0, -.005, .37, .04, .04, .22);
       }
+      // 骨架上的枪只作挂件：把枪模后代按材质压成每材质 1 个网格（不删零件、不改材质）
+      try { mergeGunStatic(gun); } catch (e) { }
       gun.scale.setScalar(.68); gun.position.set(.16, 1.26, .46); gun.rotation.y = Math.PI;
       root.add(gun);
     }
@@ -419,8 +588,11 @@
     root.userData.body = dummyBody;
     root.userData.gun = gun;
     root.userData.marker = marker;
-    // 把同一根骨骼上同材质的静态网格合批，减少 draw call（动画仍由 Bone 驱动）
-    if (window.__V26_INTERNALS && window.__V26_INTERNALS.mergeStaticParts) {
+    // 跨骨骼按材质合批：身体小网格 → 每材质 1 个 SkinnedMesh（动画仍由同一批 Bone 驱动，15 骨不变）
+    let __bodyMerged = false;
+    try { __bodyMerged = mergeRigBody(root, bones); } catch (e) { __bodyMerged = false; root.userData.v26MergeError = String(e && e.message || e); }
+    // 兜底：蒙皮合批失败时退回旧的逐骨骼同材质合批
+    if (!__bodyMerged && window.__V26_INTERNALS && window.__V26_INTERNALS.mergeStaticParts) {
       for (const b of bones) { try { window.__V26_INTERNALS.mergeStaticParts(b); } catch (e) { } }
     }
 
@@ -508,7 +680,9 @@
       if (customTex) { try { customTex.dispose(); } catch (e) { } customTex = null; }
       if (!dataUrl) {
         try { localStorage.removeItem(KEY_CUSTOM); } catch (e) { }
-        customTexImage = null; if (window.V26 && window.V26.onSkinChanged) window.V26.onSkinChanged(activeSkinId);
+        customTexImage = null;
+        if (activeSkinId === 'custom') { activeSkinId = 'bronze'; try { localStorage.setItem(KEY_SKIN, 'bronze'); } catch (e) { } }
+        if (window.V26 && window.V26.onSkinChanged) window.V26.onSkinChanged(activeSkinId);
         return Promise.resolve(null);
       }
       try { localStorage.setItem(KEY_CUSTOM, dataUrl); } catch (e) { }

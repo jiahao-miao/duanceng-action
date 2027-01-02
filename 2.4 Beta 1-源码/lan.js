@@ -130,7 +130,9 @@
   }
   async function leaveRoom() {
     if (LAN.cred) { try { await call('POST', '/api/room/leave', { code: LAN.cred.code, playerId: LAN.cred.playerId, token: LAN.cred.token }); } catch (e) { } }
-    stopPolling(); LAN.cred = null; LAN.room = null; LAN.players = []; LAN.lastSeq = 0; saveCred(); LAN.chat = []; exitLanMatch(); showSetup(); setStatus('已离开房间', false); refreshRooms();
+    stopPolling(); LAN.cred = null; LAN.room = null; LAN.players = []; LAN.lastSeq = 0; saveCred(); LAN.chat = []; exitLanMatch();
+    try { if (G.state === 'PLAYING' || G.state === 'PAUSED' || G.state === 'RESULT') I.returnLobby(); } catch (e) { }
+    showSetup(); setStatus('已离开房间', false); refreshRooms();
   }
   function applyRoom(room, players) {
     if (room) LAN.room = room;
@@ -237,7 +239,7 @@
     const chats = LAN.chat.slice(-10).map(c => `<div class="v26-lan-chat-row"><b>${esc(c.name)}</b> ${esc(c.text)}</div>`).join('') || '<div class="v26-muted">还没有聊天，打个招呼吧。</div>';
     box.innerHTML = `<div class="v26-lan-lobby-head"><div><div class="v26-kicker">ROOM · ${esc(room.code)} · ${stateTxt}</div><h3>${esc(room.name || '未命名房间')}</h3><p>${mapNames[room.map] || esc(room.map)} · ${modeNames[room.mode] || esc(room.mode)} · 房间码 <b class="v26-lan-code-big">${esc(room.code)}</b>（告诉朋友）</p></div><div class="v26-lan-head-actions">${isHost ? `<button class="v26-btn ghost" id="v26-lan-end">${room.state === 'playing' ? '结束对局' : '关闭房间'}</button>` : ''}</div></div>
       <div class="v26-lan-lobby-grid"><div><div class="v26-section-label">房间里的人 <small>${LAN.players.length}/8 · 至少 2 人可开局；建议全部准备</small></div><div class="v26-lan-players">${playerRows}</div>
-      <div class="v26-lan-lobby-actions">${room.state === 'lobby' ? `<button type="button" class="v26-btn ${readyMe ? 'ghost' : 'cyan'}" id="v26-lan-ready">${readyMe ? '取消准备' : '准备'}</button>${isHost ? `<button type="button" class="v26-btn primary" id="v26-lan-start" ${LAN.players.length < 2 ? 'disabled' : ''}>开始对局</button>` : '<span class="v26-pill">等待房主开始…</span>'}` : '<span class="v26-pill">已进入对局 · 关闭本窗口继续玩</span>'}</div>
+      <div class="v26-lan-lobby-actions">${room.state === 'lobby' ? `<button type="button" class="v26-btn ${readyMe ? 'ghost' : 'cyan'}" id="v26-lan-ready">${readyMe ? '取消准备' : '准备'}</button>${isHost ? `<button type="button" class="v26-btn primary" id="v26-lan-start" ${LAN.players.length < 2 ? 'disabled' : ''}>开始对局</button>` : '<span class="v26-pill">等待房主开始…</span>'}` : room.state === 'ended' ? (isHost ? `<button type="button" class="v26-btn primary" id="v26-lan-rematch" ${LAN.players.length < 2 ? 'disabled' : ''}>再来一局</button>` : '<span class="v26-pill">本局已结束 · 等待房主再来一局…</span>') : '<span class="v26-pill">已进入对局 · 关闭本窗口继续玩</span>'}</div>
       ${room.state === 'lobby' ? `<div class="v26-lan-hostcfg"><label>规则<select id="v26-lan-mode-lobby" ${isHost ? '' : 'disabled'}>${modes.map(([v, t]) => `<option value="${v}" ${room.mode === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label>地图<select id="v26-lan-map-lobby" ${isHost ? '' : 'disabled'}>${Object.keys(mapNames).map(k => `<option value="${k}" ${room.map === k ? 'selected' : ''}>${mapNames[k]}</option>`).join('')}</select></label>${isHost ? '<small>房主更改后立即同步给所有人</small>' : '<small>只有房主可以改规则/地图</small>'}</div>` : ''}</div>
       <div class="v26-lan-chat"><div class="v26-section-label">房间聊天 <small>最多 200 字</small></div><div class="v26-lan-chatlog" id="v26-lan-chatlog">${chats}</div><div class="v26-lan-chatbar"><input id="v26-lan-chat-input" maxlength="200" placeholder="说点什么…（回车发送）"><button type="button" class="v26-btn cyan" id="v26-lan-send">发送</button></div><div class="v26-lan-emotes"><button type="button" class="v26-mini-btn" data-v26emote="wave">挥手</button><button type="button" class="v26-mini-btn" data-v26emote="dance">跳舞</button><button type="button" class="v26-mini-btn" data-v26emote="cheer">点赞</button></div></div></div>`;
     const cl = id('v26-lan-chatlog'); if (cl) cl.scrollTop = cl.scrollHeight;
@@ -246,6 +248,7 @@
   function onLobbyClick(e) {
     if (e.target.closest('#v26-lan-ready')) { const me = LAN.players.find(p => p.id === LAN.cred.playerId) || {}; doAction('ready', { ready: !me.ready }); return; }
     if (e.target.closest('#v26-lan-start')) { doAction('start'); return; }
+    if (e.target.closest('#v26-lan-rematch')) { doAction('rematch').then(r => { if (r && r.room && r.room.state === 'lobby') doAction('start'); }); return; }
     if (e.target.closest('#v26-lan-end')) { if (LAN.room && LAN.room.hostId === LAN.cred.playerId) { if (LAN.room.state === 'playing') doAction('finish'); else doAction('close').then(() => leaveRoom()); } return; }
     if (e.target.closest('#v26-lan-send')) { sendChat(); return; }
     const em = e.target.closest('[data-v26emote]'); if (em) { sendEmote(em.dataset.v26emote); return; }
@@ -315,7 +318,7 @@
   function ensureRemote(p) {
     if (!G.scene || LAN.remotes.has(p.id)) return LAN.remotes.get(p.id);
     try {
-      const rig = R.buildRig({ team: p.team === 1 ? 1 : 0, name: p.name, variant: (R.hashName(p.name || '') + (p.team ? 2 : 0)) & 3, danceOnly: true, skinId: R.SKINS.includes(p.skin) ? p.skin : (p.skin === 'custom' ? 'bronze' : 'bronze') });
+      const rig = R.buildRig({ team: p.team === 1 ? 1 : 0, name: p.name, variant: (R.hashName(p.name || '') + (p.team ? 2 : 0)) & 3, danceOnly: true, skinId: R.SKINS.some(s => s.id === p.skin) ? p.skin : 'bronze' });
       rig.position.set(p.pos ? p.pos.x : 0, Math.max(0, p.pos ? p.pos.y : 0), p.pos ? p.pos.z : 0);
       rig.rotation.y = (p.yaw || 0) + Math.PI;
       rig.userData.marker.visible = true;

@@ -1,0 +1,1069 @@
+/* =====================================================================
+ * 断层行动 2.4 Beta 1 · React 大厅「液态玻璃」覆层 (ui_overrides.css)
+ * ---------------------------------------------------------------------
+ * 只做视觉：圆角 16-24px / 半透明渐变 / backdrop-filter / 内高光 / 细边 / 柔和阴影。
+ * 不改 React 结构与交互，不改尺寸/间距/栅格，不碰 .v26-modal（外观/高级设置等 Beta 模态）。
+ * 依赖顺序：必须放在 beta1.css 之后注入（注入到 </body></html> 之前）。
+ * 说明：少量 !important 仅用于覆盖 beta1.css / 旧样式里已有的 !important。
+ * ===================================================================== */
+
+#v24-root .v24-app,
+.v24-dlg,
+#v26-dock,
+#gunsmith,
+#exp-overlay {
+  --lg-line: rgba(255, 255, 255, .16);
+  --lg-line-soft: rgba(255, 255, 255, .10);
+  --lg-hi: rgba(255, 255, 255, .26);
+  --lg-gold-hi: rgba(255, 232, 190, .42);
+  --lg-surface: linear-gradient(155deg, rgba(255, 255, 255, .115) 0%, rgba(255, 255, 255, .042) 36%, rgba(10, 17, 30, .34) 100%);
+  --lg-surface-soft: linear-gradient(155deg, rgba(255, 255, 255, .078) 0%, rgba(255, 255, 255, .026) 48%, rgba(8, 14, 26, .28) 100%);
+  --lg-gold: linear-gradient(140deg, rgba(255, 212, 136, .32) 0%, rgba(255, 176, 84, .11) 52%, rgba(255, 255, 255, .055) 100%);
+  --lg-gold-soft: linear-gradient(150deg, rgba(255, 204, 120, .23) 0%, rgba(255, 170, 84, .07) 55%, rgba(255, 255, 255, .03) 100%);
+  --lg-shadow: 0 16px 38px rgba(0, 0, 0, .36), 0 3px 8px rgba(0, 0, 0, .20), inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 -1px 0 rgba(255, 255, 255, .04);
+  --lg-shadow-soft: 0 8px 22px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .21), inset 0 -1px 0 rgba(255, 255, 255, .03);
+  --lg-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* =====================================================================
+ * 1) 大厅背景：深空蓝 + 暖金/冷蓝极光，让玻璃有可折射的环境光
+ * ===================================================================== */
+body.v26-glass-ui #v24-root > .v24-app {
+  background-color: #050912 !important;
+  background-image:
+    radial-gradient(1050px 660px at 10% -12%, rgba(72, 132, 255, .26), transparent 62%),
+    radial-gradient(920px 620px at 94% 108%, rgba(255, 168, 72, .19), transparent 62%),
+    radial-gradient(680px 480px at 56% 42%, rgba(102, 220, 255, .07), transparent 68%),
+    linear-gradient(160deg, #081020 0%, #050912 52%, #070b14 100%) !important;
+}
+/* 大厅背景图稍微提亮一点，让磨砂层背后有细节 */
+#v24-root .v24-app > img[class*="blur-md"] {
+  opacity: .27;
+  filter: blur(16px) saturate(1.15);
+}
+/* 压暗层从纯黑改为带蓝的深色、略透，保留可读性同时露出氛围光 */
+#v24-root .v24-app > div[class*="bg-[linear-gradient(180deg"] {
+  background-image: linear-gradient(180deg, rgba(4, 7, 12, .72) 0%, rgba(4, 7, 12, .38) 38%, rgba(4, 7, 12, .74) 100%);
+}
+
+/* =====================================================================
+ * 2) 顶栏：通栏磨砂条 + 玻璃胶囊
+ * ===================================================================== */
+#v24-root .v24-app > header {
+  background-color: rgba(10, 16, 28, .46);
+  background-image: linear-gradient(180deg, rgba(22, 33, 54, .78) 0%, rgba(12, 20, 36, .58) 58%, rgba(8, 13, 24, .44) 100%);
+  border-bottom-color: rgba(255, 255, 255, .13);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(255, 255, 255, .04);
+}
+/* 左上角徽标：琥珀玻璃 */
+#v24-root .v24-app > header > div:first-child > div:first-child {
+  border-radius: 12px;
+  background: linear-gradient(150deg, rgba(255, 212, 132, .42), rgba(255, 160, 60, .16));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), 0 0 0 1px rgba(255, 214, 140, .38), 0 6px 18px rgba(255, 170, 60, .18);
+}
+/* 右侧信息胶囊（干员 / 货币） */
+#v24-root .v24-app > header > div.ml-auto > div {
+  border-radius: 15px;
+  border-color: rgba(255, 255, 255, .15);
+  background-color: rgba(14, 22, 38, .30);
+  background-image: var(--lg-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .03), 0 6px 16px rgba(0, 0, 0, .22);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+#v24-root .v24-app > header > div.ml-auto > div:first-child > div:first-child {
+  border-radius: 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 4px 10px rgba(240, 160, 50, .22);
+}
+#v24-root .v24-app > header > div.ml-auto > div:first-child > div:first-child + div > div:last-child {
+  color: rgba(204, 218, 236, .66);
+}
+/* 顶栏按钮 */
+#v24-root .v24-app > header > div.ml-auto > button {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .15);
+  background-color: rgba(16, 25, 42, .30);
+  background-image: var(--lg-surface-soft);
+  color: #eef4ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 16px rgba(0, 0, 0, .22);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s, color .2s;
+}
+#v24-root .v24-app > header > div.ml-auto > button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 226, 178, .46);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 50%, rgba(10, 17, 30, .30));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 10px 22px rgba(0, 0, 0, .28);
+  color: #fff8ea;
+}
+#v24-root .v24-app > header > div.ml-auto > button[class*="bg-amber-300"] {
+  border-color: rgba(255, 221, 158, .56);
+  background-color: rgba(60, 42, 16, .28);
+  background-image: var(--lg-gold);
+  color: #fff6e2;
+  box-shadow: inset 0 1px 0 var(--lg-gold-hi), 0 8px 20px rgba(0, 0, 0, .24), 0 0 22px rgba(255, 176, 84, .12);
+}
+#v24-root .v24-app > header > div.ml-auto > button[class*="bg-amber-300"]:hover {
+  border-color: rgba(255, 232, 190, .78);
+  background-image: linear-gradient(140deg, rgba(255, 218, 148, .42), rgba(255, 180, 90, .16) 52%, rgba(255, 255, 255, .07));
+}
+#v24-root .v24-app > header > div.ml-auto > button > span[class~="bg-amber-300"] {
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fff0c2, #f8bd55);
+  color: #201504;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 3px 8px rgba(240, 160, 50, .26);
+}
+
+/* =====================================================================
+ * 3) 左列：模式玻璃卡 + 键位卡
+ * ===================================================================== */
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button {
+  border-radius: 17px;
+  clip-path: none;
+  border-color: rgba(255, 255, 255, .14);
+  background-color: rgba(14, 22, 38, .30);
+  background-image: var(--lg-surface-soft);
+  box-shadow: var(--lg-shadow-soft);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button:not([class*="border-amber-300"]):hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .30);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05) 46%, rgba(12, 20, 34, .30));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 12px 28px rgba(0, 0, 0, .32);
+}
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button[class*="border-amber-300"] {
+  border-color: rgba(255, 223, 162, .64);
+  background-color: rgba(52, 38, 18, .30);
+  background-image: linear-gradient(132deg, rgba(255, 208, 126, .34) 0%, rgba(255, 178, 86, .14) 42%, rgba(255, 255, 255, .065) 72%, rgba(255, 255, 255, .03) 100%);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .32), 0 4px 18px rgba(255, 170, 70, .16), inset 0 1px 0 rgba(255, 255, 255, .40), inset 0 0 22px rgba(255, 205, 130, .08);
+}
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button[class*="border-amber-300"]:hover {
+  border-color: rgba(255, 234, 194, .82);
+  background-image: linear-gradient(132deg, rgba(255, 214, 138, .40) 0%, rgba(255, 182, 92, .18) 42%, rgba(255, 255, 255, .08) 72%, rgba(255, 255, 255, .04) 100%);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .34), 0 6px 22px rgba(255, 170, 70, .22), inset 0 1px 0 rgba(255, 255, 255, .46);
+}
+/* 模式图标块 */
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button > span:first-child {
+  clip-path: none;
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, .14);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .035) 60%, rgba(8, 14, 26, .22));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 4px 10px rgba(0, 0, 0, .20);
+  color: #d8e4f6;
+}
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button[class*="border-amber-300"] > span:first-child {
+  border-color: rgba(255, 235, 190, .72);
+  background: linear-gradient(160deg, #ffe8aa 0%, #f8bd55 55%, #e69a30 100%);
+  color: #1b1305;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .68), 0 6px 16px rgba(240, 160, 50, .30);
+}
+/* “出战”小徽标 */
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button > span[class~="bg-amber-300"] {
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fff0c4, #f8bd55);
+  color: #201504;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .58), 0 4px 10px rgba(240, 160, 50, .26);
+}
+/* 选中态左侧灯条：变短并带辉光 */
+#v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button > i {
+  top: 17px;
+  bottom: 17px;
+  left: 4px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff0c4, #ffbe55);
+  box-shadow: 0 0 10px rgba(255, 200, 100, .7);
+}
+/* 键位速查卡 */
+#v24-root .v24-app main > section:nth-child(1) > div:last-child {
+  border-radius: 18px;
+  border-color: rgba(255, 255, 255, .13);
+  background-color: rgba(14, 22, 38, .28);
+  background-image: var(--lg-surface-soft);
+  box-shadow: var(--lg-shadow-soft);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  color: rgba(214, 226, 242, .78);
+}
+#v24-root .v24-app main > section:nth-child(1) > div:last-child b {
+  color: #f7fbff;
+  text-shadow: 0 0 10px rgba(160, 210, 255, .28);
+}
+
+/* 标题内的细线改为渐隐 */
+#v24-root .v24-app main i[class~="h-px"] {
+  background: linear-gradient(90deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .02));
+}
+
+/* =====================================================================
+ * 4) 中列：干员展示主玻璃面板
+ * ===================================================================== */
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut {
+  border-radius: 24px;
+  clip-path: none;
+  border-color: rgba(255, 226, 174, .26);
+  background-color: rgba(10, 16, 28, .40);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .025) 36%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, .46), 0 4px 14px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .035), inset 0 0 70px rgba(255, 190, 110, .055);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+}
+/* 主面板内层的暖色氛围：保留金色光晕，但把不透明底改为半透明玻璃 */
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut > div:first-child {
+  background-image:
+    radial-gradient(85% 75% at 50% 16%, rgba(255, 192, 100, .26), transparent 60%),
+    radial-gradient(60% 55% at 86% 96%, rgba(94, 150, 220, .22), transparent 62%),
+    linear-gradient(180deg, rgba(19, 27, 42, .36) 0%, rgba(9, 14, 24, .30) 62%, rgba(6, 10, 18, .58) 100%);
+}
+/* 顶部斜向高光 + 底部暗角（保证干员名牌可读） */
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .035) 16%, transparent 30%, transparent 74%, rgba(255, 220, 170, .07) 100%);
+  opacity: .7;
+  mix-blend-mode: screen;
+}
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92px;
+  z-index: 1;
+  border-radius: 0 0 24px 24px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 8, 15, .56) 100%);
+}
+/* 干员面板内的玻璃铭牌 / 槽位 */
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut [class*="bg-black/"] {
+  border-radius: 11px;
+  border-color: rgba(255, 255, 255, .16);
+  background-color: rgba(8, 14, 24, .44);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 4px 12px rgba(0, 0, 0, .18);
+}
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut div[class*="border-amber-300"][class*="bg-amber-300"] {
+  border-radius: 11px;
+  border-color: rgba(255, 219, 156, .52);
+  background: linear-gradient(145deg, rgba(255, 206, 120, .22), rgba(255, 178, 86, .06) 60%, rgba(255, 255, 255, .03));
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 4px 12px rgba(0, 0, 0, .20);
+}
+#v24-root .v24-app main > section:nth-child(2) > div.fdc-cut div[class*="border-amber-300"][class*="bg-amber-300"] > span:first-child {
+  border-radius: 8px;
+  border-color: rgba(255, 226, 170, .5);
+  background: linear-gradient(155deg, rgba(255, 214, 140, .30), rgba(255, 170, 84, .10));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+
+/* =====================================================================
+ * 5) 作战地图 / 战术技能 / AI 难度
+ * ===================================================================== */
+#v24-root .v24-app main .grid.grid-cols-5 > button {
+  border-radius: 13px;
+  border-color: rgba(255, 255, 255, .14);
+  background-color: rgba(14, 22, 36, .36);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .02) 60%, rgba(8, 14, 26, .26));
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .03);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s;
+}
+#v24-root .v24-app main .grid.grid-cols-5 > button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .32);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+#v24-root .v24-app main .grid.grid-cols-5 > button[class~="border-amber-300"] {
+  border-color: rgba(255, 225, 164, .82);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .30), 0 0 0 1px rgba(255, 214, 150, .20), 0 0 20px rgba(255, 180, 90, .10), inset 0 1px 0 rgba(255, 255, 255, .32);
+}
+#v24-root .v24-app main .grid.grid-cols-5 > button > img { opacity: .62; transition: opacity .25s, transform .3s; }
+#v24-root .v24-app main .grid.grid-cols-5 > button[class~="border-amber-300"] > img { opacity: .90; }
+#v24-root .v24-app main .grid.grid-cols-5 > button:hover > img { opacity: .82; }
+#v24-root .v24-app main .grid.grid-cols-5 > button > span[class*="bg-black/"] {
+  border-radius: 6px;
+  background-color: rgba(8, 14, 24, .68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+#v24-root .v24-app main .grid.grid-cols-5 > button > span[class~="bg-amber-300"] {
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fff0c2, #f8bd55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+
+/* 战术技能两卡 */
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button {
+  border-radius: 15px;
+  border-color: rgba(255, 255, 255, .14);
+  background-color: rgba(14, 22, 38, .28);
+  background-image: var(--lg-surface-soft);
+  box-shadow: var(--lg-shadow-soft);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .28);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .045) 48%, rgba(8, 14, 26, .28));
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .30);
+}
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button[class~="border-amber-300/70"] {
+  border-color: rgba(255, 221, 158, .62);
+  background-color: rgba(52, 38, 18, .24);
+  background-image: var(--lg-gold-soft);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .28), 0 0 20px rgba(255, 174, 80, .10), inset 0 1px 0 rgba(255, 255, 255, .36);
+}
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button[class~="border-amber-300/70"]:hover {
+  border-color: rgba(255, 234, 194, .82);
+  background-image: linear-gradient(150deg, rgba(255, 212, 136, .32), rgba(255, 176, 86, .11) 55%, rgba(255, 255, 255, .05));
+}
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button > span:first-child {
+  clip-path: none;
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, .14);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .035) 60%, rgba(8, 14, 26, .22));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 4px 10px rgba(0, 0, 0, .20);
+  color: #d6e2f4;
+}
+#v24-root .v24-app main > section:nth-child(2) > div:nth-child(3) > div:nth-child(2) > button[class~="border-amber-300/70"] > span:first-child {
+  border-color: rgba(255, 232, 184, .55);
+  background: linear-gradient(155deg, rgba(255, 216, 142, .34), rgba(255, 170, 84, .12));
+  color: #fff0d2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 4px 12px rgba(240, 160, 50, .18);
+}
+
+/* AI 难度条及其胶囊按钮 */
+#v24-root .v24-app main > section:nth-child(2) > div:last-child {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .13);
+  background-color: rgba(14, 22, 38, .30);
+  background-image: var(--lg-surface-soft);
+  box-shadow: var(--lg-shadow-soft);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+}
+#v24-root .v24-app main > section:nth-child(2) > div:last-child > button {
+  border-radius: 9px;
+  border-color: rgba(255, 255, 255, .13);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025) 60%, rgba(8, 14, 26, .20));
+  color: rgba(214, 226, 242, .80);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
+  transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+}
+#v24-root .v24-app main > section:nth-child(2) > div:last-child > button:hover {
+  border-color: rgba(255, 255, 255, .30);
+  color: #f4f8ff;
+}
+#v24-root .v24-app main > section:nth-child(2) > div:last-child > button[class~="border-amber-300/70"] {
+  border-color: rgba(255, 221, 158, .66);
+  background: var(--lg-gold-soft);
+  color: #fff0d2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 3px 10px rgba(255, 170, 70, .12);
+}
+
+/* =====================================================================
+ * 6) 右列：配装 / 技能 / 连杀
+ * ===================================================================== */
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button {
+  border-radius: 16px;
+  clip-path: none;
+  border-color: rgba(255, 255, 255, .15);
+  background-color: rgba(14, 22, 38, .30);
+  background-image: var(--lg-surface-soft);
+  box-shadow: var(--lg-shadow-soft);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button:not([class*="border-amber-300"]):hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .30);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .048) 50%, rgba(8, 14, 26, .28));
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .30);
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button[class*="border-amber-300"] {
+  border-color: rgba(255, 221, 158, .60);
+  background-color: rgba(52, 38, 18, .26);
+  background-image: var(--lg-gold-soft);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .28), 0 0 22px rgba(255, 174, 80, .11), inset 0 1px 0 rgba(255, 232, 190, .40);
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button[class*="border-amber-300"]:hover {
+  border-color: rgba(255, 234, 194, .82);
+  background-image: linear-gradient(150deg, rgba(255, 212, 136, .34), rgba(255, 176, 86, .12) 52%, rgba(255, 255, 255, .055));
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button > span:first-child {
+  clip-path: none;
+  border-radius: 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 4px 10px rgba(0, 0, 0, .20);
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button[class*="border-amber-300"] > span:first-child {
+  border-color: rgba(255, 235, 190, .68);
+  background: linear-gradient(160deg, #ffe8aa 0%, #f8bd55 55%, #e69a30 100%);
+  color: #1b1305;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .66), 0 6px 16px rgba(240, 160, 50, .28);
+}
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(2) > button:not([class*="border-amber-300"]) > span:first-child {
+  background: linear-gradient(155deg, rgba(255, 214, 140, .24), rgba(255, 170, 84, .07));
+  border-color: rgba(255, 220, 160, .36);
+  color: #ffe2ac;
+}
+/* 三张配装卡 */
+#v24-root .v24-app main > section:nth-child(3) > div:nth-child(3) > div {
+  border-radius: 18px;
+  border-color: rgba(255, 255, 255, .13);
+  background-color: rgba(14, 22, 38, .26);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .028) 42%, rgba(8, 14, 26, .28) 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .21), inset 0 0 0 1px rgba(255, 255, 255, .025);
+  -webkit-backdrop-filter: blur(20px) saturate(158%);
+  backdrop-filter: blur(20px) saturate(158%);
+}
+/* 配装卡里的选项按钮（主/副武器、终极技能、连杀奖励） */
+#v24-root .v24-app main > section:nth-child(3) div[class~="rounded-[2px]"] { border-radius: 10px; }
+#v24-root .v24-app main > section:nth-child(3) button[class~="rounded-[2px]"] {
+  border-color: rgba(255, 255, 255, .13);
+  background-color: rgba(255, 255, 255, .015);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .028) 58%, rgba(8, 14, 26, .20) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 3px 8px rgba(0, 0, 0, .16);
+  transition: border-color .2s, background .2s, box-shadow .2s, transform .2s var(--lg-ease);
+}
+#v24-root .v24-app main > section:nth-child(3) button[class~="rounded-[2px]"]:not([class~="border-amber-300/70"]):hover {
+  border-color: rgba(255, 255, 255, .30);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .045) 58%, rgba(8, 14, 26, .20));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 5px 12px rgba(0, 0, 0, .20);
+}
+#v24-root .v24-app main > section:nth-child(3) button[class~="border-amber-300/70"] {
+  border-color: rgba(255, 216, 150, .64);
+  background-color: rgba(52, 38, 18, .22);
+  background-image: linear-gradient(150deg, rgba(255, 206, 122, .26) 0%, rgba(255, 172, 84, .085) 55%, rgba(255, 255, 255, .035) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 4px 12px rgba(0, 0, 0, .18), 0 0 14px rgba(255, 170, 70, .08);
+}
+#v24-root .v24-app main > section:nth-child(3) button[class~="border-amber-300/70"]:hover {
+  border-color: rgba(255, 232, 188, .82);
+  background-image: linear-gradient(150deg, rgba(255, 212, 136, .32) 0%, rgba(255, 178, 90, .12) 55%, rgba(255, 255, 255, .05) 100%);
+}
+/* 图标小方块 / 已选连杀槽位 */
+#v24-root .v24-app main > section:nth-child(3) button[class~="rounded-[2px]"] > span:first-child {
+  border-radius: 8px;
+  border-color: rgba(255, 255, 255, .12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+#v24-root .v24-app main > section:nth-child(3) button[class~="rounded-[2px]"][class~="border-amber-300/70"] > span:first-child {
+  border-color: rgba(255, 228, 170, .42);
+  background: linear-gradient(155deg, rgba(255, 212, 136, .28), rgba(255, 176, 86, .08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+#v24-root .v24-app main > section:nth-child(3) div[class~="rounded-[2px]"][class*="border-amber-300"] {
+  border-color: rgba(255, 216, 150, .50);
+  background: linear-gradient(150deg, rgba(255, 204, 120, .22), rgba(255, 170, 84, .065) 60%, rgba(255, 255, 255, .025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 3px 8px rgba(0, 0, 0, .14);
+}
+
+/* =====================================================================
+ * 7) 底部 CTA 栏：悬浮玻璃 dock 条 + 液态金开始按钮
+ * ===================================================================== */
+#v24-root .v24-app > footer {
+  background-color: rgba(9, 15, 26, .78);
+  background-image: linear-gradient(180deg, rgba(22, 33, 54, .76) 0%, rgba(10, 16, 28, .84) 100%);
+  border-top-color: rgba(255, 255, 255, .14);
+  border-radius: 24px 24px 0 0;
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: 0 -12px 36px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(0, 0, 0, .22);
+}
+#v24-root .v24-app > footer > button,
+#v24-root .v24-app > footer > div.ml-auto > button:not(.fdc-start) {
+  border-radius: 15px;
+  border-color: rgba(255, 255, 255, .16);
+  background-color: rgba(16, 25, 42, .30);
+  background-image: var(--lg-surface-soft);
+  color: #eef4ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 16px rgba(0, 0, 0, .22);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+#v24-root .v24-app > footer > button:hover,
+#v24-root .v24-app > footer > div.ml-auto > button:not(.fdc-start):hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .32);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .045) 50%, rgba(10, 17, 30, .30));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 10px 22px rgba(0, 0, 0, .28);
+}
+#v24-root .v24-app > footer > div.ml-auto > button[class*="bg-sky-300"] {
+  border-color: rgba(150, 220, 255, .32);
+  background-color: rgba(16, 38, 58, .28);
+  background-image: linear-gradient(150deg, rgba(125, 211, 252, .18) 0%, rgba(125, 211, 252, .05) 55%, rgba(255, 255, 255, .03) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 6px 16px rgba(0, 0, 0, .22);
+}
+#v24-root .v24-app > footer > div.ml-auto > button[class*="bg-sky-300"]:hover {
+  border-color: rgba(170, 228, 255, .56);
+  background-image: linear-gradient(150deg, rgba(125, 211, 252, .28), rgba(125, 211, 252, .09) 55%, rgba(255, 255, 255, .04));
+}
+/* 开始游戏：液态金 + 高光 + 柔和辉光（圆角矩形，不再是切角） */
+#v24-root .v24-app > footer .fdc-start {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  clip-path: none;
+  background-color: #f2ac3a;
+  background-image: linear-gradient(180deg, #ffeebc 0%, #ffd46e 24%, #f6ae3a 58%, #dd8a1e 100%);
+  color: #1b1305;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .78),
+    inset 0 0 0 1px rgba(255, 240, 204, .58),
+    inset 0 -3px 6px rgba(120, 62, 4, .30),
+    0 10px 28px rgba(242, 160, 42, .34),
+    0 3px 8px rgba(0, 0, 0, .34);
+  transition: transform .2s var(--lg-ease), filter .2s, box-shadow .2s;
+}
+#v24-root .v24-app > footer .fdc-start::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, rgba(255, 255, 255, .52) 0%, rgba(255, 255, 255, .12) 22%, transparent 42%, transparent 78%, rgba(255, 255, 255, .16) 100%);
+  mix-blend-mode: soft-light;
+}
+#v24-root .v24-app > footer .fdc-start:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04) saturate(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .82),
+    inset 0 0 0 1px rgba(255, 242, 210, .68),
+    inset 0 -3px 6px rgba(120, 62, 4, .28),
+    0 14px 34px rgba(242, 160, 42, .42),
+    0 3px 8px rgba(0, 0, 0, .34);
+}
+#v24-root .v24-app > footer .fdc-start:active { transform: scale(.975); }
+#v24-root .v24-app > footer .fdc-start svg { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .4)); }
+
+/* =====================================================================
+ * 8) Beta 悬浮 dock：统一玻璃质感；在窄/矮视口收进页脚中部，避免遮住右列连杀栏
+ * ===================================================================== */
+#v26-dock .v26-dock-tab {
+  border-radius: 15px;
+  color: #f2f7ff;
+  border-color: rgba(255, 255, 255, .20);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .04) 45%, rgba(8, 14, 26, .42) 100%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .03);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+#v26-dock .v26-dock-tab:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .36);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, .07) 45%, rgba(12, 22, 38, .44) 100%);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .36);
+}
+#v26-dock .v26-dock-tab:active { transform: scale(.97); }
+#v26-dock .v26-dock-ico {
+  border-radius: 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 0 0 1px rgba(108, 231, 255, .22);
+}
+#v26-dock .v26-beta-tag {
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffeab0, #f6bf55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+
+/* 视口较小/较矮时：dock 变成页脚中央的双排玻璃托盘，不再压住连杀奖励列表 */
+@media (min-width: 1200px) and (max-width: 1480px), (min-width: 1200px) and (max-height: 841px) {
+  #v26-dock {
+    right: auto;
+    left: 50%;
+    bottom: 3px;
+    transform: translateX(-50%);
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 330px;
+    gap: 4px 5px;
+  }
+  #v26-dock .v26-dock-tab {
+    height: 27px;
+    padding: 0 10px 0 7px;
+    font-size: 10.5px;
+    gap: 5px;
+    border-radius: 10px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .24);
+  }
+  #v26-dock .v26-dock-ico { width: 17px; height: 17px; font-size: 10px; border-radius: 6px; }
+  #v26-dock .v26-beta-tag { font-size: 7.5px; padding: 1px 4px; border-radius: 4px; }
+  #v26-dock .v26-dock-tab:hover { transform: translateY(-1px); }
+}
+
+/* 军械库打开时：dock 回到右下角，避免挡住属性数值列表（军械库自身是整屏浮层） */
+@media (min-width: 1200px) and (max-width: 1480px), (min-width: 1200px) and (max-height: 841px) {
+  body:has(#gunsmith:not(.hidden)) #v26-dock {
+    left: auto; right: 12px; bottom: 82px; transform: none; width: auto;
+    flex-direction: column; flex-wrap: nowrap; align-items: flex-end; gap: 8px;
+  }
+  body:has(#gunsmith:not(.hidden)) #v26-dock .v26-dock-tab {
+    height: 38px; padding: 0 14px 0 10px; font-size: 12px; gap: 8px; border-radius: 15px;
+  }
+  body:has(#gunsmith:not(.hidden)) #v26-dock .v26-dock-ico { width: 22px; height: 22px; font-size: 13px; border-radius: 9px; }
+  body:has(#gunsmith:not(.hidden)) #v26-dock .v26-beta-tag { font-size: 9px; padding: 2px 5px; border-radius: 6px; }
+}
+
+/* =====================================================================
+ * 9) 文本对比度（在深色玻璃上提升可读性，不改字号/字重/布局）
+ * ===================================================================== */
+#v24-root .v24-app .text-zinc-600 { color: rgba(190, 206, 226, .64); }
+#v24-root .v24-app .text-zinc-500 { color: rgba(204, 218, 235, .76); }
+#v24-root .v24-app .text-zinc-400 { color: rgba(222, 232, 244, .86); }
+#v24-root .v24-app [class*="text-amber-100/60"] { color: rgba(255, 236, 208, .86); }
+#v24-root .v24-app [class*="text-amber-200/80"] { color: rgba(255, 234, 205, .92); }
+.v24-dlg .text-zinc-600 { color: rgba(190, 206, 226, .66); }
+.v24-dlg .text-zinc-500 { color: rgba(204, 218, 235, .78); }
+.v24-dlg .text-zinc-400 { color: rgba(222, 232, 244, .88); }
+
+/* =====================================================================
+ * 10) React 旧弹层（商店中心 / 设置 / 全部功能等 .v24-dlg）：加厚玻璃 + 圆角内卡
+ * ===================================================================== */
+body.v26-glass-ui .v24-dlg[role="dialog"] {
+  border-radius: 28px !important;
+  border-color: rgba(255, 255, 255, .18) !important;
+  background:
+    radial-gradient(120% 100% at 84% -10%, rgba(255, 190, 100, .13), transparent 58%),
+    linear-gradient(155deg, rgba(40, 54, 78, .82) 0%, rgba(16, 25, 42, .78) 46%, rgba(8, 12, 22, .84) 100%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(175%) brightness(1.04);
+  backdrop-filter: blur(32px) saturate(175%) brightness(1.04);
+  box-shadow: 0 36px 100px rgba(0, 0, 0, .62), 0 8px 28px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .045) !important;
+}
+body.v26-glass-ui .v24-dlg > div:first-child {
+  background-image: linear-gradient(110deg, rgba(255, 205, 125, .11) 0%, rgba(255, 255, 255, .045) 30%, rgba(255, 255, 255, .012) 62%, transparent 100%);
+  border-bottom-color: rgba(255, 255, 255, .10);
+}
+body.v26-glass-ui .v24-dlg > div:first-child > div[class~="h-10"][class~="w-10"] {
+  border-radius: 13px;
+  border-color: rgba(255, 216, 150, .46);
+  background: linear-gradient(150deg, rgba(255, 206, 120, .34), rgba(255, 160, 60, .13));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 6px 16px rgba(255, 170, 60, .15);
+}
+/* 弹层头部小胶囊 / 提示条 */
+body.v26-glass-ui .v24-dlg [class~="rounded"] { border-radius: 12px; }
+body.v26-glass-ui .v24-dlg [class~="rounded"][class*="bg-black/"] {
+  background-color: rgba(6, 12, 22, .34);
+  border-color: rgba(255, 255, 255, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+body.v26-glass-ui .v24-dlg button[class~="rounded"] {
+  border-radius: 11px;
+  transition: border-color .2s, background .2s, box-shadow .2s, transform .2s var(--lg-ease);
+}
+body.v26-glass-ui .v24-dlg button[class~="rounded"][class*="border-white/15"] {
+  border-color: rgba(255, 255, 255, .16);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .035) 55%, rgba(8, 14, 26, .22));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), 0 4px 10px rgba(0, 0, 0, .18);
+  color: #eef4ff;
+}
+body.v26-glass-ui .v24-dlg button[class~="rounded"][class*="border-white/15"]:hover {
+  border-color: rgba(255, 255, 255, .32);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .055) 55%, rgba(8, 14, 26, .22));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 6px 14px rgba(0, 0, 0, .22);
+}
+/* 设置/列表里的圆角卡片 */
+body.v26-glass-ui .v24-dlg [class~="rounded-md"] {
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 0 6px 14px rgba(0, 0, 0, .14);
+}
+body.v26-glass-ui .v24-dlg [class~="rounded-md"][class*="bg-white/"] {
+  background: linear-gradient(150deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .025) 55%, rgba(8, 14, 26, .18) 100%);
+  border-color: rgba(255, 255, 255, .12);
+}
+body.v26-glass-ui .v24-dlg div[class~="rounded-md"][class*="bg-amber-300"] {
+  background: linear-gradient(150deg, rgba(255, 205, 120, .13) 0%, rgba(255, 180, 90, .04) 55%, rgba(255, 255, 255, .02) 100%);
+  border-color: rgba(255, 214, 150, .25);
+}
+/* 设置里的画质档位：选中项保持亮金实底（不能被上面的半透明卡片规则洗掉） */
+body.v26-glass-ui .v24-dlg button[class~="rounded-md"][class~="bg-amber-300"] {
+  border-color: rgba(255, 232, 180, .85);
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #ffe9ab 0%, #ffd166 38%, #f3ac3c 100%);
+  color: #1b1305;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .68), inset 0 0 0 1px rgba(255, 240, 204, .45), 0 6px 16px rgba(242, 166, 43, .26);
+}
+body.v26-glass-ui .v24-dlg button[class~="rounded-md"][class~="bg-amber-300"]:hover {
+  filter: brightness(1.05);
+}
+/* 商店中心的五张入口卡（原 fdc-cut-sm 切角） */
+body.v26-glass-ui .v24-dlg .fdc-cut-sm {
+  clip-path: none;
+  border-radius: 17px;
+  border-color: rgba(255, 255, 255, .13);
+  background-color: rgba(14, 22, 38, .22);
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, .095) 0%, rgba(255, 255, 255, .03) 52%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .21), 0 8px 18px rgba(0, 0, 0, .18);
+  transition: transform .2s var(--lg-ease), border-color .2s, box-shadow .2s, background .2s;
+}
+body.v26-glass-ui .v24-dlg .fdc-cut-sm:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 220, 160, .52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 14px 28px rgba(0, 0, 0, .26);
+}
+body.v26-glass-ui .v24-dlg .fdc-cut-sm[class*="from-amber-300"] {
+  border-color: rgba(255, 220, 160, .58);
+  background-image: linear-gradient(150deg, rgba(255, 206, 120, .26) 0%, rgba(255, 180, 90, .08) 52%, rgba(255, 255, 255, .035) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 10px 24px rgba(0, 0, 0, .20), 0 0 24px rgba(255, 180, 90, .10);
+}
+body.v26-glass-ui .v24-dlg .fdc-cut-sm > span:first-child {
+  border-radius: 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 4px 10px rgba(0, 0, 0, .16);
+}
+body.v26-glass-ui .v24-dlg .fdc-cut-sm[class*="from-amber-300"] > span:first-child {
+  background: linear-gradient(160deg, #ffe8aa 0%, #f8bd55 55%, #e69a30 100%);
+  color: #1b1305;
+  border-color: rgba(255, 235, 190, .68);
+}
+
+/* =====================================================================
+ * 11) 旧军械库 / 枪匠工坊（#gunsmith，body 直接子节点）：整屏 → 悬浮圆角玻璃工坊
+ * ===================================================================== */
+#gunsmith {
+  inset: 12px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  overflow: hidden;
+  color: #f2f7ff;
+  background-color: rgba(7, 12, 22, .88);
+  background-image:
+    radial-gradient(900px 620px at 12% -12%, rgba(72, 132, 255, .20), transparent 60%),
+    radial-gradient(820px 600px at 92% 108%, rgba(255, 166, 74, .13), transparent 62%),
+    linear-gradient(155deg, rgba(28, 40, 62, .84) 0%, rgba(12, 19, 33, .88) 48%, rgba(7, 11, 20, .93) 100%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(160%);
+  box-shadow: 0 0 0 100vmax rgba(3, 6, 12, .74), 0 32px 90px rgba(0, 0, 0, .60), 0 0 0 1px rgba(255, 255, 255, .035), inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 0 80px rgba(120, 170, 255, .035);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .22) transparent;
+}
+#gunsmith .a-glow.g1 { background: radial-gradient(circle, rgba(255, 190, 100, .18), transparent 70%); }
+#gunsmith .a-glow.g2 { background: radial-gradient(circle, rgba(104, 170, 255, .16), transparent 70%); }
+#gunsmith .a-glow.g3 { background: radial-gradient(circle, rgba(255, 160, 90, .10), transparent 70%); }
+#gunsmith .gs-head {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .018) 70%, rgba(255, 255, 255, 0) 100%);
+  border-bottom-color: rgba(255, 255, 255, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+#gunsmith .gs-head h2 {
+  color: #f7faff;
+  font-weight: 700;
+  text-shadow: 0 0 18px rgba(255, 205, 130, .22);
+}
+#gunsmith #gs-back.btn {
+  border-radius: 13px;
+  clip-path: none;
+  border-color: rgba(255, 255, 255, .16);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .035) 55%, rgba(8, 14, 26, .28) 100%);
+  color: #f2f7ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 6px 16px rgba(0, 0, 0, .22);
+  transition: transform .2s var(--lg-ease), border-color .2s, background .2s, box-shadow .2s;
+}
+#gunsmith #gs-back.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 221, 158, .52);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .06) 55%, rgba(8, 14, 26, .28) 100%);
+  color: #fff8ea;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 10px 22px rgba(0, 0, 0, .28);
+}
+#gunsmith .gs-mode button {
+  border-radius: 11px;
+  border-color: rgba(255, 255, 255, .15);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .025) 60%, rgba(8, 14, 26, .22));
+  color: rgba(226, 236, 248, .80);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 3px 8px rgba(0, 0, 0, .16);
+  transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+}
+#gunsmith .gs-mode button:hover { border-color: rgba(255, 255, 255, .30); color: #fff; }
+#gunsmith .gs-mode button.sel {
+  border-color: rgba(255, 222, 160, .66);
+  color: #fff1d6;
+  background: var(--lg-gold-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 4px 12px rgba(255, 170, 70, .14);
+}
+#gunsmith .gs-body {
+  padding: 18px 22px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .22) transparent;
+}
+#gunsmith .gs-title {
+  color: #ffe6b0;
+  font-weight: 800;
+  text-shadow: 0 0 20px rgba(255, 190, 90, .26);
+}
+#gunsmith .gs-sub { color: rgba(214, 228, 244, .70); }
+/* 左侧武器列表卡片 */
+#gunsmith .weapon-card {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .025) 52%, rgba(8, 14, 26, .22) 100%);
+  color: #f2f7ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 6px 16px rgba(0, 0, 0, .20);
+  transition: transform .2s var(--lg-ease), border-color .2s, background .2s, box-shadow .2s;
+}
+#gunsmith .weapon-card:not(.active):not(.v23-locked):hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, .28);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .045) 52%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 10px 22px rgba(0, 0, 0, .26);
+}
+#gunsmith .weapon-card.active {
+  border-color: rgba(255, 222, 160, .66);
+  background: linear-gradient(140deg, rgba(255, 206, 120, .28) 0%, rgba(255, 176, 84, .09) 52%, rgba(255, 255, 255, .04) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 10px 24px rgba(0, 0, 0, .28), 0 0 22px rgba(255, 170, 70, .14);
+}
+#gunsmith .weapon-card .gun-icon { color: #c3d0e2; text-shadow: 0 0 12px rgba(255, 200, 120, .14); }
+#gunsmith .weapon-card.active .gun-icon { color: #ffe7b3; }
+#gunsmith .weapon-card b { color: #f6f9ff; letter-spacing: .06em; }
+#gunsmith .a-badge {
+  clip-path: none;
+  border-radius: 7px;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, .12));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32);
+}
+#gunsmith .a-strip { border-radius: 0 0 14px 14px; opacity: .72; }
+/* 配件槽位 */
+#gunsmith .slot-row {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .13);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .028) 55%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 16px rgba(0, 0, 0, .18);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+#gunsmith .slot-row:hover {
+  border-color: rgba(255, 255, 255, .24);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .04) 55%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 8px 20px rgba(0, 0, 0, .22);
+}
+#gunsmith .a-slot-ico { color: #ffd88a; text-shadow: 0 0 12px rgba(255, 190, 90, .35); }
+#gunsmith .slot-row .slot-name { color: rgba(208, 222, 240, .72); }
+#gunsmith .slot-row .slot-val { color: #f5f9ff; font-weight: 600; }
+#gunsmith .slot-btn {
+  border-radius: 10px;
+  border-color: rgba(255, 220, 160, .34);
+  background: linear-gradient(150deg, rgba(255, 205, 120, .18) 0%, rgba(255, 170, 84, .05) 100%);
+  color: #ffe3ae;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 8px rgba(0, 0, 0, .20);
+  transition: background .2s, border-color .2s, color .2s, transform .2s var(--lg-ease);
+}
+#gunsmith .slot-btn:hover {
+  border-color: rgba(255, 228, 178, .62);
+  background: linear-gradient(150deg, rgba(255, 210, 130, .30) 0%, rgba(255, 176, 86, .10) 100%);
+  color: #fff5e0;
+  transform: translateY(-1px);
+}
+#gunsmith .slot-btn:active { transform: scale(.97); }
+/* 属性数值行 → 小玻璃药丸（只加左右内边距，不改变行高） */
+#gunsmith .gs-stats { color: rgba(208, 222, 240, .72); }
+#gunsmith .stat-row {
+  padding: 5px 10px;
+  border-bottom: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .055);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .075), inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+#gunsmith .stat-row b { color: #f4f8ff; font-weight: 700; }
+/* 迷彩页色板 */
+#gunsmith .a-camo-fx {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 14px rgba(0, 0, 0, .22);
+  transition: transform .2s var(--lg-ease), box-shadow .2s, border-color .2s;
+}
+#gunsmith .a-camo-fx:hover { border-color: rgba(255, 255, 255, .30); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 9px 18px rgba(0, 0, 0, .26); }
+#gunsmith .a-camo-fx.sel {
+  border-color: rgba(255, 222, 160, .82);
+  box-shadow: inset 0 0 0 2px rgba(255, 222, 160, .82), inset 0 1px 0 rgba(255, 255, 255, .30), 0 8px 18px rgba(0, 0, 0, .28), 0 0 18px rgba(255, 180, 90, .15);
+}
+
+/* =====================================================================
+ * 12) 旧扩展商店 / 生涯 / 成就总览（#exp-overlay .exp-panel）
+ * ===================================================================== */
+#exp-overlay {
+  background: radial-gradient(900px 600px at 50% 26%, rgba(22, 44, 78, .24), rgba(2, 5, 10, .66));
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  backdrop-filter: blur(10px) saturate(125%);
+}
+#exp-overlay .exp-panel {
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  overflow: hidden;
+  background:
+    radial-gradient(110% 90% at 84% 0%, rgba(255, 190, 100, .12), transparent 58%),
+    linear-gradient(155deg, rgba(36, 50, 74, .82) 0%, rgba(14, 22, 38, .78) 46%, rgba(7, 11, 20, .86) 100%);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 0 0 1px rgba(255, 255, 255, .035);
+}
+#exp-overlay .exp-panel::before {
+  width: 200px;
+  height: 2px;
+  border-radius: 0 0 2px 0;
+  background: linear-gradient(90deg, rgba(255, 208, 130, .92), rgba(255, 180, 90, .22) 60%, transparent);
+  opacity: .8;
+}
+#exp-overlay .exp-head {
+  border-bottom-color: rgba(255, 255, 255, .10);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .065) 0%, rgba(255, 255, 255, .012) 70%, transparent 100%);
+}
+#exp-overlay .exp-title b { color: #f8fbff; text-shadow: 0 0 18px rgba(255, 205, 130, .20); }
+#exp-overlay .exp-title small { color: rgba(214, 228, 244, .62); }
+#exp-overlay .exp-me {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .14);
+  background: var(--lg-surface-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), 0 4px 12px rgba(0, 0, 0, .18);
+}
+#exp-overlay .exp-wallet > span {
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, .14);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03) 60%, rgba(8, 14, 26, .20));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 4px 10px rgba(0, 0, 0, .16);
+}
+#exp-overlay .exp-wallet > span.gold {
+  border-color: rgba(255, 220, 160, .24);
+  background: linear-gradient(155deg, rgba(255, 205, 120, .16), rgba(255, 176, 86, .04) 60%, rgba(255, 255, 255, .02));
+}
+#exp-overlay .exp-x {
+  border-radius: 50%;
+  border-color: rgba(255, 255, 255, .16);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .035) 60%, rgba(8, 14, 26, .24));
+  color: #e9f1fb;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 4px 10px rgba(0, 0, 0, .18);
+}
+#exp-overlay .exp-x:hover { color: #fff; background: rgba(255, 90, 90, .24); border-color: rgba(255, 120, 120, .55); }
+#exp-overlay .exp-section-title { color: #e9f0fa; }
+#exp-overlay .exp-card {
+  border-radius: 16px;
+  border-color: rgba(255, 255, 255, .12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .025) 48%, rgba(8, 14, 26, .22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 20px rgba(0, 0, 0, .18);
+}
+#exp-overlay .exp-card:hover {
+  border-color: rgba(255, 214, 150, .48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 14px 28px rgba(0, 0, 0, .26);
+}
+#exp-overlay .exp-card.owned { border-color: rgba(190, 230, 120, .42); }
+#exp-overlay .exp-card .exp-swatch {
+  border-radius: 10px;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+#exp-overlay .exp-card .exp-desc { color: rgba(206, 220, 236, .74); }
+#exp-overlay .exp-btn {
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffd889 0%, #f2a63a 100%);
+  color: #1b1305;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .52), 0 4px 12px rgba(242, 166, 43, .22);
+}
+#exp-overlay .exp-btn:hover { background: linear-gradient(180deg, #ffe3a4 0%, #ffb64c 100%); }
+#exp-overlay .exp-btn.ghost {
+  background: linear-gradient(155deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .035) 60%, rgba(8, 14, 26, .20));
+  border-color: rgba(255, 255, 255, .16);
+  color: #eef4ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20);
+}
+#exp-overlay .exp-btn.dis,
+#exp-overlay .exp-btn:disabled { background: rgba(255, 255, 255, .08); color: rgba(204, 218, 235, .62); box-shadow: none; }
+#exp-overlay .exp-btn.lime { background: linear-gradient(180deg, #ecffb4, #c9ef7a); color: #15200a; }
+#exp-overlay .exp-tab, #exp-overlay .exp-qbtn { border-radius: 10px; }
+#exp-overlay .v23-wcard {
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, .12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .025) 55%, rgba(8, 14, 26, .20) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .17), 0 6px 16px rgba(0, 0, 0, .18);
+}
+#exp-overlay .v23-wcard.owned { border-color: rgba(190, 230, 120, .30); }
+#exp-overlay .v23-wcard .v23-wbuy {
+  border-radius: 10px;
+  border-color: rgba(255, 216, 150, .50);
+  background: linear-gradient(150deg, rgba(255, 205, 120, .22), rgba(255, 170, 84, .07));
+  color: #ffe6b8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+#exp-overlay .v23-wcard .v23-wbuy:hover { background: linear-gradient(150deg, rgba(255, 210, 130, .34), rgba(255, 176, 86, .12)); }
+#exp-overlay .v23-wcard .v23-wname b { color: #f6f9ff; }
+#exp-overlay .v23-wcard .v23-wname small { color: rgba(204, 218, 235, .70); }
+#exp-overlay .exp-foot { border-top: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .02); }
+
+/* =====================================================================
+ * 13) 滚动条：细、半透明、圆角
+ * ===================================================================== */
+#v24-root .v24-app ::-webkit-scrollbar,
+.v24-dlg ::-webkit-scrollbar,
+#gunsmith ::-webkit-scrollbar,
+#exp-overlay ::-webkit-scrollbar { width: 7px; height: 7px; }
+#v24-root .v24-app ::-webkit-scrollbar-track,
+.v24-dlg ::-webkit-scrollbar-track,
+#gunsmith ::-webkit-scrollbar-track,
+#exp-overlay ::-webkit-scrollbar-track { background: transparent; }
+#v24-root .v24-app ::-webkit-scrollbar-thumb,
+.v24-dlg ::-webkit-scrollbar-thumb,
+#gunsmith ::-webkit-scrollbar-thumb,
+#exp-overlay ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .20);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+#v24-root .v24-app ::-webkit-scrollbar-thumb:hover,
+.v24-dlg ::-webkit-scrollbar-thumb:hover,
+#gunsmith ::-webkit-scrollbar-thumb:hover,
+#exp-overlay ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .32); background-clip: padding-box; }
+
+/* 旧军械库被 V26 打开时滚动条也会出现在 body 上 */
+body:has(#gunsmith:not(.hidden)) { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
+
+/* =====================================================================
+ * 14) 无障碍：降低透明度 / 减少动态
+ * ===================================================================== */
+@media (prefers-reduced-transparency: reduce) {
+  #v24-root .v24-app > header,
+  #v24-root .v24-app > footer,
+  #v24-root .v24-app main > section:nth-child(1) > div:nth-child(2) > button,
+  #v24-root .v24-app main > section:nth-child(1) > div:last-child,
+  #v24-root .v24-app main > section:nth-child(2) > div.fdc-cut,
+  #v24-root .v24-app main > section:nth-child(3) > div:nth-child(3) > div,
+  #v26-dock .v26-dock-tab,
+  #gunsmith,
+  #exp-overlay .exp-panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  #v24-root .v24-app main > section:nth-child(2) > div.fdc-cut {
+    background-color: rgba(10, 16, 28, .92);
+  }
+  #gunsmith { background-color: rgba(8, 13, 24, .96); }
+  #exp-overlay .exp-panel { background-color: rgba(12, 18, 30, .94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #v24-root .v24-app button,
+  #v24-root .v24-app main > section:nth-child(2) > div.fdc-cut,
+  #v26-dock .v26-dock-tab,
+  #gunsmith button,
+  #exp-overlay button { transition: none; }
+  #v24-root .v24-app button:hover,
+  #v26-dock .v26-dock-tab:hover,
+  #gunsmith button:hover,
+  #exp-overlay button:hover,
+  #v24-root .v24-app > footer .fdc-start:hover { transform: none; }
+}

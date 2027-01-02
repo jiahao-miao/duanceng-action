@@ -1,6 +1,6 @@
 断层行动 2.4 Beta 1 · lan_server.py 自测
-时间   : 2027-01-02 18:45:57
-Python : 3.10.5 (C:\Python310\python.exe)
+时间   : 2027-01-02 20:21:10
+Python : 3.12.14 (C:\Users\86138\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe)
 服务器 : D:\AndroidProjects\_v25\beta1\lan_server.py
 参数   : --clean-interval 0.25 --idle-timeout 2.5（自测专用加速；服务器默认 30s / 90s）
 
@@ -228,11 +228,11 @@ Python : 3.10.5 (C:\Python310\python.exe)
 ==============================================================
   断层行动 2.4 Beta 1 · 局域网联机服务器
 ==============================================================
-监听地址 : 127.0.0.1:40348
+监听地址 : 127.0.0.1:25325
 本机局域网 IP: （当前仅监听回环地址，局域网其它设备不可见）
 访问地址 :
-  http://127.0.0.1:40348/
-HTML     : D:\AndroidProjects\_v25\beta1\lan_selftest_fixture.53316.tmp.html
+  http://127.0.0.1:25325/
+HTML     : D:\AndroidProjects\_v25\beta1\lan_selftest_fixture.26956.tmp.html
 空闲清理 : 每 0.25s 扫描一次；非房主 2.5s 无同步将被移出房间
 接口     : GET /api/health · GET /api/rooms · POST /api/room/{create,join,sync,action,leave}
 按 Ctrl+C 停止服务
@@ -241,16 +241,22 @@ HTML     : D:\AndroidProjects\_v25\beta1\lan_selftest_fixture.53316.tmp.html
 ==============================================================
   断层行动 2.4 Beta 1 · 局域网联机服务器
 ==============================================================
-监听地址 : 0.0.0.0:57696
+监听地址 : 0.0.0.0:25697
 本机局域网 IP: 192.168.1.216
 访问地址（同一 Wi-Fi 下，浏览器打开）:
-  http://192.168.1.216:57696/
-本机自测 : http://127.0.0.1:57696/
+  http://192.168.1.216:25697/
+本机自测 : http://127.0.0.1:25697/
 HTML     : （未指定 --html，使用内置提示页）
 空闲清理 : 每 30s 扫描一次；非房主 90s 无同步将被移出房间
 接口     : GET /api/health · GET /api/rooms · POST /api/room/{create,join,sync,action,leave}
 按 Ctrl+C 停止服务
 ==============================================================
+
+============================================================
+结果: 199 PASS / 0 FAIL / 共 199 项
+日志: D:\AndroidProjects\_v25\beta1\lan_selftest.log
+============================================================
+=================================
 
 ============================================================
 结果: 199 PASS / 0 FAIL / 共 199 项

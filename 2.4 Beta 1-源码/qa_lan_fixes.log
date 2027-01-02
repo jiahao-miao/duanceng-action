@@ -1,0 +1,17 @@
+PASS A loads
+PASS A creates room
+PASS B loads
+PASS B joins
+PASS first match starts on both
+PASS finish returns both to lobby
+PASS room remains ended with both players after finish | {'state': 'ended', 'inMatch': False, 'players': 2, 'errs': []}
+PASS host sees 再来一局 button after match ends | True
+PASS rematch starts a second match in the same room on both clients | {'state': 'playing', 'startBtn': False, 'rematchBtn': False, 'errs': []}
+PASS rematch second match has both remote rigs
+PASS non-host leaves mid-match and returns to lobby
+PASS non-host leave cleans LAN state and shows setup | {'state': 'LOBBY', 'room': False, 'inMatch': False, 'setupVisible': True, 'errs': []}
+PASS host remains in match and sees guest gone | {'remotes': 0, 'players': ['房主甲'], 'state': 'PLAYING', 'errs': []}
+PASS host can end remaining match and return lobby
+PASS no JS errors on A/B
+============================================================
+RESULT: 15/15 PASS, 0 FAIL

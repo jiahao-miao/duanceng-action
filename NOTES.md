@@ -128,6 +128,20 @@
 - 重要限制（下轮优先）：① 外部人物模型/动画下载失败（工作区无 glb/gltf/fbx，raw.githubusercontent/jsDelivr 被 reset；npmmirror/ghproxy HEAD 可用），骨架/动画为代码原创，未用第三方动画文件；② UI 只玻璃化了新模态/dock/部分 HUD，原 React 大厅主体仍 2.3 金属切角；用户提到的具体 UI GitHub 仓库链接未找到，已用 `ai-skill-lab` 前端栈与技能；③ 真机 GPU 性能/闪烁未验证，只做 antiFlicker 开关/阴影降频，按要求写 100 字检讨；④ 2P 仅观察/合影，不用于瞄准；⑤ LAN 仅 TDM/FFA、无加密/权威反作弊；⑥ 地图只支持本游戏 JSON 包；⑦ 未做 APK；⑧ 2.3 tests_v2 204 gate 未整套重跑（2.3 源未改）。
 - 下一步：拿到用户 UI 仓库链接后主体大厅玻璃化；真机 iPad/GPU 验；可继续优化角色网格 draw call（当前 19 具骨架约 866 个 mesh）、补更多 LAN 规则/地图规则、外部模型/动画（若网络可用）。
 
+## 3.12 2027-01-02 20:55 2.4 Beta 1 第二轮（最新）：现代渲染 + 玻璃大厅 + 多 bot 清理
+
+- 当前主交付仍是 `断层行动html 2.4 Beta 1.html`，但已更新为 **5,834,433 B / SHA256 `3a54fccf222e3f7798803337c96882c199a0655eb26e6f47e489a7cc17e7ea6c`**；同一天第一轮的 99ae… 已被覆盖。
+- 新增现代渲染：默认高清 Q2 真实初始化 SSR/SSAO（注入器把 `QUALITY>=4` 门槛改为 `>=2` 并默认开启 SSR）；`rtStrength/aoStrength` 滑块直接改 `__SSR.intensity`/`__SSAO.intensity`（默认 .3825/.72，实测 80/30→.68/.30）；**FSR 风格超分** `superRes`（off/quality .85/balanced .72/performance .60，默认 quality）+ SVG 锐化（`v26-sr-sharpen`, `sharpen` 60）；实测内部分辨率 1067×527→CSS 1256×621、performance 753×372、off 恢复原生且无滤镜。注意：WebGL 无硬件 RTX/DLSS，文档已明确为屏幕空间 RT + 空间超分，不是 AI 帧生成。
+- 多 bot 产出（4 个并行）：cleanup-bot `cleanup_report.md`（并已永久清理 270.21 MiB 旧截图/分析/test profiles，清单 `_opwork/v24_beta1_deleted_manifest.json`）；ui-glass `ui_overrides.css`（55,994 B，React 大厅/军械库/商店/设置玻璃化，1256/1600 两视口 **82/82**）；rig-perf `rig.js`（19 具骨架 Mesh **866→311 −64.1%**，draw calls 1P −22.8%/3P −28.3%，MVP/部署 GL draw −69%~−76%，三角面/零件保留）；qa-playtest `qa_bot_report.md`（触控移动口径 42/42；报 3 个 P1 + 4 个 P2）。
+- 修复（最终构建已实测）：
+  * P1-1 桌面-UA 触屏：`initTouchControls(force)` + `__V26_INTERNALS.initTouchControls`，`ensureTouchBound()` 首触延迟绑定；无 `?touch=1` 的桌面 UA 切触控后 `__V26_TOUCH_BOUND=true`，新开火键实测弹药 30→29。
+  * P1-2 LAN：server 新增 host-only `rematch`（ended→lobby 重置 ready），lan.js ended 显示“再来一局/等待房主”，`leaveRoom()` 中途离房 `I.returnLobby()`；`qa_lan_fixes.py` 15/15（同房二局成功、非房主离房回大厅、host 留场看到 remote 消失）。
+  * P1-3 RT/SSAO 默认档：已真实初始化（`__SSR.ready=true`，默认 Q2 实测）。
+  * P2：touchAlpha 真 opacity（35%→0.35）；移除假 weaponHQ 开关（贴图固定高精度）；Q 不丢刀；LAN 远端皮肤 `some(s=>s.id===p.skin)`；导入皮肤重载/清除回退修复；恢复 `#fdc-cluster`/`#fdc-touch` 可见；删 `initHudExtras` 死代码。
+- 最终门禁：核心 **34/34**（`beta1/qa_beta1.log`，新增 4 项超分检查）；现代渲染/桌面UA触屏 **11/11**（`qa_modern_rt.log`）；LAN E2E **20/20**；LAN fixes **15/15**；lan_selftest **199/199**；UI 玻璃 **82/82**；均 0 FAIL。
+- 仍限制：外网模型/动画未下载（无 glb，GitHub raw/jsDelivr 重置）；未知 UI 仓库未拿到（当前 ui_overrides.css 是自做玻璃覆层）；真机 GPU 性能/闪烁未验（100 字检讨仍在）；2P 观察视角；LAN TDM/FFA；地图本游戏 JSON；无 APK。SSR/SSAO/超分在真机上的 FPS 未测。
+- 根交付同步：主 HTML、玩家说明、技术自检、LAN 目录（lan_server.py 含 rematch、selftest/qa_lan_e2e/qa_lan_fixes 日志）、截图（新增 02 更新、12-16）、示例地图、清理/性能/试玩报告；GitHub 需在最终同步后再推一次（第二轮 commit）。
+
 ## 4. 最近做过的事
 - 12-26 23:49–23:50 用本机微信向「游戏开发 project1 (18)」发解释长文+预览版1/2/3 三个 HTML（均显示「微信电脑版」）。
 - 12-27 08:07 左右发过一条短简介（《断层行动》是一款…最新 2.3 预览版 3 欢迎试玩～）；**点了发送，但之后 C 盘满截图失败，未确认**（可查微信窗口）。

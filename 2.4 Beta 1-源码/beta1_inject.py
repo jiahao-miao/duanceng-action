@@ -84,11 +84,25 @@ introspect = r'''
     makeWeapon: (id) => makeWeapon(id),
     rebuildViewmodel: () => rebuildViewmodel(),
     mergeStaticParts: (parent) => mergeStaticParts(parent),
+    initTouchControls: (force) => initTouchControls(force),
     lookBy: (dx, dy) => { yaw -= dx * .0022; pitch = clamp(pitch - dy * .0022, -1.25, 1.25); },
     OPERATORS
   };
 '''
 rep("  window.GAME = GAME;\n  try {\n    initThree();", introspect + "  window.GAME = GAME;\n  try {\n    initThree();", 1, "expose internals")
+
+# 4.1) 2.4 Beta 1 触屏修复：允许在桌面型 UA 的触屏设备上按需延迟绑定原触控监听（首次 touch 事件触发）
+rep("  function initTouchControls() {\n    if (!MOBILE) return;",
+    "  function initTouchControls(force) {\n    if (!MOBILE && !force) return;\n    if (window.__V26_TOUCH_BOUND && force) return;\n    window.__V26_TOUCH_BOUND = true;",
+    1, "touch controls late-bind guard")
+
+# 4.1b) 2.4 Beta 1 光追/SSAO：默认桌面高清（Q>=2）也初始化 SSAO/SSR；SSR 默认开（fdc-ssr !== '0' 即开）
+rep("        if (__cine && window.__SSAO) {\n          window.__SSAO.init(core, PP);",
+    "        if ((core.quality || 0) >= 2 && window.__SSAO) {\n          window.__SSAO.init(core, PP);", 1, "SSAO init from Q>=2")
+rep("        if (__cine && window.__SSR) {\n          window.__SSR.init(core, PP);",
+    "        if ((core.quality || 0) >= 2 && window.__SSR) {\n          window.__SSR.init(core, PP);", 1, "SSR init from Q>=2")
+rep("          if (localStorage.getItem('fdc-ssr') !== '1' && window.__SSR) window.__SSR.enabled = false;",
+    "          if (localStorage.getItem('fdc-ssr') === '0' && window.__SSR) window.__SSR.enabled = false;", 1, "SSR default on")
 
 # 4.2) 2.4 Beta 1 自定义地图包：buildMap 支持 cfg.custom（JSON 导入的地图）
 custom_branch = r'''
@@ -182,7 +196,7 @@ patch_tex_block("gunGripTex", "c.width = c.height = 128;\n    const x = c.getCon
 
 # 5) append CSS/JS modules
 css = ""
-for f in ["beta1.css"]:
+for f in ["beta1.css", "ui_overrides.css"]:
     p = B1 / f
     if p.exists(): css += "\n/* ---- " + f + " ---- */\n" + p.read_text(encoding="utf-8")
 jsblocks = []

@@ -1,0 +1,15 @@
+PASS default Q2 boot (no q override) | 12.5
+PASS default desktop Q2 really initializes SSR (ready=true) and SSAO | {'q': 2, 'ssrReady': True, 'ssrEn': True, 'ssrI': 0.3825, 'ssaoEn': True, 'ssaoI': 0.72, 'errs': []}
+PASS default RT post-process is initialized with active intensity (SSR .30–.40 / AO .72) | {'q': 2, 'ssrReady': True, 'ssrEn': True, 'ssrI': 0.3825, 'ssaoEn': True, 'ssaoI': 0.72, 'errs': []}
+PASS RT/AO strength sliders change real post-process uniforms | {'ssrI': 0.68, 'ssaoI': 0.3}
+shot v26modern_settings
+PASS super resolution default quality: 1067×527 internal, 1256×621 display | {'pr': 0.85, 'cw': 1067, 'ch': 527, 'iw': 1256, 'ih': 621, 'filter': 'url("#v26-sr-sharpen")', 'sr': 'quality'}
+PASS in-game default RT intensities match sliders (SSR 0.3825 / AO 0.72) | {'ssrI': 0.3825, 'ssaoI': 0.72, 'ssrEn': True, 'errs': []}
+PASS desktop-UA scenario before switching: engine touch not bound | {'mobile': False, 'bound': False}
+PASS choosing touch mode late-binds engine touch listeners on desktop-UA touch device | {'eff': 'touch', 'mobile': True, 'bound': True, 'lite': True, 'errs': []}
+PASS touchAlpha 35% slider really changes button opacity | 0.35
+PASS CODM fire button works on late-bound desktop-UA touch device (ammo drops or shot counter) | ({'ammo': 30, 'mag': 30, 'weapon': 'm4'}, {'ammo': 29, 'mag': 29, 'weapon': 'm4', 'errs': []}, '{"fireHeld":false}')
+shot v26modern_game_sr
+PASS no JS errors in modern rendering / touch fallback flow | []
+============================================================
+RESULT: 11/11 PASS, 0 FAIL

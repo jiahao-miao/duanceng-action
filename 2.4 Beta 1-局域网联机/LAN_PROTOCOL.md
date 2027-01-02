@@ -575,3 +575,11 @@ python lan_selftest.py
 - 覆盖：同源 HTML 与 CORS/no-cache、路径穿越 404、方法/媒体类型/超限 body 错误、建房/加入/可见性、token 与房主权限、状态合并与非法输入原子拒绝、事件上报与广播、自己的 chat/emote 过滤、chat/emote 走 action、ready/setTeam/setLoadout/setMap/setMode、start（含 ≥2 人校验与 start 事件内容）、finish、kick、leave、房主顺延、关房、空闲清理与房主豁免、8 人容量与第 9 人拒绝、256 条环形队列、多人并发 sync 的序号唯一连续、默认启动参数与兜底页。
 - 逐项打印 `[PASS]` / `[FAIL]`，完整输出写入同目录 `lan_selftest.log`；全部通过退出码为 `0`，有失败为非零。
 - 自测临时文件（夹具 HTML、子进程输出）在结束时清理，只保留 `lan_selftest.log`。
+
+
+---
+
+## 2.4 Beta 1 第二轮补充（2027-01-02）
+
+- 房间结束（`ended`）后房主可以点“再来一局”：客户端调用 host-only `POST /api/room/action` `action=rematch`，服务器把房间重置为 `lobby` 并清空 ready；随后正常 `start`。非房主离房/在对局中点 HUD“结束”会离开房间并回到本地大厅。
+- 这两条修复的实测日志见 `qa_lan_fixes.log`（15/15 PASS）；原 199 项服务器自测仍为 199/199。

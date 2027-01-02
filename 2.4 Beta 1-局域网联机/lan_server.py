@@ -739,6 +739,20 @@ class GameState:
                 payload["event"] = event
                 return payload
 
+            if act == "rematch":
+                self._require_host(room, player)
+                if room["state"] != "ended":
+                    raise ApiError(409, "只有已结束的对局可以再来一局（当前: %s）" % room["state"])
+                if len(room["players"]) < 2:
+                    raise ApiError(409, "至少需要 2 名玩家才能再来一局")
+                room["state"] = "lobby"
+                room["endedAt"] = None
+                room["startAt"] = None
+                room["updatedAt"] = now_ms()
+                for p in room["players"].values():
+                    p["ready"] = False
+                return self._action_payload(room)
+
             if act == "chat":
                 text = _clean_text(param("text", "message"), "text", CHAT_MAX_LEN)
                 event = self._append_event(room, player["id"], "chat", {
