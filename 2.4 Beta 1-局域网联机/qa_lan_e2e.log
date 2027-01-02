@@ -1,0 +1,29 @@
+PASS LAN server started
+PASS client A loads
+PASS host creates room
+PASS room code issued | ZPFA
+PASS client B loads
+PASS guest joins by room code
+PASS both lobby lists show both players | (['队长甲', '队员乙'], ['队长甲', '队员乙'])
+PASS host sees lobby controls (ready/start/chat)
+PASS chat reaches guest | 队长甲 集合！
+PASS both ready synced | [['队长甲', True], ['队员乙', True]]
+PASS host starts match
+PASS guest receives start and enters match
+PASS host in LAN match: 1 remote rig, local bots removed | {'inMatch': True, 'remotes': 1, 'combatants': 1, 'pos': [-2.6, -64], 'remote': [['队员乙', -2.6, 64]], 'modal': 'v26-modal v26-hidden', 'errs': []}
+PASS guest in LAN match: 1 remote rig, local bots removed | {'inMatch': True, 'remotes': 1, 'combatants': 1, 'pos': [-2.6, 64], 'remote': [['队长甲', -2.6, -64]], 'modal': 'v26-modal v26-hidden', 'errs': []}
+PASS players spawn apart and see each other's position | ([-2.6, -64], [-2.6, 64], [['队员乙', -2.6, 64]], [['队长甲', -2.6, -64]])
+PASS LAN HUD visible and lobby modal auto-closed | ('v26-modal v26-hidden', 'v26-modal v26-hidden')
+PASS LAN HUD shows room / player count | LAN ZPFA
+你 0 杀 · 100 HP · 房间 2 人 · 榜首 队长甲 0 杀
+LAN
+房间/聊天
+表情
+结束
+PASS network hit event applies damage on remote client (100→76) | (100, 76)
+PASS host finish returns both to lobby
+PASS no JS errors on either client | ('[]', '[]')
+shot v26qa_lan_A
+shot v26qa_lan_B
+============================================================
+RESULT: 20/20 PASS, 0 FAIL

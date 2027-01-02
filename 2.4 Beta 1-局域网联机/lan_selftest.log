@@ -1,0 +1,258 @@
+断层行动 2.4 Beta 1 · lan_server.py 自测
+时间   : 2027-01-02 18:45:57
+Python : 3.10.5 (C:\Python310\python.exe)
+服务器 : D:\AndroidProjects\_v25\beta1\lan_server.py
+参数   : --clean-interval 0.25 --idle-timeout 2.5（自测专用加速；服务器默认 30s / 90s）
+
+== 0. 启动 / 同源 HTML / 安全与错误格式 ==
+[PASS] startup.ready
+[PASS] startup.prints_access_url
+[PASS] health.ok
+[PASS] health.headers_cors_nocache_json
+[PASS] rooms.empty
+[PASS] html.served_at_root_equals_fixture
+[PASS] html.headers_cors_nocache
+[PASS] html.query_string_still_serves_fixed_html
+[PASS] html.head_no_body_with_length
+[PASS] cors.preflight_options_204
+[PASS] security.path_traversal_and_fixed_html_404
+[PASS] errors.404_json_cors_nocache
+[PASS] errors.get_on_post_route_405
+[PASS] errors.post_on_get_route_405
+[PASS] errors.delete_405
+[PASS] errors.put_405
+[PASS] errors.unknown_api_404
+[PASS] errors.bad_json_400
+[PASS] errors.json_array_not_object_400
+[PASS] errors.empty_body_400
+[PASS] errors.wrong_content_type_415
+[PASS] errors.missing_content_type_415
+[PASS] security.body_over_1mb_413_json
+[PASS] security.rejected_requests_created_no_room
+
+== 1. 创建 / 加入 / 互相可见 ==
+[PASS] create.ok_code_token
+[PASS] create.room_fields
+[PASS] create.player_shape_defaults_no_token_leak
+[PASS] rooms.list_entry_fields
+[PASS] health.rooms_count_1
+[PASS] join.lowercase_code_ok_and_second_identity
+[PASS] join.roster_order_and_auto_team
+[PASS] visibility.both_clients_see_both_players
+[PASS] visibility.join_events_and_server_time
+[PASS] sync.since_last_seq_is_empty_and_idempotent
+[PASS] join.nonexistent_room_404
+[PASS] join.bad_code_format_400
+[PASS] join.empty_player_name_400
+[PASS] create.missing_player_name_400
+[PASS] create.player_name_too_long_400
+[PASS] create.room_name_too_long_400
+[PASS] create.optional_name_mode_map_defaults
+[PASS] create.default_room_closed_again
+[PASS] create.blank_optional_values_fall_back_to_defaults
+
+== 2. 身份校验与房主权限（开局前） ==
+[PASS] auth.sync_wrong_token_403
+[PASS] auth.sync_unknown_player_403
+[PASS] auth.sync_unknown_room_404
+[PASS] auth.sync_missing_token_400
+[PASS] auth.action_wrong_token_403
+[PASS] perm.guest_cannot_start_403
+[PASS] perm.room_still_lobby_after_denied_start
+[PASS] perm.guest_setMap_403
+[PASS] perm.guest_setMode_403
+[PASS] perm.guest_finish_403
+[PASS] perm.guest_kick_403
+[PASS] perm.guest_close_403
+[PASS] perm.room_unchanged_and_no_events_from_denied_actions
+
+== 3. /api/room/sync 状态合并与校验 ==
+[PASS] sync.state_full_merge
+[PASS] sync.other_player_sees_merged_state
+[PASS] sync.state_partial_merge_keeps_unset_fields
+[PASS] sync.partial_merge_does_not_touch_other_players
+[PASS] sync.pos_axis_partial_keeps_other_axes
+[PASS] sync.unknown_state_fields_ignored
+[PASS] sync.invalid_state_all_400
+[PASS] sync.state_hp_overflow_400
+[PASS] sync.invalid_since_all_400
+[PASS] sync.invalid_requests_caused_no_partial_update
+[PASS] sync.reset_identity_fields_for_later_tests
+
+== 4. 事件上报 / chat / emote / 过滤规则 ==
+[PASS] events.sync_upload_own_shot_hit_ping_echoed_with_seq
+[PASS] events.other_player_receives_all_three_events
+[PASS] events.reread_same_since_returns_same_events_idempotent
+[PASS] events.since_at_last_seq_returns_empty
+[PASS] events.own_chat_and_emote_filtered_from_sync_response
+[PASS] events.chat_emote_uploaded_via_sync_received_by_other
+[PASS] action.chat_returns_event_to_sender
+[PASS] action.chat_received_once_by_other_player
+[PASS] action.own_chat_not_echoed_by_sync
+[PASS] action.emote_returns_event_to_sender
+[PASS] action.emote_received_by_other_player
+[PASS] action.own_emote_not_echoed_by_sync
+[PASS] action.host_chat_event_returned
+[PASS] action.host_chat_received_by_guest
+[PASS] action.host_own_chat_filtered_from_sync
+[PASS] validation.bad_chat_emote_events_all_400
+[PASS] validation.rejected_events_not_appended
+
+== 5. setTeam / setLoadout / setMap / setMode / ready ==
+[PASS] team.guest_can_change_to_1
+[PASS] team.guest_can_change_back_to_0
+[PASS] team.invalid_2_400
+[PASS] team.invalid_neg_1_400
+[PASS] team.invalid_1_400
+[PASS] team.invalid_True_400
+[PASS] team.invalid_None_400
+[PASS] team.missing_400
+[PASS] loadout.guest_can_set
+[PASS] loadout.host_sync_sees_guest_loadout
+[PASS] loadout.invalid_type_400
+[PASS] loadout.too_large_400
+[PASS] host.setMap_ok
+[PASS] host.setMode_ok
+[PASS] host.map_mode_changes_visible_to_guest
+[PASS] host.setMap_invalid_arg_1_400
+[PASS] host.setMap_invalid_arg_2_400
+[PASS] host.setMap_invalid_arg_3_400
+[PASS] host.setMap_invalid_arg_4_400
+[PASS] host.setMap_rejected_values_kept_previous
+[PASS] ready.non_bool_400
+[PASS] ready.missing_value_400
+[PASS] ready.guest_true
+[PASS] ready.host_sync_sees_guest_ready_host_not_ready
+[PASS] ready.value_alias_false
+[PASS] ready.guest_ready_again
+[PASS] ready.host_ready
+
+== 6. 开局校验 / start 事件 / finish ==
+[PASS] start.single_player_rejected_409
+[PASS] start.solo_room_closed
+[PASS] start.host_starts_with_2_players_state_playing
+[PASS] start.event_contains_map_mode_startAt_players
+[PASS] start.guest_receives_start_event_and_playing
+[PASS] start.host_also_receives_start_event_via_sync
+[PASS] join.after_start_rejected_409
+[PASS] host.setMap_after_start_409
+[PASS] host.setMode_after_start_409
+[PASS] start.cannot_start_twice_409
+[PASS] start.denied_calls_after_start_emit_no_events
+[PASS] finish.guest_403
+[PASS] finish.host_ok_state_ended
+[PASS] finish.guest_receives_finish_event
+[PASS] join.after_end_rejected_409
+[PASS] finish.cannot_finish_twice_409
+[PASS] start.from_ended_rejected_409
+[PASS] chat.still_allowed_in_ended_state
+[PASS] leave.post_endpoint_non_host_after_end
+[PASS] leave.leaver_sync_after_post_leave_403
+[PASS] leave.last_remaining_host_deletes_room
+[PASS] leave.other_player_sync_after_room_deleted_404
+[PASS] leave.deleted_room_host_sync_404
+
+== 7. 踢人 / 离开 / 房主顺延 / 关房 ==
+[PASS] kick.setup_three_players
+[PASS] kick.non_host_403
+[PASS] kick.self_400
+[PASS] kick.unknown_target_404
+[PASS] kick.missing_target_400
+[PASS] kick.host_kicks_guest
+[PASS] kick.kicked_player_sync_403
+[PASS] kick.kick_and_leave_events_received_by_remaining_guest
+[PASS] kick.host_also_receives_kick_and_leave_events
+[PASS] leave.action_non_host_ok
+[PASS] leave.non_host_self_sync_after_leave_403
+[PASS] leave.leave_event_received_by_host
+[PASS] leave.room_stays_listed_with_updated_count
+[PASS] leave.host_alone_deletes_room
+[PASS] leave.deleted_room_sync_404
+[PASS] migration.setup_three_players
+[PASS] migration.host_leave_promotes_earliest_joined
+[PASS] migration.remaining_players_see_leave_with_new_host_id
+[PASS] migration.new_host_gains_host_permissions
+[PASS] migration.non_host_still_403_on_setMap
+[PASS] migration.non_host_still_403_on_start
+[PASS] migration.new_host_can_start
+[PASS] migration.leave_during_playing_keeps_state_playing
+[PASS] migration.remaining_host_can_finish
+[PASS] migration.room_deleted_when_last_player_leaves
+[PASS] close.non_host_403
+[PASS] close.host_ok
+[PASS] close.guest_sync_404
+[PASS] close.host_sync_404
+[PASS] close.join_404
+[PASS] close.rooms_removed_from_list
+
+== 8. 空闲清理 / 房主豁免 / 容量 / 环形队列 / 并发 ==
+[PASS] cleanup.setup_two_players
+[PASS] cleanup.host_only_room_created
+[PASS] cleanup.idle_non_host_removed_after_timeout
+[PASS] cleanup.removal_happens_within_interval_grace
+[PASS] cleanup.leave_timeout_event_broadcast_to_host
+[PASS] cleanup.host_survives_as_only_player_and_host
+[PASS] cleanup.removed_guest_sync_403
+[PASS] cleanup.idle_host_never_removed_room_never_emptied
+[PASS] cleanup.health_rooms_matches_list
+[PASS] capacity.eight_players_can_join
+[PASS] capacity.auto_team_balance_4v4
+[PASS] capacity.ninth_join_rejected_409
+[PASS] capacity.roster_unchanged_after_reject
+[PASS] capacity.full_room_closed
+[PASS] ring.setup_join_seq_1
+[PASS] ring.300_events_uploaded_in_batches
+[PASS] ring.retains_only_latest_256
+[PASS] ring.seq_contiguous_and_latest_events_intact
+[PASS] ring.since_last_returns_empty
+[PASS] ring.since_incremental_returns_only_newer_events
+[PASS] ring.since_before_oldest_returns_all_retained_with_gap_visible
+[PASS] ring.over_64_events_per_sync_400
+[PASS] ring.rejected_batch_not_appended
+[PASS] concurrency.setup_4_players
+[PASS] concurrency.80_parallel_sync_all_200
+[PASS] concurrency.event_seqs_unique_contiguous_no_lost_update
+[PASS] concurrency.all_four_threads_events_present
+[PASS] concurrency.final_state_matches_each_thread_last_sync
+[PASS] concurrency.room_closed
+
+== 9. 默认启动参数（0.0.0.0 / 30s / 90s）与无 --html 兜底页 ==
+[PASS] default_server.ready
+[PASS] default_server.binds_0_0_0_0_and_prints_lan_ip_and_urls
+[PASS] default_server.prints_default_cleanup_30s_idle_90s
+[PASS] default_server.fallback_html_without_html_arg
+[PASS] default_server.health_ok
+
+== 10. 服务器启动输出摘录 ==
+--- 自测实例（127.0.0.1，--html 指定夹具）---
+==============================================================
+  断层行动 2.4 Beta 1 · 局域网联机服务器
+==============================================================
+监听地址 : 127.0.0.1:40348
+本机局域网 IP: （当前仅监听回环地址，局域网其它设备不可见）
+访问地址 :
+  http://127.0.0.1:40348/
+HTML     : D:\AndroidProjects\_v25\beta1\lan_selftest_fixture.53316.tmp.html
+空闲清理 : 每 0.25s 扫描一次；非房主 2.5s 无同步将被移出房间
+接口     : GET /api/health · GET /api/rooms · POST /api/room/{create,join,sync,action,leave}
+按 Ctrl+C 停止服务
+==============================================================
+--- 默认参数实例（0.0.0.0，无 --html）---
+==============================================================
+  断层行动 2.4 Beta 1 · 局域网联机服务器
+==============================================================
+监听地址 : 0.0.0.0:57696
+本机局域网 IP: 192.168.1.216
+访问地址（同一 Wi-Fi 下，浏览器打开）:
+  http://192.168.1.216:57696/
+本机自测 : http://127.0.0.1:57696/
+HTML     : （未指定 --html，使用内置提示页）
+空闲清理 : 每 30s 扫描一次；非房主 90s 无同步将被移出房间
+接口     : GET /api/health · GET /api/rooms · POST /api/room/{create,join,sync,action,leave}
+按 Ctrl+C 停止服务
+==============================================================
+
+============================================================
+结果: 199 PASS / 0 FAIL / 共 199 项
+日志: D:\AndroidProjects\_v25\beta1\lan_selftest.log
+============================================================

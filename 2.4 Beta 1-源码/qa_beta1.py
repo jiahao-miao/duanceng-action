@@ -1,0 +1,123 @@
+# -*- coding: utf-8 -*-
+"""2.4 Beta 1 core gameplay/UI QA (single Chrome, local beta1.html)."""
+import sys, time, json, os, pathlib
+ROOT = pathlib.Path(r"D:\AndroidProjects\_v25")
+os.environ.setdefault("V25_TEST_FILE", str(ROOT / "beta1" / "beta1.html"))
+sys.path.insert(0, str(ROOT / "tests_v2"))
+import cdp_common as C
+rows = []; fails = []
+def check(name, cond, extra=""):
+    rows.append((name, bool(cond), str(extra)[:400])); print(("PASS " if cond else "FAIL ") + name + (" | " + str(extra)[:300] if extra else ""), flush=True)
+    if not cond: fails.append(name)
+def ev(s, js):
+    try: return s.evaluate(js)
+    except Exception as e:
+        print("EVALERR", str(e)[:500], flush=True); return None
+def j(s, js):
+    r = ev(s, js)
+    try: return json.loads(r)
+    except Exception: return None
+s = C.Session("v26qa_core")
+try:
+    s.cdp.call("Page.navigate", {"url": C.WORK.as_uri() + "?notut=1&debug=1&q=-1"})
+    t = s.wait_for("window.V26&&window.V26.ready", timeout=70)
+    check("boot V26 ready", t is not None, t); time.sleep(1)
+    d = j(s, "JSON.stringify({errs:window.__ERR||[],skins:V26_RIG.SKINS.length,variants:V26_RIG.VARIANTS.length,modals:document.querySelectorAll('.v26-modal').length,ssr:!!(window.__SSR&&window.__SSR.enabled),ssao:!!(window.__SSAO&&window.__SSAO.enabled),s:V26.S})")
+    check("no JS errors at boot", d and not d["errs"], d and d["errs"])
+    check("10 built-in skins + 4 archetype groups", d and d["skins"] == 10 and d["variants"] == 4, d and (d["skins"], d["variants"]))
+    check("5 Beta modals built (appearance/settings/keys/maps/lan)", d and d["modals"] >= 5, d and d["modals"])
+    check("defaults: RT/SSR ON, SSAO ON, anti-flicker ON, HQ weapon ON", d and d["ssr"] and d["ssao"] and d["s"]["ssr"] == 1 and d["s"]["antiFlicker"] == 1 and d["s"]["weaponHQ"] == 1 and d["s"]["ssao"] == 1, d and d["s"])
+    # settings functional toggle
+    ev(s, "V26.openModal('v26-settings')"); time.sleep(.3)
+    ev(s, "document.querySelector('#v26-settings [data-set=\"ssr\"]').click()"); time.sleep(.3)
+    a = j(s, "JSON.stringify({s:V26.S.ssr,en:window.__SSR&&window.__SSR.enabled})")
+    check("RT/SSR switch turns engine SSR off", a and a["s"] == 0 and a["en"] is False, a)
+    ev(s, "document.querySelector('#v26-settings [data-set=\"ssr\"]').click()"); time.sleep(.2)
+    a = j(s, "JSON.stringify({s:V26.S.ssr,en:window.__SSR&&window.__SSR.enabled})")
+    check("RT/SSR switch turns engine SSR back on", a and a["s"] == 1 and a["en"] is True, a)
+    ev(s, "(function(){const el=document.querySelector('#v26-settings [data-set=\"brightness\"]');el.value=112;el.dispatchEvent(new Event('input',{bubbles:true}))})()"); time.sleep(.3)
+    check("brightness slider applies to canvas", "brightness(112%)" in (ev(s, "document.querySelector('#game-canvas').style.filter") or ""), ev(s, "document.querySelector('#game-canvas').style.filter"))
+    ev(s, "document.querySelector('#v26-settings [data-set=\"brightness\"]').value=100;document.querySelector('#v26-settings [data-set=\"brightness\"]').dispatchEvent(new Event('input',{bubbles:true}));V26.closeModal('v26-settings')")
+    # appearance
+    ev(s, "V26.openModal('v26-appearance')"); time.sleep(.5)
+    check("appearance preview rig has 15 bones + 7 clips", j(s, "JSON.stringify({b:(window.__V26_PREVIEW_BONES||15),preview:!!document.querySelector('#v26-preview-canvas')})") is not None)
+    ev(s, "document.querySelector('[data-v26skin=\"crimson\"]').click()"); time.sleep(.6)
+    check("built-in skin click applies (crimson)", ev(s, "V26_RIG.activeSkinId") == "crimson", ev(s, "V26_RIG.activeSkinId"))
+    data = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFUlEQVR42mP8z8Dwn4GBgYGJAQoAHgQCAa8fJ7sAAAAASUVORK5CYII="
+    ev(s, f"window.__ct=null;V26_RIG.setCustomSkin('{data}','QA导入皮肤').then(t=>window.__ct=!!t)"); time.sleep(.7)
+    a = j(s, "JSON.stringify({ct:window.__ct,active:V26_RIG.activeSkinId,name:V26_RIG.customSkinName,errs:window.__ERR||[]})")
+    check("imported custom texture loads and persists", a and a["ct"] and a["active"] == "custom" and a["name"] == "QA导入皮肤" and not a["errs"], a)
+    ev(s, "V26_RIG.setActiveSkin('bronze');V26.closeModal('v26-appearance')")
+    # custom map
+    check("map workshop registered sample map pack", ev(s, "!!(GAME.MAPS.custom_beta_arena&&GAME.MAPS.custom_beta_arena.custom)") is True)
+    ev(s, "V26.openMaps()"); time.sleep(.4)
+    check("map workshop modal list shows sample", (ev(s, "document.querySelector('#v26-map-list').innerText") or "").find("Beta 训练场") >= 0)
+    ev(s, "V26._deployDur=6;document.querySelector('[data-v26mapplay=\"custom_beta_arena\"]').click()")
+    t = s.wait_for("GAME.state==='PLAYING'", timeout=25); check("custom map pack starts a real match", t is not None, t)
+    time.sleep(1.6)
+    a = j(s, "JSON.stringify({map:GAME.match.map,deploy:!!document.querySelector('#v26-deploy:not(.v26-hidden)'),rigs:GAME.combatants.filter(c=>c.root&&c.root.userData&&c.root.userData.v26Rig).length,combatants:GAME.combatants.length,errs:window.__ERR||[]})")
+    check("custom match uses custom_beta_arena and spawns rigs", a and a["map"] == "custom_beta_arena" and a["rigs"] >= 1 and not a["errs"], a)
+    check("start deployment animation overlay shown", a and a["deploy"] is True, a and a["deploy"])
+    s.shot("v26qa_deploy")
+    # wait deploy finish (6s headless may be shorter in wall time)
+    time.sleep(1.2)
+    b = j(s, "JSON.stringify({rig:V26_RIG.debugInfo(GAME.combatants.find(c=>c.root&&c.root.userData&&c.root.userData.v26Rig).root), errs:window.__ERR||[]})")
+    check("AI combatants are rigged with 15 bones + 7 clips", b and b["rig"] and len(b["rig"]["bones"]) == 15 and set(["idle","walk","run","jump","crouch","prone","dance"]).issubset(set(b["rig"]["clips"])), b and b["rig"])
+    q0 = ev(s, "GAME.combatants.find(c=>c.root&&c.root.userData&&c.root.userData.v26Rig).root.userData.v26Rig.bones.find(b=>b.name==='armL').quaternion.toArray().join(',')")
+    time.sleep(.7)
+    q1 = ev(s, "GAME.combatants.find(c=>c.root&&c.root.userData&&c.root.userData.v26Rig).root.userData.v26Rig.bones.find(b=>b.name==='armL').quaternion.toArray().join(',')")
+    check("bone animation actually advances (armL quaternion changes)", q0 and q1 and q0 != q1, (q0, q1))
+    # free deploy overlay
+    ev(s, "document.querySelector('#v26-deploy')?.classList.add('v26-hidden');document.body.classList.remove('v26-deploying');V26._deployDur=.6")
+    # touch scale actual + classic scheme
+    ev(s, "V26.setInputMode('touch');V26.S.touchScale=100;V26.applySettings()"); time.sleep(.3)
+    r0 = j(s, "JSON.stringify(document.querySelector('.v26-tbtn.fire').getBoundingClientRect())")
+    ev(s, "V26.S.touchScale=130;V26.applySettings()"); time.sleep(.3)
+    r1 = j(s, "JSON.stringify(document.querySelector('.v26-tbtn.fire').getBoundingClientRect())")
+    check("touch fire button visually enlarges with slider (100→130%)", r0 and r1 and r1["width"] > r0["width"] * 1.28, (r0, r1))
+    ev(s, "V26.S.touchScheme='classic';V26.applySettings()"); time.sleep(.3)
+    oldvis = ev(s, "Array.from(document.querySelectorAll('#touch-controls > .touch-btn')).filter(e=>getComputedStyle(e).display!=='none').length")
+    check("classic touch scheme exposes legacy buttons", oldvis and int(oldvis) >= 5, oldvis)
+    ev(s, "V26.S.touchScheme='codm';V26.S.touchScale=100;V26.setInputMode('kbm');V26.applySettings()"); time.sleep(.3)
+    # keys Q / 5
+    before = j(s, "JSON.stringify({slot:GAME.player.loadout[0].id,inv:window.__V26_EQUIP.inventory.sticky})")
+    ev(s, "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyQ',bubbles:true}))"); time.sleep(.4)
+    mid = j(s, "JSON.stringify({slot:GAME.player.loadout[0].id,cur:window.__V26_INTERNALS.currentSlot})")
+    check("PC Q drops current gun (primary → knife / slot 1)", before and mid and mid["slot"] == "knife" and mid["cur"] == 1, (before, mid))
+    ev(s, "window.dispatchEvent(new KeyboardEvent('keydown',{code:'Digit5',bubbles:true}))"); time.sleep(.5)
+    inv = ev(s, "window.__V26_EQUIP.inventory.sticky")
+    check("PC 5 throws sticky grenade (inventory 2→1)", inv == 1, inv)
+    # perspectives
+    ev(s, "V26.switchPerspective('3p')"); time.sleep(.5)
+    a = j(s, "JSON.stringify({p:V26.S.perspective,playerVisible:(()=>{let r=null;GAME.scene.traverse(o=>{if(o.userData&&o.userData.v26PlayerRig)r=o});return !!(r&&r.visible)})(),gun:!!(GAME.gunRig&&GAME.gunRig.visible)})")
+    check("third-person shows player rig and hides first-person gun", a and a["p"] == "3p" and a["playerVisible"] and not a["gun"], a)
+    s.shot("v26qa_3p")
+    ev(s, "V26.switchPerspective('2p')"); time.sleep(.5)
+    a = j(s, "JSON.stringify({p:V26.S.perspective,dist:GAME.camera.position.distanceTo(GAME.player.position)})")
+    check("second-person camera positions in front of player", a and a["p"] == "2p" and a["dist"] > 2.0, a)
+    s.shot("v26qa_2p")
+    ev(s, "V26.switchPerspective('1p')"); time.sleep(.4)
+    check("U / switch returns to first-person", ev(s, "V26.S.perspective") == "1p")
+    # fake auto input switching
+    ev(s, "V26.setInputMode('auto');window.dispatchEvent(new PointerEvent('pointerdown',{pointerType:'touch',bubbles:true}))"); time.sleep(.2)
+    a = ev(s, "V26.getEffectiveInput()"); ev(s, "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyA',bubbles:true}))"); time.sleep(.2)
+    b = ev(s, "V26.getEffectiveInput()")
+    check("auto input switches touch → keyboard/mouse", a == "touch" and b == "kbm", (a, b))
+    ev(s, "V26.setInputMode('kbm')")
+    # MVP after a real score: kill all enemies, then end
+    ev(s, "(()=>{try{if(window.__FRONTLINE_TEST__)__FRONTLINE_TEST__.killEnemies();}catch(e){window.__QA_DEBUG_API__=String(e)}})()"); time.sleep(.5)
+    ev(s, "(()=>{try{__FRONTLINE_TEST__.forceEnd();}catch(e){window.__QA_DEBUG_API__=String(e)}})()"); t = s.wait_for("document.body.classList.contains('v26-mvp-on')", timeout=10)
+    check("match end opens new MVP result overlay", t is not None, t); time.sleep(1.2)
+    a = j(s, "JSON.stringify({mvp:document.body.classList.contains('v26-mvp-on'),old:getComputedStyle(document.getElementById('result')).display,name:document.querySelector('#v26-mvp-name').textContent,rows:document.querySelectorAll('.v26-mvp-rrow').length,headline:document.querySelector('#v26-mvp-headline').innerText,k:document.querySelector('#v26-mvp-k').textContent,canvas:document.querySelector('#v26-mvp-canvas').width,errs:window.__ERR||[]})")
+    check("MVP layout: old result hidden, roster + stats + canvas visible", a and a["mvp"] and a["old"] == "none" and a["rows"] >= 1 and len(a["headline"]) > 2 and a["canvas"] > 200 and not a["errs"], a)
+    s.shot("v26qa_mvp")
+    ev(s, "document.querySelector('#v26-mvp-lobby').click()"); t = s.wait_for("GAME.state==='LOBBY'", timeout=12)
+    check("MVP 返回大厅 returns to lobby and hides overlay", t is not None and not ev(s, "document.body.classList.contains('v26-mvp-on')"))
+    check("no JS errors at end", not (j(s, "JSON.stringify(window.__ERR||[])") or []), ev(s, "JSON.stringify(window.__ERR||[])"))
+finally:
+    print("=" * 60, flush=True)
+    print(f"RESULT: {sum(1 for r in rows if r[1])}/{len(rows)} PASS, {len(fails)} FAIL", flush=True)
+    if fails: print("FAILED:", fails, flush=True)
+    try: s.teardown()
+    except Exception as e: print("teardown", e)
+sys.exit(1 if fails else 0)

@@ -15,7 +15,7 @@
 - 不把微信/凭据外传；微信发消息只在用户明确要求时。
 
 ## 交付 / 构建
-- 版本名统一「2.3 正式版」「2.3 预览版 1 / 2 / 3」（v2.4 这个旧名不要再出现）。
+- 版本名：稳定版沿用「2.3 正式版」；2027-01-02 起用户明确开启新分支「**2.4 Beta 1**」（直接叫 Beta 1）。2.4 Beta 1 源码在 `_v25\beta1`（`beta1_inject.py` 以 2.3 最终 HTML 为基线，不覆盖旧成品）；主交付 `断层行动html 2.4 Beta 1.html`。
 - 正式版源码 `D:\AndroidProjects\_v25`：`build_main.py` 用 `blocks\*` 拼 `ui\src\main.jsx` → `node ui\build.mjs` → `inject_v25.py` → 复制 `v25final.html` 到项目根 `断层行动html 2.3正式版.html`。`_v25\ui\node_modules` 是指向 `_v24\ui\node_modules` 的 junction。
 - 预览版3 源码在 `D:\AndroidProjects\_v24`（保留不动）；旧 `inject_v24.py` 的基线 HTML 已归档，不要直接重跑。
 - 新增样式只作用在 `#v24-root` / `body.v24-on` / `.v24-dlg`，别改坏 v2.3 基线 HTML 的样式。
