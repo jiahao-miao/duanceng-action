@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1350" viewBox="0 0 1920 1350" role="img" aria-labelledby="svgTitle svgDesc">
+<title id="svgTitle">断层行动 2.4 Beta 2 · 技能落地架构图</title>
+<desc id="svgDesc">base_v25final 经 beta2_inject.py 锚点注入，追加样式层与各功能模块，挂到 GAME / THREE / WebGL 运行时上，形成玩家可见功能。</desc>
+<defs>
+  <radialGradient id="bg" cx="18%" cy="8%" r="105%"><stop offset="0" stop-color="#12263f"/><stop offset="0.45" stop-color="#0a1526"/><stop offset="1" stop-color="#050a13"/></radialGradient>
+  <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#35c8ff" stop-opacity="0.22"/><stop offset="1" stop-color="#35c8ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowLime" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d6ff64" stop-opacity="0.13"/><stop offset="1" stop-color="#d6ff64" stop-opacity="0"/></radialGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.105"/><stop offset="0.5" stop-color="#9fd8ff" stop-opacity="0.04"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.02"/></linearGradient>
+  <linearGradient id="glassStrong" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe6ff" stop-opacity="0.16"/><stop offset="1" stop-color="#4aa8ff" stop-opacity="0.05"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6ce7ff"/><stop offset="0.5" stop-color="#d6ff64"/><stop offset="1" stop-color="#ff9a8b"/></linearGradient>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fd8ff" fill-opacity="0.8"/></marker>
+  <marker id="arrDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fd8ff" fill-opacity="0.4"/></marker>
+</defs>
+<style>
+  text{font-family:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",system-ui,sans-serif;fill:#eaf4ff}
+  .mono{font-family:"Cascadia Mono","Consolas","SFMono-Regular",monospace}
+  .title{font-size:44px;font-weight:700;letter-spacing:.5px}
+  .sub{font-size:19px;fill:#9fb6d0}
+  .sec{font-size:20px;font-weight:700;letter-spacing:1.2px}
+  .h{font-size:25px;font-weight:700}
+  .tag{font-size:14px;fill:#9fb6d0}
+  .d{font-size:16px;fill:#c9d9ec}
+  .small{font-size:14px;fill:#8ea6c2}
+  .chip{font-size:15px;fill:#d7e9fb}
+  .pill{font-size:16px;font-weight:700}
+  .feat{font-size:16px;fill:#d7e5f4}
+</style>
+<rect width="1920" height="1350" fill="url(#bg)"/>
+<ellipse cx="340" cy="120" rx="620" ry="360" fill="url(#glowCyan)"/><ellipse cx="1560" cy="300" rx="560" ry="420" fill="url(#glowLime)"/>
+<g id="frame" opacity="0.5"><rect x="28" y="28" width="1864" height="1294" rx="34" fill="none" stroke="url(#edge)" stroke-opacity="0.35" stroke-width="1.2"/></g>
+<g id="header">
+<rect x="80" y="56" width="8" height="52" rx="4" fill="url(#edge)"/>
+<text x="108" y="86" class="title">断层行动 2.4 Beta 2 · 技能落地架构</text>
+<text x="108" y="120" class="sub">单文件注入管线 · base_v25final → beta2_inject.py → 功能模块 → GAME / THREE / WebGL → 玩家可见功能</text>
+<g id="badge"><rect x="1492" y="56" width="348" height="46" rx="23" fill="url(#glass)" stroke="#d6ff64" stroke-opacity=".45"/><circle cx="1518" cy="79" r="5" fill="#d6ff64"/><text x="1534" y="85" class="pill" fill="#d6ff64">2.4 BETA 2 · 单文件离线版</text></g>
+<text x="1840" y="124" class="small" text-anchor="end">架构快照 · 2027-01-02</text>
+</g>
+<g id="stage-source">
+<text x="80" y="172" class="sec" fill="#8fd8ff">① 基线与注入</text>
+<rect x="80" y="186" width="470" height="128" rx="18" fill="url(#glass)" stroke="#6ce7ff" stroke-opacity="0.26" stroke-width="1.4"/><rect x="80" y="202" width="4" height="96" rx="2" fill="#6ce7ff" opacity="0.85"/>
+<text x="106" y="226" class="h mono">base_v25final.html</text>
+<text x="106" y="254" class="tag">2.3 正式版基线 · 5.3 MB · 只读不改写</text>
+<rect x="106" y="270" width="120" height="28" rx="14" fill="#6ce7ff" fill-opacity=".09" stroke="#6ce7ff" stroke-opacity=".3"/><text x="166" y="289" class="chip" text-anchor="middle">GAME 引擎</text>
+<rect x="238" y="270" width="120" height="28" rx="14" fill="#6ce7ff" fill-opacity=".09" stroke="#6ce7ff" stroke-opacity=".3"/><text x="298" y="289" class="chip" text-anchor="middle">THREE · WebGL</text>
+<rect x="370" y="270" width="140" height="28" rx="14" fill="#6ce7ff" fill-opacity=".09" stroke="#6ce7ff" stroke-opacity=".3"/><text x="430" y="289" class="chip" text-anchor="middle">MAPS · WEAPONS</text>
+<line x1="552" y1="250" x2="640" y2="250" stroke="#8fd8ff" stroke-opacity=".75" stroke-width="2" marker-end="url(#arr)"/>
+<text x="596" y="236" class="small" text-anchor="middle">读取</text>
+<rect x="652" y="186" width="1188" height="128" rx="18" fill="url(#glass)" stroke="#d6ff64" stroke-opacity="0.26" stroke-width="1.4"/><rect x="652" y="202" width="4" height="96" rx="2" fill="#d6ff64" opacity="0.85"/>
+<text x="678" y="222" class="h"><tspan class="mono">beta2_inject.py</tspan> · 锚点校验 count == 1 → 注入 → <tspan class="mono">beta2.html</tspan></text>
+<text x="678" y="248" class="tag">8 组锚点补丁：createSoldier→V26_RIG · EQUIP 导出 · beforeRender 钩子 · __V26_INTERNALS · 触控延迟绑定 · SSAO/SSR Q≥2 · 自定义地图分支 · 弹匣回正 + 2× 枪械贴图</text>
+<rect x="678" y="262" width="201.39999999999998" height="30" rx="15" fill="#d6ff64" fill-opacity=".07" stroke="#d6ff64" stroke-opacity=".28"/><text x="691" y="282" class="chip">createSoldier→RIG</text>
+<rect x="889.4" y="262" width="150.39999999999998" height="30" rx="15" fill="#d6ff64" fill-opacity=".07" stroke="#d6ff64" stroke-opacity=".28"/><text x="902.4" y="282" class="chip">beforeRender</text>
+<rect x="1049.8" y="262" width="181.0" height="30" rx="15" fill="#d6ff64" fill-opacity=".07" stroke="#d6ff64" stroke-opacity=".28"/><text x="1062.8" y="282" class="chip">__V26_INTERNALS</text>
+<rect x="1240.8" y="262" width="150.39999999999998" height="30" rx="15" fill="#d6ff64" fill-opacity=".07" stroke="#d6ff64" stroke-opacity=".28"/><text x="1253.8" y="282" class="chip">SSAO/SSR Q≥2</text>
+<rect x="1401.1999999999998" y="262" width="160.6" height="30" rx="15" fill="#d6ff64" fill-opacity=".07" stroke="#d6ff64" stroke-opacity=".28"/><text x="1414.1999999999998" y="282" class="chip">cfg.custom 地图</text>
+<rect x="1571.7999999999997" y="262" width="68.8" height="30" rx="15" fill="#d6ff64" fill-opacity=".07" stroke="#d6ff64" stroke-opacity=".28"/><text x="1584.7999999999997" y="282" class="chip">弹匣回正</text>
+<rect x="1650.5999999999997" y="262" width="79.0" height="30" rx="15" fill="#d6ff64" fill-opacity=".07" stroke="#d6ff64" stroke-opacity=".28"/><text x="1663.5999999999997" y="282" class="chip">贴图 2×</text>
+<text x="1840" y="96" class="small" text-anchor="end" opacity="0">.</text>
+</g>
+<g id="stage-modules">
+<text x="80" y="374" class="sec" fill="#8fd8ff">② 追加模块</text>
+<text x="238" y="374" class="sub">beta2_inject.py 把样式拼进 &lt;style id="v26-beta2-css"&gt;，把 JS 拼成 11 个 &lt;script id="v26-beta-*"&gt;，插在 &lt;/body&gt;&lt;/html&gt; 之前</text>
+<g id="legend"><circle cx="1530" cy="368" r="6" fill="#6ce7ff"/><text x="1544" y="373" class="small">快照已存在</text><circle cx="1660" cy="368" r="6" fill="none" stroke="#8fd8ff" stroke-dasharray="3 3"/><text x="1674" y="373" class="small">清单预留槽位</text></g>
+<g id="col-0">
+<rect x="80" y="396" width="422" height="46" rx="14" fill="url(#glassStrong)" stroke="#6ce7ff" stroke-opacity=".28"/>
+<circle cx="104" cy="419" r="6" fill="#6ce7ff"/>
+<text x="120" y="426" class="h" font-size="21">角色表现 · 骨骼与外观</text>
+<g id="card-rig-js">
+<rect x="80" y="456" width="422" height="142" rx="18" fill="url(#glass)" stroke="#6ce7ff" stroke-opacity="0.26" stroke-width="1.4"/><rect x="80" y="472" width="4" height="110" rx="2" fill="#6ce7ff" opacity="0.85"/>
+<text x="106" y="492" class="h mono" font-size="23">rig.js</text>
+<circle cx="418" cy="485" r="5.5" fill="#6ce7ff" fill-opacity="0.95" stroke="#6ce7ff" stroke-opacity=".8"/>
+<text x="476" y="490" class="tag" text-anchor="end" fill="#6ce7ff">已接线</text>
+<text x="106" y="513" class="tag">V26_RIG · 骨骼与皮肤核心</text>
+<text x="106" y="539" class="d">15 骨骼 × 4 职业骨架组</text>
+<text x="106" y="563" class="d">步态 / 待机 / 跳跃 / 庆祝动作</text>
+<text x="106" y="587" class="d">皮肤材质 + 导入贴图 + 兔耳配件</text>
+</g>
+<g id="card-beta2_anim-js">
+<rect x="80" y="610" width="422" height="94" rx="18" fill="url(#glass)" stroke="#6ce7ff" stroke-opacity="0.5" stroke-width="1.4" stroke-dasharray="7 7"/><rect x="80" y="626" width="4" height="62" rx="2" fill="#6ce7ff" opacity="0.45"/>
+<text x="106" y="646" class="h mono" font-size="23">beta2_anim.js</text>
+<circle cx="418" cy="639" r="5.5" fill="#8ea6c2" fill-opacity="0.2" stroke="#8ea6c2" stroke-opacity=".8" stroke-dasharray="3 3"/>
+<text x="476" y="644" class="tag" text-anchor="end" fill="#8ea6c2">待注入</text>
+<text x="106" y="667" class="tag">动作自然化与真实动画包</text>
+<text x="106" y="693" class="d">动作衔接、移动混合与姿态过渡</text>
+</g>
+<g id="card-beta2_mc-js">
+<rect x="80" y="716" width="422" height="118" rx="18" fill="url(#glass)" stroke="#6ce7ff" stroke-opacity="0.5" stroke-width="1.4" stroke-dasharray="7 7"/><rect x="80" y="732" width="4" height="86" rx="2" fill="#6ce7ff" opacity="0.45"/>
+<text x="106" y="752" class="h mono" font-size="23">beta2_mc.js</text>
+<circle cx="418" cy="745" r="5.5" fill="#8ea6c2" fill-opacity="0.2" stroke="#8ea6c2" stroke-opacity=".8" stroke-dasharray="3 3"/>
+<text x="476" y="750" class="tag" text-anchor="end" fill="#8ea6c2">待注入</text>
+<text x="106" y="773" class="tag">Minecraft 皮肤与方块人</text>
+<text x="106" y="799" class="d">像素皮肤解析 → 方块干员</text>
+<text x="106" y="823" class="d">独立于写实骨架的外观线</text>
+</g>
+</g>
+<g id="col-1">
+<rect x="526" y="396" width="422" height="46" rx="14" fill="url(#glassStrong)" stroke="#d6ff64" stroke-opacity=".28"/>
+<circle cx="550" cy="419" r="6" fill="#d6ff64"/>
+<text x="566" y="426" class="h" font-size="21">主页与结算 · 玩家界面</text>
+<g id="card-beta2_home-js">
+<rect x="526" y="456" width="422" height="166" rx="18" fill="url(#glass)" stroke="#d6ff64" stroke-opacity="0.5" stroke-width="1.4" stroke-dasharray="7 7"/><rect x="526" y="472" width="4" height="134" rx="2" fill="#d6ff64" opacity="0.45"/>
+<text x="552" y="492" class="h mono" font-size="23">beta2_home.js</text>
+<circle cx="864" cy="485" r="5.5" fill="#8ea6c2" fill-opacity="0.2" stroke="#8ea6c2" stroke-opacity=".8" stroke-dasharray="3 3"/>
+<text x="922" y="490" class="tag" text-anchor="end" fill="#8ea6c2">待注入</text>
+<text x="552" y="513" class="tag">统一主页 · 资料 · 军械库</text>
+<text x="552" y="539" class="d">主页 / 资料改名 / 头像上传 / 头像框</text>
+<text x="552" y="563" class="d">金币单一账本 · 签到 · 商店扣款</text>
+<text x="552" y="587" class="d">每把武器独有 SVG 大图预览</text>
+<text x="552" y="611" class="d">配件 / 迷彩实时改图 · 主副武器出战</text>
+</g>
+<g id="card-beta2_mvp-js">
+<rect x="526" y="634" width="422" height="118" rx="18" fill="url(#glass)" stroke="#d6ff64" stroke-opacity="0.5" stroke-width="1.4" stroke-dasharray="7 7"/><rect x="526" y="650" width="4" height="86" rx="2" fill="#d6ff64" opacity="0.45"/>
+<text x="552" y="670" class="h mono" font-size="23">beta2_mvp.js</text>
+<circle cx="864" cy="663" r="5.5" fill="#8ea6c2" fill-opacity="0.2" stroke="#8ea6c2" stroke-opacity=".8" stroke-dasharray="3 3"/>
+<text x="922" y="668" class="tag" text-anchor="end" fill="#8ea6c2">待注入</text>
+<text x="552" y="691" class="tag">MVP 结算舞台与运镜</text>
+<text x="552" y="717" class="d">SBMan 风格动作 · 多机位 · 音乐播放/停止</text>
+<text x="552" y="741" class="d">6 名干员不重叠站位 · 旧结算隐藏</text>
+</g>
+<g id="card-ui-js">
+<rect x="526" y="764" width="422" height="118" rx="18" fill="url(#glass)" stroke="#d6ff64" stroke-opacity="0.26" stroke-width="1.4"/><rect x="526" y="780" width="4" height="86" rx="2" fill="#d6ff64" opacity="0.85"/>
+<text x="552" y="800" class="h mono" font-size="23">ui.js</text>
+<circle cx="864" cy="793" r="5.5" fill="#d6ff64" fill-opacity="0.95" stroke="#d6ff64" stroke-opacity=".8"/>
+<text x="922" y="798" class="tag" text-anchor="end" fill="#d6ff64">已接线</text>
+<text x="552" y="821" class="tag">V26 控制面 · Dock / 模态框 / 触控</text>
+<text x="552" y="847" class="d">Dock / 模态框 / 触控 / 设置 / 键位</text>
+<text x="552" y="871" class="d">外观工坊 · 部署动画 · 结算舞台基础</text>
+</g>
+</g>
+<g id="col-2">
+<rect x="972" y="396" width="422" height="46" rx="14" fill="url(#glassStrong)" stroke="#b39dff" stroke-opacity=".28"/>
+<circle cx="996" cy="419" r="6" fill="#b39dff"/>
+<text x="1012" y="426" class="h" font-size="21">世界与联机 · 地图 / 网络</text>
+<g id="card-maps-js">
+<rect x="972" y="456" width="422" height="94" rx="18" fill="url(#glass)" stroke="#b39dff" stroke-opacity="0.26" stroke-width="1.4"/><rect x="972" y="472" width="4" height="62" rx="2" fill="#b39dff" opacity="0.85"/>
+<text x="998" y="492" class="h mono" font-size="23">maps.js</text>
+<circle cx="1310" cy="485" r="5.5" fill="#b39dff" fill-opacity="0.95" stroke="#b39dff" stroke-opacity=".8"/>
+<text x="1368" y="490" class="tag" text-anchor="end" fill="#b39dff">已接线</text>
+<text x="998" y="513" class="tag">内置地图与自定义地图数据</text>
+<text x="998" y="539" class="d">MAPS 数据模型 · 自定义地图包入口</text>
+</g>
+<g id="card-beta2_maps-js">
+<rect x="972" y="562" width="422" height="118" rx="18" fill="url(#glass)" stroke="#b39dff" stroke-opacity="0.5" stroke-width="1.4" stroke-dasharray="7 7"/><rect x="972" y="578" width="4" height="86" rx="2" fill="#b39dff" opacity="0.45"/>
+<text x="998" y="598" class="h mono" font-size="23">beta2_maps.js</text>
+<circle cx="1310" cy="591" r="5.5" fill="#8ea6c2" fill-opacity="0.2" stroke="#8ea6c2" stroke-opacity=".8" stroke-dasharray="3 3"/>
+<text x="1368" y="596" class="tag" text-anchor="end" fill="#8ea6c2">待注入</text>
+<text x="998" y="619" class="tag">图形地图编辑器与外部模型</text>
+<text x="998" y="645" class="d">可视化编辑障碍 / 出生点 / 据点</text>
+<text x="998" y="669" class="d">OBJ / GLB 导入 → 场景网格</text>
+</g>
+<g id="card-lan-js">
+<rect x="972" y="692" width="422" height="94" rx="18" fill="url(#glass)" stroke="#b39dff" stroke-opacity="0.26" stroke-width="1.4"/><rect x="972" y="708" width="4" height="62" rx="2" fill="#b39dff" opacity="0.85"/>
+<text x="998" y="728" class="h mono" font-size="23">lan.js</text>
+<circle cx="1310" cy="721" r="5.5" fill="#b39dff" fill-opacity="0.95" stroke="#b39dff" stroke-opacity=".8"/>
+<text x="1368" y="726" class="tag" text-anchor="end" fill="#b39dff">已接线</text>
+<text x="998" y="749" class="tag">联机基础库 · 房间 / 信令 / 同步</text>
+<text x="998" y="775" class="d">房间 / 信令 / 状态同步基础能力</text>
+</g>
+<g id="card-beta2_lan-js">
+<rect x="972" y="798" width="422" height="118" rx="18" fill="url(#glass)" stroke="#b39dff" stroke-opacity="0.5" stroke-width="1.4" stroke-dasharray="7 7"/><rect x="972" y="814" width="4" height="86" rx="2" fill="#b39dff" opacity="0.45"/>
+<text x="998" y="834" class="h mono" font-size="23">beta2_lan.js</text>
+<circle cx="1310" cy="827" r="5.5" fill="#8ea6c2" fill-opacity="0.2" stroke="#8ea6c2" stroke-opacity=".8" stroke-dasharray="3 3"/>
+<text x="1368" y="832" class="tag" text-anchor="end" fill="#8ea6c2">待注入</text>
+<text x="998" y="855" class="tag">纯单文件混合联机</text>
+<text x="998" y="881" class="d">BroadcastChannel：同源多标签页</text>
+<text x="998" y="905" class="d">WebRTC：跨设备信令与回退</text>
+</g>
+</g>
+<g id="col-3">
+<rect x="1418" y="396" width="422" height="46" rx="14" fill="url(#glassStrong)" stroke="#ff9a8b" stroke-opacity=".28"/>
+<circle cx="1442" cy="419" r="6" fill="#ff9a8b"/>
+<text x="1458" y="426" class="h" font-size="21">规则修复 · 玩法与表现</text>
+<g id="card-beta2_extra-js">
+<rect x="1418" y="456" width="422" height="142" rx="18" fill="url(#glass)" stroke="#ff9a8b" stroke-opacity="0.26" stroke-width="1.4"/><rect x="1418" y="472" width="4" height="110" rx="2" fill="#ff9a8b" opacity="0.85"/>
+<text x="1444" y="492" class="h mono" font-size="23">beta2_extra.js</text>
+<circle cx="1756" cy="485" r="5.5" fill="#ff9a8b" fill-opacity="0.95" stroke="#ff9a8b" stroke-opacity=".8"/>
+<text x="1814" y="490" class="tag" text-anchor="end" fill="#ff9a8b">已接线</text>
+<text x="1444" y="513" class="tag">规则与玩法修复槽位</text>
+<text x="1444" y="539" class="d">2P 移除 · 动能机甲 · M3 枪模</text>
+<text x="1444" y="563" class="d">AI 难度 · 跳台 · 滚木 ×10</text>
+<text x="1444" y="587" class="d">真实进度 / 数值口径修正</text>
+</g>
+<g id="card-CSS 样式层">
+<rect x="1418" y="610" width="422" height="142" rx="18" fill="url(#glass)" stroke="#ff9a8b" stroke-opacity="0.26" stroke-width="1.4"/><rect x="1418" y="626" width="4" height="110" rx="2" fill="#ff9a8b" opacity="0.85"/>
+<text x="1444" y="646" class="h mono" font-size="23">CSS 样式层</text>
+<circle cx="1756" cy="639" r="5.5" fill="#ff9a8b" fill-opacity="0.95" stroke="#ff9a8b" stroke-opacity=".8"/>
+<text x="1814" y="644" class="tag" text-anchor="end" fill="#ff9a8b">已接线</text>
+<text x="1444" y="667" class="tag">8 个样式文件拼成一层</text>
+<text x="1444" y="693" class="d">beta1.css → ui_overrides.css</text>
+<text x="1444" y="717" class="d">beta2_home / mc / mvp / lan / maps / extra</text>
+<text x="1444" y="741" class="d">单 &lt;style&gt; 注入，不覆盖基线原件</text>
+</g>
+</g>
+<path d="M291 838 L291 934" stroke="#8fd8ff" stroke-opacity=".28" stroke-width="1.6" fill="none"/>
+<circle cx="291" cy="838" r="3.5" fill="#8fd8ff" fill-opacity=".6"/>
+<path d="M737 886 L737 934" stroke="#8fd8ff" stroke-opacity=".28" stroke-width="1.6" fill="none"/>
+<circle cx="737" cy="886" r="3.5" fill="#8fd8ff" fill-opacity=".6"/>
+<path d="M1183 920 L1183 934" stroke="#8fd8ff" stroke-opacity=".28" stroke-width="1.6" fill="none"/>
+<circle cx="1183" cy="920" r="3.5" fill="#8fd8ff" fill-opacity=".6"/>
+<path d="M1629 756 L1629 934" stroke="#8fd8ff" stroke-opacity=".28" stroke-width="1.6" fill="none"/>
+<circle cx="1629" cy="756" r="3.5" fill="#8fd8ff" fill-opacity=".6"/>
+</g>
+<g id="stage-runtime">
+<rect x="80" y="940" width="1760" height="124" rx="18" fill="url(#glass)" stroke="#d6ff64" stroke-opacity="0.26" stroke-width="1.4"/><rect x="80" y="956" width="4" height="92" rx="2" fill="#d6ff64" opacity="0.85"/>
+<text x="106" y="972" class="sec" fill="#d6ff64">③ 运行时接线</text>
+<text x="270" y="972" class="small">所有模块共享同一个全局游戏实例；引擎不重写，只在钩子上叠加能力</text>
+<rect x="106" y="990" width="250" height="56" rx="14" fill="#0b1a2c" fill-opacity=".72" stroke="#6ce7ff" stroke-opacity=".4"/><text x="122" y="1015" class="chip mono" fill="#6ce7ff" font-size="16">window.V26</text><text x="122" y="1035" class="small">UI 控制面 / 设置</text>
+<text x="364" y="1024" class="small" fill="#8fd8ff">⇄</text>
+<rect x="374" y="990" width="240" height="56" rx="14" fill="#0b1a2c" fill-opacity=".72" stroke="#6ce7ff" stroke-opacity=".4"/><text x="390" y="1015" class="chip mono" fill="#6ce7ff" font-size="16">V26_RIG</text><text x="390" y="1035" class="small">骨骼 / 皮肤 / 舞步</text>
+<text x="622" y="1024" class="small" fill="#8fd8ff">⇄</text>
+<rect x="632" y="990" width="450" height="56" rx="14" fill="#0b1a2c" fill-opacity=".72" stroke="#d6ff64" stroke-opacity=".4"/><text x="648" y="1015" class="chip mono" fill="#d6ff64" font-size="16">__V26_INTERNALS</text><text x="648" y="1035" class="small">state · player · camera · startMatch</text>
+<text x="1090" y="1024" class="small" fill="#8fd8ff">⇄</text>
+<rect x="1100" y="990" width="330" height="56" rx="14" fill="#0b1a2c" fill-opacity=".72" stroke="#d6ff64" stroke-opacity=".4"/><text x="1116" y="1015" class="chip mono" fill="#d6ff64" font-size="16">V26.beforeRender(dt,state)</text><text x="1116" y="1035" class="small">每帧钩子</text>
+<text x="1438" y="1024" class="small" fill="#8fd8ff">⇄</text>
+<rect x="1448" y="990" width="360" height="56" rx="14" fill="#0b1a2c" fill-opacity=".72" stroke="#ff9a8b" stroke-opacity=".4"/><text x="1464" y="1015" class="chip mono" fill="#ff9a8b" font-size="16">GAME · THREE · WebGLRenderer</text><text x="1464" y="1035" class="small">渲染 / 物理 / 对局状态</text>
+<line x1="291" y1="1070" x2="291" y2="1110" stroke="#8fd8ff" stroke-opacity=".55" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="737" y1="1070" x2="737" y2="1110" stroke="#8fd8ff" stroke-opacity=".55" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="1183" y1="1070" x2="1183" y2="1110" stroke="#8fd8ff" stroke-opacity=".55" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="1629" y1="1070" x2="1629" y2="1110" stroke="#8fd8ff" stroke-opacity=".55" stroke-width="2" marker-end="url(#arr)"/>
+</g>
+<g id="stage-features">
+<text x="80" y="1104" class="sec" fill="#8fd8ff">④ 玩家可见功能 · 验收对照</text>
+<text x="376" y="1104" class="small">每项 PASS / FAIL 及证据见 beta2_qa2_report.md；虚线模块未交付时对应功能记为「无法测」</text>
+<rect x="80" y="1120" width="422" height="168" rx="18" fill="url(#glassStrong)" stroke="#6ce7ff" stroke-opacity=".3"/>
+<rect x="98" y="1138" width="6" height="20" rx="3" fill="#6ce7ff"/>
+<text x="114" y="1155" class="h" font-size="19" fill="#6ce7ff">角色表现</text>
+<circle cx="107" cy="1181" r="3.5" fill="#6ce7ff" fill-opacity=".85"/>
+<text x="120" y="1186" class="feat">干员外观：职业骨架 / 皮肤 / 兔耳配件</text>
+<circle cx="107" cy="1207" r="3.5" fill="#6ce7ff" fill-opacity=".85"/>
+<text x="120" y="1212" class="feat">导入照片 → 识别裁剪 → 可用干员</text>
+<circle cx="107" cy="1233" r="3.5" fill="#6ce7ff" fill-opacity=".85"/>
+<text x="120" y="1238" class="feat">Minecraft 方块人皮肤</text>
+<rect x="526" y="1120" width="422" height="168" rx="18" fill="url(#glassStrong)" stroke="#d6ff64" stroke-opacity=".3"/>
+<rect x="544" y="1138" width="6" height="20" rx="3" fill="#d6ff64"/>
+<text x="560" y="1155" class="h" font-size="19" fill="#d6ff64">主页与结算</text>
+<circle cx="553" cy="1181" r="3.5" fill="#d6ff64" fill-opacity=".85"/>
+<text x="566" y="1186" class="feat">主页 / 资料改名 / 头像 / 头像框</text>
+<circle cx="553" cy="1207" r="3.5" fill="#d6ff64" fill-opacity=".85"/>
+<text x="566" y="1212" class="feat">金币唯一 · 签到圆角 · 商店扣款不震动</text>
+<circle cx="553" cy="1233" r="3.5" fill="#d6ff64" fill-opacity=".85"/>
+<text x="566" y="1238" class="feat">军械库：独占大图 + 配件/迷彩实时 + 主副武器</text>
+<circle cx="553" cy="1259" r="3.5" fill="#d6ff64" fill-opacity=".85"/>
+<text x="566" y="1264" class="feat">MVP：旧结算隐藏 · 6 干员 · 多机位 · 音乐</text>
+<rect x="972" y="1120" width="422" height="168" rx="18" fill="url(#glassStrong)" stroke="#b39dff" stroke-opacity=".3"/>
+<rect x="990" y="1138" width="6" height="20" rx="3" fill="#b39dff"/>
+<text x="1006" y="1155" class="h" font-size="19" fill="#b39dff">世界与联机</text>
+<circle cx="999" cy="1181" r="3.5" fill="#b39dff" fill-opacity=".85"/>
+<text x="1012" y="1186" class="feat">内置 + 自定义地图（cfg.custom）</text>
+<circle cx="999" cy="1207" r="3.5" fill="#b39dff" fill-opacity=".85"/>
+<text x="1012" y="1212" class="feat">地图编辑器 / OBJ / GLB 导入</text>
+<circle cx="999" cy="1233" r="3.5" fill="#b39dff" fill-opacity=".85"/>
+<text x="1012" y="1238" class="feat">BroadcastChannel / WebRTC 联机</text>
+<rect x="1418" y="1120" width="422" height="168" rx="18" fill="url(#glassStrong)" stroke="#ff9a8b" stroke-opacity=".3"/>
+<rect x="1436" y="1138" width="6" height="20" rx="3" fill="#ff9a8b"/>
+<text x="1452" y="1155" class="h" font-size="19" fill="#ff9a8b">规则修复</text>
+<circle cx="1445" cy="1181" r="3.5" fill="#ff9a8b" fill-opacity=".85"/>
+<text x="1458" y="1186" class="feat">2P 移除 · 动能机甲 · M3 枪模</text>
+<circle cx="1445" cy="1207" r="3.5" fill="#ff9a8b" fill-opacity=".85"/>
+<text x="1458" y="1212" class="feat">AI 难度 · 跳台 · 滚木 ×10</text>
+<circle cx="1445" cy="1233" r="3.5" fill="#ff9a8b" fill-opacity=".85"/>
+<text x="1458" y="1238" class="feat">真实进度与结算数据口径</text>
+</g>
+<g id="footer">
+<line x1="80" y1="1312" x2="1840" y2="1312" stroke="#8fd8ff" stroke-opacity=".18"/>
+<text x="80" y="1338" class="small">依据：beta2/beta2_inject.py 模块清单 · 运行产物 beta2.html · 脚本 _test_qa/scripts/build_arch_svg.py · 证据目录 _test_qa/</text>
+<text x="1840" y="1338" class="small" text-anchor="end">可编辑 SVG · 文本未转曲 · 生成于 2027-01-02 21:56:14</text>
+</g>
+</svg>

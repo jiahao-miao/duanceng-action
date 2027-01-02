@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>断层行动 · 版本进化报告 v2.2</title>
+<title>断层行动 · 版本进化报告 2.4 Beta 2</title>
 <style>
 :root{--lime:#d6ff64;--orange:#f5a623;--bg:#0a0d12;--panel:#10151d;--line:rgba(255,255,255,.09);--text:#e8eef6;--muted:#8b96a6;}
 *{box-sizing:border-box;}
@@ -32,7 +32,7 @@ footer{margin-top:66px;padding-top:22px;border-top:1px solid var(--line);color:v
 </style></head><body>
 <header><div class="wrap">
 <div class="eyebrow">CHANGELOG · 断层行动 × 金色时刻</div>
-<h1>版本进化报告 <em>v2.2</em></h1>
+<h1>版本进化报告 <em>2.4 Beta 2</em></h1>
 <p class="sub">v2.2 是「修复 + 提亮 + 性能 + 合成一个通用包」。修了扩展模式点不动的 bug，画面不再像阴天，卡顿用自适应分辨率兜底，
 从此只有一个 APK 通吃 Android 10–14+。</p>
 <div class="stats">
@@ -43,6 +43,15 @@ footer{margin-top:66px;padding-top:22px;border-top:1px solid var(--line);color:v
 <div class="stat"><b>9.2</b><span>APK MB · v2.2</span></div>
 </div></div></header>
 <div class="wrap">
+
+<h2>v2.2 → 2.4 Beta 2 新进化<small>2026-12 — 2027-01-02</small></h2>
+<table>
+<tr><th>版本</th><th>关键变化</th></tr>
+<tr><td><b>2.3 正式版</b></td><td>React/CODM 干员大厅、CS 风搜索与摧毁、5 张地图加密与高台、商店中心、新版教学；第二轮真浏览器复审修复结算/键盘/成就 toast/SND/UI；发布片“证据板版 v4”。</td></tr>
+<tr><td><b>2.4 Beta 1</b></td><td>15 根骨骼 AI 干员/僵尸 + 4 职业组 7 段动画；兔子耳朵 MVP 群舞；10 套仿古×新潮皮肤 + 图片导入；第一/第三/第二人称；弹匣回正与 512 枪械贴图；E/Q/5-9 键位与改键；CODM 触控与真实按钮缩放；RT-SSR/RT-AO + FSR 风格超分；网格 866→311、draw calls −23%~−28%；LAN Python 服务端 Beta；液态玻璃层与高级设置。</td></tr>
+<tr><td><b>2.4 Beta 2</b></td><td>按用户反馈：默认首页保持 <b>Beta1 原方案</b>，取消“代码砍50%/提速100%”硬指标；所有 Beta2 功能保留并改为按需/轻载：可选 Beta2 统一主页（资料头像/头像框、唯一金币、圆角签到、商店/武器精通/档案、14 把枪独立矢量预览与实时配件/迷彩）、Super Bunny Man 风格 6 干员群舞 MVP（多机位 + Steam 预告片音轨）、人物模型工坊（照片/角色图自动识别→自定义干员，非双模式）、图形化地图编辑器 + OBJ/GLB/GLTF 导入、纯单文件联机（BroadcastChannel + WebRTC 邀请码）、室内训练场/拍照模式、第二人称移除、动能机甲终极技能（护盾+60/生命+20/8秒机甲框架/22秒冷却）、滚木反弹 10 次、基础跳跃 7.0→8.4。重型模块不再强制启动渲染，保留全部功能。</td></tr>
+</table>
+<p class="note">详细实测、已知限制与未完成项见项目根 <b>2.4 Beta 2-交付与自检.md</b>、<b>2.4 Beta 2-玩家说明.md</b>；以下保留 v2.2 的原始进化记录。</p>
 
 <h2>v2.2 改了什么<small>WHAT CHANGED</small></h2>
 <table>
