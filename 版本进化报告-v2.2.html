@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>断层行动 · 版本进化报告 2.4 Beta 2</title>
+<title>断层行动 · 版本进化报告（v1.0 → 2.4 Beta 2）</title>
 <style>
 :root{--lime:#d6ff64;--orange:#f5a623;--bg:#0a0d12;--panel:#10151d;--line:rgba(255,255,255,.09);--text:#e8eef6;--muted:#8b96a6;}
 *{box-sizing:border-box;}
@@ -32,7 +32,7 @@ footer{margin-top:66px;padding-top:22px;border-top:1px solid var(--line);color:v
 </style></head><body>
 <header><div class="wrap">
 <div class="eyebrow">CHANGELOG · 断层行动 × 金色时刻</div>
-<h1>版本进化报告 <em>2.4 Beta 2</em></h1>
+<h1>版本进化报告 <em>历代全览</em></h1>
 <p class="sub">v2.2 是「修复 + 提亮 + 性能 + 合成一个通用包」。修了扩展模式点不动的 bug，画面不再像阴天，卡顿用自适应分辨率兜底，
 从此只有一个 APK 通吃 Android 10–14+。</p>
 <div class="stats">
@@ -44,14 +44,24 @@ footer{margin-top:66px;padding-top:22px;border-top:1px solid var(--line);color:v
 </div></div></header>
 <div class="wrap">
 
-<h2>v2.2 → 2.4 Beta 2 新进化<small>2026-12 — 2027-01-02</small></h2>
+<h2>历代版本总览<small>v1.0 → 2.4 Beta 2 · 2026-12-12 — 2027-01-02</small></h2>
 <table>
-<tr><th>版本</th><th>关键变化</th></tr>
-<tr><td><b>2.3 正式版</b></td><td>React/CODM 干员大厅、CS 风搜索与摧毁、5 张地图加密与高台、商店中心、新版教学；第二轮真浏览器复审修复结算/键盘/成就 toast/SND/UI；发布片“证据板版 v4”。</td></tr>
-<tr><td><b>2.4 Beta 1</b></td><td>15 根骨骼 AI 干员/僵尸 + 4 职业组 7 段动画；兔子耳朵 MVP 群舞；10 套仿古×新潮皮肤 + 图片导入；第一/第三/第二人称；弹匣回正与 512 枪械贴图；E/Q/5-9 键位与改键；CODM 触控与真实按钮缩放；RT-SSR/RT-AO + FSR 风格超分；网格 866→311、draw calls −23%~−28%；LAN Python 服务端 Beta；液态玻璃层与高级设置。</td></tr>
-<tr><td><b>2.4 Beta 2</b></td><td>按用户反馈：默认首页保持 <b>Beta1 原方案</b>，取消“代码砍50%/提速100%”硬指标；所有 Beta2 功能保留并改为按需/轻载：可选 Beta2 统一主页（资料头像/头像框、唯一金币、圆角签到、商店/武器精通/档案、14 把枪独立矢量预览与实时配件/迷彩）、Super Bunny Man 风格 6 干员群舞 MVP（多机位 + Steam 预告片音轨）、人物模型工坊（照片/角色图自动识别→自定义干员，非双模式）、图形化地图编辑器 + OBJ/GLB/GLTF 导入、纯单文件联机（BroadcastChannel + WebRTC 邀请码）、室内训练场/拍照模式、第二人称移除、动能机甲终极技能（护盾+60/生命+20/8秒机甲框架/22秒冷却）、滚木反弹 10 次、基础跳跃 7.0→8.4。重型模块不再强制启动渲染，保留全部功能。</td></tr>
+<tr><th>版本</th><th>时间</th><th>形态 / 文件</th><th>这一代的主要进化</th></tr>
+<tr><td><b>v1.0</b></td><td>2026-12-12</td><td>网页 1.34 MB · APK 2.01 MB（versionCode 1）<br><a href="版本历史/v1.0/断层行动html%20v1.0.html">网页</a> · <a href="版本历史/v1.0/断层行动-安卓版-v1.apk">APK</a></td><td>一切的原点：微信里收到的单文件网页 FPS，套进 Android WebView 做成第一个 APK；画面/操作都很原始，验证「网页游戏变 App」可行。</td></tr>
+<tr><td><b>v1.5</b></td><td>2026-12-12 夜</td><td>a10 / a13 两份 HTML 各 1.36 MB · 两份 APK（versionCode 15）<br><a href="版本历史/v1.5/断层行动html%20v1.5-a10.html">a10 网页</a> · <a href="版本历史/v1.5/断层行动html%20v1.5-a13.html">a13 网页</a></td><td>第一次按系统拆适配：为 Android 10 与 Android 13 分别出包，解决 WebView 差异；当时还没有单独发布 HTML，现为从 APK 提取的存档。</td></tr>
+<tr><td><b>v1.7</b></td><td>2026-12-13</td><td>网页 2.60 MB · APK 各 3.49 MB（versionCode 17）<br><a href="版本历史/v1.7/断层行动html%20v1.7.html">网页</a> · <a href="版本历史/v1.7/版本进化报告.html">当时报告</a></td><td>v1.5 的正式重发：版本号统一 1.5→1.7；开始形成「版本进化报告」与交付说明，网页版与 APK 双轨留档。</td></tr>
+<tr><td><b>v2.0</b></td><td>2026-12-19 下午</td><td>网页 10.19 MB · APK 各 8.68 MB（versionCode 20）<br><a href="版本历史/v2.0/断层行动html%20v2.0.html">网页</a> · <a href="版本历史/v2.0/版本进化报告.html">当时报告</a></td><td>画质 2.0「电影级」：5 档画质、SSR/SSAO 等后处理、电影调色；功能体量从 MB 级涨到 10 MB 级，开始分 a10/a13 两包。</td></tr>
+<tr><td><b>v2.1</b></td><td>2026-12-19 晚</td><td>网页 10.63 MB · APK 各 9.12 MB（versionCode 21）<br><a href="版本历史/v2.1/断层行动html%20v2.1.html">网页</a> · <a href="版本历史/v2.1/版本进化报告.html">当时报告</a></td><td>内容大更新：53 项成就、生涯战绩、每日签到、武器精通/迷彩、更多模式与武器；从「能玩」进化成有成长系统的游戏。</td></tr>
+<tr><td><b>v2.2</b></td><td>2026-12-19 夜</td><td>网页 10.71 MB · 通用 APK 9.20 MB（versionCode 22，com.goldenhour.duanceng）<br><a href="断层行动html%20v2.2.html">网页</a> · <a href="断层行动-通用版-v2.2.apk">APK</a></td><td>合并为 1 个通用 APK（不再分 a10/a13）；修复 5 个扩展模式点不动；画面提亮、自适应分辨率、画面亮度滑块、每日抽奖、模式说明与大厅滚动。本页下方保留的即是这一代原始报告。</td></tr>
+<tr><td><b>v2.2 干员搞笑版</b></td><td>2026-12</td><td>单文件网页<br><a href="断层行动html%20v2.2%20干员搞笑版.html">网页</a></td><td>整活分支：干员/技能搞笑化，为后来 2.3 的「喝啤酒/滚木」干员风格和 2.4 的兔子人结算埋下伏笔。</td></tr>
+<tr><td><b>2.3 预览版 1</b></td><td>2026-12-27 前后</td><td>网页 12.27 MB<br><a href="断层行动html%202.3预览版1.html">网页</a></td><td>CODM 侧边栏 + 统一页面栈，尝试把模式/军械库/商店收进一套导航；是 2.3 改造的探索分支。</td></tr>
+<tr><td><b>2.3 预览版 2</b></td><td>2026-12-27 前后</td><td>网页 11.33 MB<br><a href="断层行动html%202.3预览版2.html">网页</a></td><td>统一「全部功能」Hub：18 张卡 4 组，16 个入口；商店→仓库持久化修复、买枪→装配→刷新→开局全链路打通；设置真开关、电影级 2.44× 性能提升。</td></tr>
+<tr><td><b>2.3 预览版 3</b></td><td>2026-12-27 前后</td><td>网页 12.28 MB<br><a href="断层行动html%202.3预览版3.html">网页</a></td><td>React 18 UI 重写：干员大厅、CODM 风干员展示、军械库 Gunsmith、商店中心；最终为正式版铺路。</td></tr>
+<tr><td><b>2.3 正式版</b></td><td>2026-12-27（2027-01-02 宣传片 v4）</td><td>网页 5.54 MB（5,535,161 B）<br><a href="断层行动html%202.3正式版.html">网页</a></td><td><b>稳定基线</b>：5 模式 + CS 风搜索与摧毁 + CODM 干员大厅 + 商店中心 + 新教学 + 5 图加密/跳台；第二轮真浏览器复审修复结算裁切、键盘、成就 toast、SND、画质默认与 UI；发布片证据板版 v4（21 板/97 图）。2.3 正式版文件此后保持未动。</td></tr>
+<tr><td><b>2.4 Beta 1</b></td><td>2027-01-02</td><td>单文件 5.83 MB（5,834,433 B）<br><a href="断层行动html%202.4%20Beta%201.html">网页</a> · <a href="2.4%20Beta%201-玩家说明.md">说明</a> · <a href="2.4%20Beta%201-技术与自检.md">自检</a></td><td>15 根骨骼 AI 干员/僵尸 + 4 职业组 7 段动画；兔子耳朵 MVP 群舞；10 套仿古×新潮皮肤 + 图片导入；第一/第三/第二人称；弹匣回正 + 512 枪械贴图；E/Q/5-9 键位与改键；CODM 触控与真实缩放；RT-SSR/RT-AO + FSR 风格超分；网格 866→311、draw calls −23%~−28%；LAN Python 服务端 Beta；液态玻璃覆层与高级设置。</td></tr>
+<tr><td><b>2.4 Beta 2（当前）</b></td><td>2027-01-02 晚</td><td>单文件 7.49 MB（7,489,624 B）· SHA256 ac2838dc…<br><a href="断层行动html%202.4%20Beta%202.html">网页</a> · <a href="2.4%20Beta%202-玩家说明.md">玩家说明</a> · <a href="2.4%20Beta%202-交付与自检.md">交付与自检</a></td><td>按用户反馈把<b>默认首页回到 Beta1 方案</b>，取消“砍 50% 代码/提速 100%”硬指标，但<b>所有功能都保留</b>：新统一主页改为 dock“✦ Beta2 主页”按需打开（资料头像框/名字、唯一金币、圆角签到、商店/武器精通/档案、14 把枪独立矢量预览与实时配件/迷彩）；Super Bunny Man 风格 MVP（6 干员兔耳群舞/多机位/内嵌 Steam 预告片音轨）；人物模型工坊（照片/角色图自动识别→自定义干员，保留原写实模型，非双模式）；地图工坊 2.0（图形化编辑 + OBJ/GLB/GLTF）；纯单文件联机（BroadcastChannel + WebRTC 邀请码）；训练场/拍照；第二人称移除；动能机甲终极技能；滚木反弹 10 次；跳跃加强。</td></tr>
 </table>
-<p class="note">详细实测、已知限制与未完成项见项目根 <b>2.4 Beta 2-交付与自检.md</b>、<b>2.4 Beta 2-玩家说明.md</b>；以下保留 v2.2 的原始进化记录。</p>
+<p class="note"><b>存档说明：</b>v1.0/v1.5 的网页版是从当年 APK 的 assets/index.html 原样提取；v1.5→v1.7 间未另存发布 HTML，现存 v1.5 APK 为证据。v1.7、v2.0、v2.1 各有当时的版本进化报告，均保留在「版本历史」对应目录。<br><b>Beta 2 未完成项</b>（全枪模 3D 重做/M4A1 圆柱/第三人称枪模、AI 与手雷削弱、真实部署进度、枪战升级缩短、动作自然化、部分模块端到端验收）见 <a href="2.4%20Beta%202-交付与自检.md">2.4 Beta 2-交付与自检</a>。下面保留下方 v2.2 原始报告正文。</p>
 
 <h2>v2.2 改了什么<small>WHAT CHANGED</small></h2>
 <table>
